@@ -1,0 +1,56 @@
+type: http_request
+model: http_request
+id: rq_democreate01
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-14T10:00:01
+workspaceId: wk_demo000001
+folderId: fl_demousers01
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "title": "Hola desde Yaak",
+      "body": "Creado el ${[ timestamp.unix() ]}",
+      "userId": 1
+    }
+bodyType: application/json
+description: |-
+  ## Objetivo
+  Mostrar un POST con body JSON y funciones de plantilla dentro del body.
+
+  ## Qué enseñar
+  - Editor JSON con resaltado de sintaxis y formateo.
+  - El body incluye `${[ timestamp.unix() ]}`: se evalúa en cada envío, así que cada petición lleva un valor distinto.
+  - La respuesta (201 Created) devuelve el objeto creado con su nuevo `id`.
+
+  ## Por qué está en la demo
+  Es el caso más habitual al probar APIs: crear recursos con datos dinámicos sin editarlos a mano cada vez.
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: null
+method: POST
+name: Crear post (JSON)
+sortPriority: 3.0
+url: ${[ base_url ]}/posts
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto
