@@ -1,0 +1,26 @@
+type: workspace
+model: workspace
+id: wk_demo000001
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-14T10:00:13
+authentication: {}
+authenticationType: null
+description: |-
+  Colección para demostrar las capacidades de Yaak. Las carpetas siguen el orden de la demo, de lo básico a lo avanzado; cada bloque se apoya en los anteriores.
+
+  ## Guion
+  1. **CRUD básico**: interfaz, entornos, query y path params, body JSON, información de la respuesta e historial.
+  2. **Formatos y respuestas**: formularios, errores y respuestas lentas.
+
+  Cada petición explica en su pestaña Info qué enseñar y por qué.
+headers: []
+name: Demo Yaak
+encryptionKeyChallenge: eUE0azNuQwEQIU8XVS+csmj7/c4wQ+JMWYHIFPfJ/6QbtpBY0qT/Lwkhh6/1J9+P2y2twGuiySGwAPjh7fQltry+LlvKhTdVA0Pv0rqcgSzAZp3UCeF/E7tn7AIsQhHm1fQ=
+settingValidateCertificates: true
+settingFollowRedirects: true
+settingRequestTimeout: 0
+settingRequestMessageSize: 67108864
+settingDnsOverrides: []
+settingSendCookies: true
+settingStoreCookies: true
+settingHttpVersion: auto

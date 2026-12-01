@@ -1,0 +1,30 @@
+type: environment
+model: environment
+id: ev_demobase001
+workspaceId: wk_demo000001
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-14T10:00:02
+name: Global Variables
+public: true
+base: true
+parentModel: workspace
+parentId: null
+variables:
+- enabled: true
+  name: token
+  value: mi-token-secreto
+  id: null
+- enabled: true
+  name: nivel
+  value: Global
+  id: null
+- enabled: true
+  name: var_global
+  value: definida en Global Variables
+  id: null
+- enabled: true
+  name: api_version
+  value: v1
+  id: null
+color: null
+sortPriority: 0.0
