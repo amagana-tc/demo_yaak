@@ -1,0 +1,18 @@
+type: environment
+model: environment
+id: ev_demosubf001
+workspaceId: wk_demo000001
+createdAt: 2026-12-14T08:51:02.886234
+updatedAt: 2026-12-14T10:00:05
+name: 3.1 Subcarpeta Environment
+public: true
+base: false
+parentModel: folder
+parentId: fl_demoherenc2
+variables:
+- enabled: true
+  name: nivel
+  value: Subcarpeta 3.1
+  id: null
+color: null
+sortPriority: 0.0

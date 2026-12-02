@@ -11,6 +11,8 @@ description: |-
   ## Guion
   1. **CRUD básico**: interfaz, entornos, query y path params, body JSON, información de la respuesta e historial.
   2. **Formatos y respuestas**: formularios, errores y respuestas lentas.
+  3. **Variables y herencia**: Global > Entorno > Carpeta > Subcarpeta > Petición.
+  4. **Autenticación y cabeceras**: cabeceras dinámicas, Basic y Bearer con variables.
 
   Cada petición explica en su pestaña Info qué enseñar y por qué.
 headers: []

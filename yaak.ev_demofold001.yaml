@@ -1,0 +1,26 @@
+type: environment
+model: environment
+id: ev_demofold001
+workspaceId: wk_demo000001
+createdAt: 2026-12-14T08:51:02.886234
+updatedAt: 2026-12-14T10:00:05
+name: 3. Variables y herencia Environment
+public: true
+base: false
+parentModel: folder
+parentId: fl_demoherenc1
+variables:
+- enabled: true
+  name: nivel
+  value: Carpeta 3
+  id: null
+- enabled: true
+  name: var_carpeta
+  value: definida en la carpeta 3
+  id: null
+- enabled: true
+  name: api_version
+  value: v2
+  id: null
+color: null
+sortPriority: 0.0

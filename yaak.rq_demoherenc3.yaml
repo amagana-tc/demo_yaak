@@ -1,0 +1,47 @@
+type: http_request
+model: http_request
+id: rq_demoherenc3
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T08:51:02.886234'
+updatedAt: '2026-12-14T08:51:02.886234'
+folderId: fl_demoherenc2
+authentication: {}
+authenticationType: none
+body: {}
+bodyType: null
+description: '## Objetivo
+
+  Mostrar que la propia petición tiene la última palabra.
+
+
+  ## Qué enseñar
+
+  - El query param `nivel` está escrito a mano como **Petición**: un valor fijo en la petición no depende de ninguna variable.
+
+  - `api_version` usa `${[ api_version ]}` (v2, heredado) para comparar con el valor fijo.
+
+  - La cabecera `X-Nivel-Cabecera: petición` sustituye a la de la carpeta porque tiene el mismo nombre.
+
+  - La auth está en **No Auth**: anula la Bearer heredada; en la respuesta ya no aparece `Authorization`.
+
+  - Cambia la auth a "Inherit" y vuelve a enviar para que reaparezca el token.
+
+
+  ## Por qué está en la demo
+
+  Cierra la explicación: Global > Entorno > Carpeta > Subcarpeta > Petición, y cada nivel puede redefinir lo heredado.'
+headers:
+- enabled: true
+  name: X-Nivel-Cabecera
+  value: petición
+method: GET
+name: Sobrescribir en la petición
+sortPriority: 2.0
+url: ${[ echo_url ]}/anything
+urlParameters:
+- enabled: true
+  name: nivel
+  value: Petición
+- enabled: true
+  name: api_version
+  value: ${[ api_version ]}

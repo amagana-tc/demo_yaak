@@ -1,0 +1,67 @@
+type: folder
+model: folder
+id: fl_demoherenc1
+createdAt: 2026-12-14T08:51:02.886234
+updatedAt: 2026-12-14T10:00:05
+workspaceId: wk_demo000001
+folderId: null
+authentication:
+  token: ${[ token ]}
+authenticationType: bearer
+description: |-
+  ## Objetivo
+  Explicar cómo Yaak hereda variables, autenticación y cabeceras entre niveles.
+
+  ## Orden de resolución de variables
+  Cuando una petición usa `${[ variable ]}`, Yaak busca su valor del nivel más cercano al más lejano y se queda con el primero que encuentra:
+
+  1. **Subcarpeta** (variables de carpeta de "3.1 Subcarpeta")
+  2. **Carpeta** (variables de carpeta de esta carpeta)
+  3. **Entorno activo** (Desarrollo o Producción)
+  4. **Global Variables** (entorno base, siempre activo)
+
+  ## Variables de la demo
+  | Variable | Global | Entorno | Carpeta 3 | Subcarpeta 3.1 |
+  |---|---|---|---|---|
+  | `nivel` | Global | Entorno Desarrollo / Producción | Carpeta 3 | Subcarpeta 3.1 |
+  | `var_global` | sí | | | |
+  | `var_entorno` | | sí | | |
+  | `api_version` | v1 | | v2 | |
+  | `var_carpeta` | | | sí | |
+
+  ## Autenticación y cabeceras
+  - Esta carpeta define auth Bearer con `${[ token ]}` y la cabecera `X-Nivel-Cabecera: carpeta 3`.
+  - Las peticiones con auth en "Inherit" (heredar) la reciben de la carpeta; si no la tuviera, de la carpeta padre o del workspace.
+  - Las cabeceras se acumulan desde el workspace hasta la petición; si una petición define una cabecera con el mismo nombre, gana la de la petición.
+
+  ## Dónde verlo en Yaak
+  - Variables de carpeta: ajustes de la carpeta (clic derecho > Settings) > pestaña Variables.
+  - Pasa el ratón por encima de una variable en una petición para ver su valor resuelto.
+headers:
+- enabled: true
+  name: X-Nivel-Cabecera
+  value: carpeta 3
+  id: null
+name: 3. Variables y herencia
+sortPriority: 3.0
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingRequestMessageSize:
+  enabled: false
+  value: 67108864
+settingHttpVersion:
+  enabled: false
+  value: auto
