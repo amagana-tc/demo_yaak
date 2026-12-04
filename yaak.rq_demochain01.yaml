@@ -1,0 +1,45 @@
+type: http_request
+model: http_request
+id: rq_demochain01
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-14T10:00:01
+workspaceId: wk_demo000001
+folderId: fl_demochain01
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: |-
+  ## Objetivo
+  Primera parte del encadenamiento de peticiones.
+
+  ## Qué enseñar
+  - Pide el usuario con id 3. Su respuesta es la fuente de datos de "Paso 2".
+  - Ejecútala primero y señala el campo `id` en la respuesta: es el que usará la siguiente petición.
+
+  ## Por qué está en la demo
+  Prepara el ejemplo de encadenamiento, uno de los puntos fuertes de Yaak.
+headers: []
+method: GET
+name: 'Paso 1: obtener un usuario'
+sortPriority: 1.0
+url: ${[ base_url ]}/users/3
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

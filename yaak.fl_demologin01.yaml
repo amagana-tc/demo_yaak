@@ -1,0 +1,51 @@
+type: folder
+model: folder
+id: fl_demologin01
+createdAt: 2026-12-14T08:59:24.746688
+updatedAt: 2026-12-14T10:00:05
+workspaceId: wk_demo000001
+folderId: null
+authentication:
+  token: ${[ access_token ]}
+authenticationType: bearer
+description: |-
+  ## Objetivo
+  Mostrar cómo Yaak sustituye a los scripts pre/post request (que no tiene) para el caso más típico: hacer login, guardar el token y usarlo en el resto de peticiones.
+
+  ## Cómo está montado
+  1. La carpeta tiene una variable de carpeta `access_token` cuyo valor no es fijo, sino `${[ response.body.path(request='rq_demologin01' (la petición "1. Login"), path='$.accessToken', behavior='ttl', ttl='1800') ]}`.
+  2. La carpeta usa auth **Bearer** con `${[ access_token ]}`; las peticiones la heredan.
+  3. "1. Login" tiene auth **No Auth** para no depender de sí misma.
+
+  ## Resultado
+  - Sin enviar el login, lanza "2. Mi perfil": Yaak ve que el login no tiene respuesta, lo envía automáticamente, extrae el token y lo usa.
+  - Con `behavior='ttl'` y `ttl='1800'`, el login se repite solo cuando su última respuesta tiene más de 30 minutos (el token caduca a los 30 minutos: `expiresInMins: 30`).
+
+  ## Dónde verlo
+  Ajustes de la carpeta (clic derecho > Settings) > Variables y Auth.
+
+  API usada: dummyjson.com (usuario de prueba público).
+headers: []
+name: 7. Login y token automático
+sortPriority: 7.0
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingRequestMessageSize:
+  enabled: false
+  value: 67108864
+settingHttpVersion:
+  enabled: false
+  value: auto

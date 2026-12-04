@@ -13,6 +13,9 @@ description: |-
   2. **Formatos y respuestas**: formularios, errores y respuestas lentas.
   3. **Variables y herencia**: Global > Entorno > Carpeta > Subcarpeta > Petición.
   4. **Autenticación y cabeceras**: cabeceras dinámicas, Basic y Bearer con variables.
+  5. **Funciones y prompt**: funciones de plantilla, anidadas, y diálogos al enviar.
+  6. **Encadenar peticiones**: usar la respuesta de una petición en otra.
+  7. **Login y token automático**: la alternativa a los scripts pre/post request.
 
   Cada petición explica en su pestaña Info qué enseñar y por qué.
 headers: []
