@@ -1,0 +1,44 @@
+type: folder
+model: folder
+id: fl_demosecur01
+createdAt: 2026-12-14T08:59:24.746688
+updatedAt: 2026-12-14T10:00:05
+workspaceId: wk_demo000001
+folderId: null
+authentication: {}
+authenticationType: null
+description: |-
+  ## Objetivo
+  Mostrar cómo Yaak protege valores sensibles para poder compartir el workspace (por ejemplo en git) sin exponer secretos.
+
+  ## Conceptos
+  - `secure(...)` guarda el valor cifrado (ChaCha20-Poly1305). En el YAML de la carpeta sincronizada solo aparece el texto cifrado.
+  - Al activar el cifrado se crea una **clave de workspace** (formato `YKV2DK-...`). Hay que guardarla: es necesaria para descifrar en otro equipo.
+  - Con el cifrado activo, los campos sensibles (cabecera `Authorization`, contraseñas de auth, valores de variables de entorno) se cifran por defecto.
+  - Si un entorno compartible tiene valores sin cifrar, Yaak muestra un aviso.
+
+  Este workspace ya tiene el cifrado activado.
+headers: []
+name: 8. Secretos cifrados
+sortPriority: 8.0
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingRequestMessageSize:
+  enabled: false
+  value: 67108864
+settingHttpVersion:
+  enabled: false
+  value: auto

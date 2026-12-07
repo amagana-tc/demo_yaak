@@ -1,0 +1,42 @@
+type: folder
+model: folder
+id: fl_democurl001
+createdAt: 2026-12-14T08:59:24.746688
+updatedAt: 2026-12-14T10:00:05
+workspaceId: wk_demo000001
+folderId: null
+authentication: {}
+authenticationType: null
+description: |-
+  ## Objetivo
+  Mostrar la integración con cURL, el formato habitual para compartir peticiones (documentación de APIs, DevTools del navegador, compañeros).
+
+  ## Funcionalidades
+  - **Pegar en la barra de URL:** un comando cURL pegado en la URL se convierte en la petición (método, cabeceras, body).
+  - **Detección en el portapapeles:** si copias un cURL, Yaak muestra un botón en la cabecera para importarlo como petición nueva.
+  - **Importar fichero:** un fichero con varios comandos cURL crea una petición por comando.
+  - **Copiar como cURL:** clic derecho en cualquier petición > Copy as Curl.
+headers: []
+name: 9. Importar y copiar cURL
+sortPriority: 9.0
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingRequestMessageSize:
+  enabled: false
+  value: 67108864
+settingHttpVersion:
+  enabled: false
+  value: auto
