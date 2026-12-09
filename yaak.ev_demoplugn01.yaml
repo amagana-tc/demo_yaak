@@ -1,0 +1,41 @@
+type: environment
+model: environment
+id: ev_demoplugn01
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T09:20:55.372786'
+updatedAt: '2026-12-14T09:20:55.372786'
+name: Variables carpeta 10
+public: true
+base: false
+parentModel: folder
+parentId: fl_demoplugin1
+color: null
+sortPriority: 0.0
+variables:
+- enabled: true
+  name: texto_demo
+  value: Mi Primer Texto de Demo
+- enabled: true
+  name: texto_acentos
+  value: Canción del Ñandú Pingüino
+- enabled: true
+  name: aws_profile
+  value: mi-perfil-sso
+- enabled: true
+  name: aws_region
+  value: eu-west-1
+- enabled: true
+  name: aws_secret_name
+  value: mi-aplicacion/dev
+- enabled: true
+  name: aws_secret_key
+  value: db.password
+- enabled: true
+  name: aws_parameter_name
+  value: /mi-aplicacion/dev/config
+- enabled: true
+  name: aws_parameter_key
+  value: api.url
+- enabled: true
+  name: lastpass_entry
+  value: Mi entrada de ejemplo
