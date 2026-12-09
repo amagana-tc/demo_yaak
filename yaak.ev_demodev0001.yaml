@@ -30,5 +30,9 @@ variables:
   name: var_entorno
   value: definida en el entorno Desarrollo
   id: null
+- enabled: true
+  name: regiones_aws
+  value: Irlanda=eu-west-1; París=eu-west-3
+  id: null
 color: var(--success)
 sortPriority: 0.0

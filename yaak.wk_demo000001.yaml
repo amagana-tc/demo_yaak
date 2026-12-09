@@ -18,6 +18,7 @@ description: |-
   7. **Login y token automático**: la alternativa a los scripts pre/post request.
   8. **Secretos cifrados**: compartir en git sin exponer contraseñas.
   9. **Importar y copiar cURL**: integración con documentación, navegador y terminal.
+  10. **Plugins propios**: ampliar Yaak con funciones desarrolladas por nosotros (texto, desplegables, AWS y LastPass).
 
   Cada petición explica en su pestaña Info qué enseñar y por qué.
 headers: []
