@@ -1,0 +1,25 @@
+type: http_request
+model: http_request
+id: rq_demobat0003
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T10:51:21.865506'
+updatedAt: '2026-12-14T10:51:21.865506'
+folderId: fl_demobat0001
+authentication: {}
+authenticationType: null
+body:
+  text: "{\n  \"nombre\": \"Elemento actualizado\",\n  \"activo\": false\n}"
+bodyType: application/json
+description: 'PUT con un body JSON fijo.
+
+
+  Se lanza con el resto de la carpeta: `yaak send fl_demobat0001`'
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+method: PUT
+name: 3. Actualizar elemento
+sortPriority: 3.0
+url: ${[ api ]}/put
+urlParameters: []

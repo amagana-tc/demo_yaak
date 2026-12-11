@@ -1,0 +1,21 @@
+type: http_request
+model: http_request
+id: rq_demobat0004
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T10:51:21.865506'
+updatedAt: '2026-12-14T10:51:21.865506'
+folderId: fl_demobat0001
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: 'DELETE sin body.
+
+
+  Se lanza con el resto de la carpeta: `yaak send fl_demobat0001`'
+headers: []
+method: DELETE
+name: 4. Borrar elemento
+sortPriority: 4.0
+url: ${[ api ]}/delete
+urlParameters: []
