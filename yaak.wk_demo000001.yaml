@@ -19,6 +19,7 @@ description: |-
   8. **Secretos cifrados**: compartir en git sin exponer contraseñas.
   9. **Importar y copiar cURL**: integración con documentación, navegador y terminal.
   10. **Plugins propios**: ampliar Yaak con funciones desarrolladas por nosotros (texto, desplegables, AWS y LastPass).
+  11. **Ejecutar desde el CLI**: lanzar peticiones y carpetas desde la terminal con `yaak send` (requiere instalar el CLI de Yaak: `npm install -g @yaakapp/cli`).
 
   Cada petición explica en su pestaña Info qué enseñar y por qué.
 headers: []

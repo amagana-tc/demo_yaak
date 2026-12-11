@@ -1,0 +1,33 @@
+type: http_request
+model: http_request
+id: rq_demostres05
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T10:31:39.820780'
+updatedAt: '2026-12-14T10:45:32.869589'
+folderId: fl_demostress1
+authentication:
+  token: ${[ token ]}
+authenticationType: bearer
+body: {}
+bodyType: null
+description: '## Objetivo
+
+  Comprobar que la autenticación y las variables funcionan desde el CLI: usa `${[ token ]}` de Global Variables y `echo_url` del entorno.
+
+
+  ```
+
+  yaak send rq_demostres05 -e ev_demodev0001 -v
+
+  ```
+
+  En la salida aparece la cabecera `authorization: Bearer mi-token-secreto` y httpbin responde `authenticated: true`.
+
+
+  > Requiere el **CLI de Yaak** (`npm install -g @yaakapp/cli`). Ver la Info de la carpeta "11. Ejecutar desde el CLI".'
+headers: []
+method: GET
+name: 3. Con autenticación Bearer
+sortPriority: 3.0
+url: ${[ echo_url ]}/bearer
+urlParameters: []

@@ -1,0 +1,34 @@
+type: folder
+model: folder
+id: fl_demostress1
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T10:31:39.820780'
+updatedAt: '2026-12-14T10:51:21.865506'
+folderId: null
+authentication: {}
+authenticationType: null
+description: "## Objetivo\nMostrar que una colección de Yaak se puede ejecutar desde la terminal con el CLI, sin abrir la aplicación: útil para scripts, tareas programadas o integración continua.\n\n## Requisito: Yaak CLI\nEste apartado necesita el **CLI de Yaak**, que es un programa aparte de la aplicación de escritorio y no viene incluido con ella.\n\n- Necesita Node.js y npm para instalarse.\n- Instalación (una sola vez):\n  ```\n  npm install -g --allow-scripts=@yaakapp/cli @yaakapp/cli\n  ```\n  El paquete ejecuta un script `postinstall` que prepara el binario. Las versiones recientes de npm lo bloquean por defecto y avisan con `install-scripts ... not yet covered by allowScripts`; `--allow-scripts=@yaakapp/cli` lo autoriza. **Ojo:** el comando que propone ese aviso no incluye el nombre del paquete al final y falla con `Could not read package.json`.\n  Alternativa (autoriza el script para siempre):\n  ```\n  npm config set allow-scripts=@yaakapp/cli --location=user\n  npm install -g @yaakapp/cli\n  ```\n- Comprobación:\n  ```\n  yaak --version\n  ```\n  Si responde `command not found` / \"no se reconoce como comando\", el CLI no está instalado o la carpeta global de npm no está en el `PATH`.\n- Debe instalarse en el **mismo equipo y sistema** que la aplicación (en Windows, en Windows y no en WSL), porque lee la misma base de datos local.\n- Antes de la demo, comprueba que `yaak workspace list` muestra \"Demo Yaak\".\n- Si `yaak send` responde `Could not resolve ID '...' as request, folder, or workspace` o `yaak workspace list` dice `No workspaces found`, el CLI está leyendo otra base de datos: casi siempre es que se ha instalado en WSL y la app está en Windows. El CLI **no lee los archivos `yaak.*.yaml`**, sino la base de datos de la app (en Windows, `%APPDATA%\\app.yaak.desktop`). Solución: instálalo y ejecútalo desde PowerShell. Desde una terminal de WSL se puede llamar al de Windows con `cmd.exe /c yaak send rq_demostres01 -e ev_demodev0001`.\n\n## Descubrir los IDs\nLos comandos trabajan con IDs. Para consultarlos:\n```\nyaak workspace list\nyaak folder list wk_demo000001\nyaak request list wk_demo000001\nyaak environment list wk_demo000001\n```\nEn la app también se ven en el nombre de los archivos sincronizados (`yaak.<id>.yaml`).\n\n## Entorno: usa siempre `-e`\nEl CLI **no usa el entorno seleccionado en la app**. Sin `-e` solo aplica Global Variables y las variables de carpeta, así que las peticiones que usan `echo_url` (definida en Desarrollo y Producción) fallan con:\n```\nVariable \"echo_url\" is not defined in active environment\n```\n`-e` recibe el **ID** del entorno, no el nombre: Desarrollo es `ev_demodev0001` y Producción `ev_demoprod001` (lista completa con `yaak environment list wk_demo000001`).\n\n## Lanzar peticiones\n| Comando | Qué hace |\n|---|---|\n| `yaak send rq_demostres01 -e ev_demodev0001` | Envía una sola petición |\n| `yaak send fl_demostress1 -e ev_demodev0001` | Envía todas las peticiones de esta carpeta, en el orden de la barra lateral |\n| `yaak send fl_demostress1 -e ev_demodev0001 --parallel` | Las envía todas a la vez |\n| `yaak send fl_demostress1 -e ev_demodev0001 --fail-fast` | Para en la primera que falle |\n| `yaak send fl_demostress1 -e ev_demoprod001` | Usa el entorno Producción en vez de Desarrollo |\n| `yaak send fl_demostress1 -e ev_demodev0001 -v` | Muestra los detalles: URL, cabeceras enviadas y recibidas, y el código de estado |\n\nAl enviar una carpeta termina con un resumen:\n```\nSend summary: 3 succeeded, 0 failed\n```\n\n## Lanzar toda la colección\n`yaak send` acepta también el ID de un workspace o de una carpeta raíz, e incluye todas las subcarpetas:\n```\nyaak send wk_demo000001 -e ev_demodev0001\n```\n- Sin `--parallel`, las peticiones se envían **una detrás de otra** en el orden de la barra lateral; con `--parallel`, todas a la vez.\n- Sin `--fail-fast` continúa aunque alguna falle y al final muestra `Send summary: X succeeded, Y failed`; con `--fail-fast` para en la primera.\n- El código de salida es distinto de 0 si algún envío falla.\n\n**En este workspace no conviene lanzarlo entero**:\n- `prompt.text`, `select.choose` y `select.fromEnv` **preguntan en la terminal** y la ejecución se queda esperando; sin terminal interactiva (por ejemplo, en un pipeline) fallan con `cannot prompt in non-interactive mode`.\n- Los plugins de AWS y LastPass (carpeta 10) fallan con los valores de ejemplo o sin sesión iniciada.\n- Las peticiones lentas alargan la ejecución si no se usa `--parallel`.\n\nPara enseñarlo está la carpeta **\"12. Colección completa (CLI)\"**: 6 peticiones sencillas e independientes que se lanzan sin intervención y sin `-e`.\n```\nyaak send fl_demobat0001\n```\nResultado esperado: `Send summary: 6 succeeded, 0 failed`.\n\n## Qué enseñar\n1. Ejecuta `yaak send fl_demostress1 -e ev_demodev0001` en una terminal junto a Yaak.\n2. Abre las peticiones de esta carpeta en Yaak: las respuestas aparecen en su historial, igual que si las hubieras enviado desde la app.\n3. Repite con `-v` para ver el detalle y con `-e ev_demoprod001` para cambiar de entorno.\n4. Comprueba el código de salida (`echo $?` o `$LASTEXITCODE` en PowerShell): es distinto de 0 si algún envío falla, así que se puede usar en un pipeline.\n\n## A tener en cuenta\n- Un 4xx o 5xx cuenta como envío correcto; solo fallan los errores de red o de plantilla.\n- Variables, autenticación y funciones de plantilla funcionan igual que en la app. Las que piden datos al usuario (`prompt.text`, `select.choose`) no tienen sentido en una ejecución desatendida: evita esas carpetas o lanza peticiones concretas.\n- En la app existe el equivalente: clic derecho en una carpeta > **Send All** (las envía a la vez)."
+headers: []
+name: 11. Ejecutar desde el CLI
+sortPriority: 11.0
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingRequestMessageSize:
+  enabled: false
+  value: 67108864
+settingHttpVersion:
+  enabled: false
+  value: auto
