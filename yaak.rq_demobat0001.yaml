@@ -1,0 +1,21 @@
+type: http_request
+model: http_request
+id: rq_demobat0001
+workspaceId: wk_demo000001
+createdAt: '2026-12-14T10:51:21.865506'
+updatedAt: '2026-12-14T10:51:21.865506'
+folderId: fl_demobat0001
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: 'GET simple: comprueba que el servicio responde.
+
+
+  Se lanza con el resto de la carpeta: `yaak send fl_demobat0001`'
+headers: []
+method: GET
+name: 1. Comprobar servicio
+sortPriority: 1.0
+url: ${[ api ]}/get
+urlParameters: []
