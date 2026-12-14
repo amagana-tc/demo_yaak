@@ -1,0 +1,1503 @@
+{
+  "yaakVersion": "2025.1.0",
+  "yaakSchema": 2,
+  "timestamp": "2026-12-14T10:00:00",
+  "resources": {
+    "workspaces": [
+      {
+        "model": "workspace",
+        "id": "wk_demo000001",
+        "name": "Demo Yaak",
+        "description": "Colección para demostrar las capacidades de Yaak. Las carpetas siguen el orden de la demo, de lo básico a lo avanzado; cada bloque se apoya en los anteriores.\n\n## Guion\n1. **CRUD básico**: interfaz, entornos, query y path params, body JSON, información de la respuesta e historial.\n2. **Formatos y respuestas**: formularios, errores y respuestas lentas.\n3. **Variables y herencia**: Global > Entorno > Carpeta > Subcarpeta > Petición.\n4. **Autenticación y cabeceras**: cabeceras dinámicas, Basic y Bearer con variables.\n5. **Funciones y prompt**: funciones de plantilla, anidadas, y diálogos al enviar.\n6. **Encadenar peticiones**: usar la respuesta de una petición en otra.\n7. **Login y token automático**: la alternativa a los scripts pre/post request.\n8. **Secretos cifrados**: compartir en git sin exponer contraseñas.\n9. **Importar y copiar cURL**: integración con documentación, navegador y terminal.\n10. **Plugins propios**: ampliar Yaak con funciones desarrolladas por nosotros (texto, desplegables, AWS y LastPass).\n11. **Ejecutar desde el CLI**: lanzar peticiones y carpetas desde la terminal con `yaak send` (requiere instalar el CLI de Yaak: `npm install -g @yaakapp/cli`).\n12. **Colección completa (CLI)**: lanzar de una vez 6 peticiones sencillas, sin intervención, con `yaak send fl_demobat0001`.\n13. **Para comentar: Yaak vs runner**: comparativa con el Collection Runner de Postman / Newman (qué cubre Yaak y qué no).\n14. **Compartir con git**: cómo compartimos las colecciones en el equipo (historial, ramas, diffs y secretos).\n\nCada petición explica en su pestaña Info qué enseñar y por qué."
+      }
+    ],
+    "environments": [
+      {
+        "model": "environment",
+        "id": "ev_demobase001",
+        "workspaceId": "wk_demo000001",
+        "name": "Global Variables",
+        "base": true,
+        "variables": [
+          {
+            "enabled": true,
+            "name": "token",
+            "value": "mi-token-secreto"
+          },
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "Global"
+          },
+          {
+            "enabled": true,
+            "name": "var_global",
+            "value": "definida en Global Variables"
+          },
+          {
+            "enabled": true,
+            "name": "api_version",
+            "value": "v1"
+          }
+        ]
+      },
+      {
+        "model": "environment",
+        "id": "ev_demodev0001",
+        "workspaceId": "wk_demo000001",
+        "name": "Desarrollo",
+        "base": false,
+        "variables": [
+          {
+            "enabled": true,
+            "name": "base_url",
+            "value": "https://jsonplaceholder.typicode.com"
+          },
+          {
+            "enabled": true,
+            "name": "echo_url",
+            "value": "https://httpbin.org"
+          },
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "Entorno Desarrollo"
+          },
+          {
+            "enabled": true,
+            "name": "var_entorno",
+            "value": "definida en el entorno Desarrollo"
+          },
+          {
+            "enabled": true,
+            "name": "regiones_aws",
+            "value": "Irlanda=eu-west-1; París=eu-west-3"
+          }
+        ]
+      },
+      {
+        "model": "environment",
+        "id": "ev_demoprod001",
+        "workspaceId": "wk_demo000001",
+        "name": "Producción",
+        "base": false,
+        "variables": [
+          {
+            "enabled": true,
+            "name": "base_url",
+            "value": "https://jsonplaceholder.typicode.com"
+          },
+          {
+            "enabled": true,
+            "name": "echo_url",
+            "value": "https://httpbin.org"
+          },
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "Entorno Producción"
+          },
+          {
+            "enabled": true,
+            "name": "var_entorno",
+            "value": "definida en el entorno Producción"
+          },
+          {
+            "enabled": true,
+            "name": "regiones_aws",
+            "value": "Irlanda=eu-west-1; Fráncfort=eu-central-1"
+          }
+        ]
+      },
+      {
+        "model": "environment",
+        "id": "ev_demofold001",
+        "workspaceId": "wk_demo000001",
+        "name": "Variables carpeta 3",
+        "public": true,
+        "base": false,
+        "parentModel": "folder",
+        "parentId": "fl_demoherenc1",
+        "variables": [
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "Carpeta 3"
+          },
+          {
+            "enabled": true,
+            "name": "var_carpeta",
+            "value": "definida en la carpeta 3"
+          },
+          {
+            "enabled": true,
+            "name": "api_version",
+            "value": "v2"
+          }
+        ],
+        "color": null,
+        "sortPriority": 0.0
+      },
+      {
+        "model": "environment",
+        "id": "ev_demosubf001",
+        "workspaceId": "wk_demo000001",
+        "name": "Variables subcarpeta 3.1",
+        "public": true,
+        "base": false,
+        "parentModel": "folder",
+        "parentId": "fl_demoherenc2",
+        "variables": [
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "Subcarpeta 3.1"
+          }
+        ],
+        "color": null,
+        "sortPriority": 0.0
+      },
+      {
+        "model": "environment",
+        "id": "ev_demologn001",
+        "workspaceId": "wk_demo000001",
+        "name": "Variables carpeta 7",
+        "public": true,
+        "base": false,
+        "parentModel": "folder",
+        "parentId": "fl_demologin01",
+        "variables": [
+          {
+            "enabled": true,
+            "name": "login_url",
+            "value": "https://dummyjson.com"
+          },
+          {
+            "enabled": true,
+            "name": "usuario",
+            "value": "emilys"
+          },
+          {
+            "enabled": true,
+            "name": "password",
+            "value": "emilyspass"
+          },
+          {
+            "enabled": true,
+            "name": "access_token",
+            "value": "${[ response.body.path(request='rq_demologin01', path='$.accessToken', behavior='ttl', ttl='1800') ]}"
+          }
+        ],
+        "color": null,
+        "sortPriority": 0.0
+      },
+      {
+        "model": "environment",
+        "id": "ev_demoplugn01",
+        "workspaceId": "wk_demo000001",
+        "name": "Variables carpeta 10",
+        "public": true,
+        "base": false,
+        "parentModel": "folder",
+        "parentId": "fl_demoplugin1",
+        "color": null,
+        "sortPriority": 0.0,
+        "variables": [
+          {
+            "enabled": true,
+            "name": "texto_demo",
+            "value": "Mi Primer Texto de Demo"
+          },
+          {
+            "enabled": true,
+            "name": "texto_acentos",
+            "value": "Canción del Ñandú Pingüino"
+          },
+          {
+            "enabled": true,
+            "name": "aws_profile",
+            "value": "mi-perfil-sso"
+          },
+          {
+            "enabled": true,
+            "name": "aws_region",
+            "value": "eu-west-1"
+          },
+          {
+            "enabled": true,
+            "name": "aws_secret_name",
+            "value": "mi-aplicacion/dev"
+          },
+          {
+            "enabled": true,
+            "name": "aws_secret_key",
+            "value": "db.password"
+          },
+          {
+            "enabled": true,
+            "name": "aws_parameter_name",
+            "value": "/mi-aplicacion/dev/config"
+          },
+          {
+            "enabled": true,
+            "name": "aws_parameter_key",
+            "value": "api.url"
+          },
+          {
+            "enabled": true,
+            "name": "lastpass_entry",
+            "value": "Mi entrada de ejemplo"
+          }
+        ]
+      },
+      {
+        "model": "environment",
+        "id": "ev_demobat0001",
+        "workspaceId": "wk_demo000001",
+        "name": "Variables carpeta 12",
+        "public": true,
+        "base": false,
+        "parentModel": "folder",
+        "parentId": "fl_demobat0001",
+        "color": null,
+        "sortPriority": 0.0,
+        "variables": [
+          {
+            "enabled": true,
+            "name": "api",
+            "value": "https://httpbin.org"
+          }
+        ]
+      }
+    ],
+    "folders": [
+      {
+        "model": "folder",
+        "id": "fl_demousers01",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "name": "1. CRUD básico",
+        "sortPriority": 1
+      },
+      {
+        "model": "folder",
+        "id": "fl_demochain01",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "name": "6. Encadenar peticiones",
+        "sortPriority": 6
+      },
+      {
+        "model": "folder",
+        "id": "fl_demoauth001",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "name": "4. Autenticación y cabeceras",
+        "sortPriority": 4
+      },
+      {
+        "model": "folder",
+        "id": "fl_demoother01",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "name": "2. Formatos y respuestas",
+        "sortPriority": 2
+      },
+      {
+        "model": "folder",
+        "id": "fl_demofunc001",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "name": "5. Funciones y prompt",
+        "sortPriority": 5
+      },
+      {
+        "model": "folder",
+        "id": "fl_demoherenc1",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {
+          "token": "${[ token ]}"
+        },
+        "authenticationType": "bearer",
+        "description": "## Objetivo\nExplicar cómo Yaak hereda variables, autenticación y cabeceras entre niveles.\n\n## Orden de resolución de variables\nCuando una petición usa `${[ variable ]}`, Yaak busca su valor del nivel más cercano al más lejano y se queda con el primero que encuentra:\n\n1. **Subcarpeta** (variables de carpeta de \"3.1 Subcarpeta\")\n2. **Carpeta** (variables de carpeta de esta carpeta)\n3. **Entorno activo** (Desarrollo o Producción)\n4. **Global Variables** (entorno base, siempre activo)\n\n## Variables de la demo\n| Variable | Global | Entorno | Carpeta 3 | Subcarpeta 3.1 |\n|---|---|---|---|---|\n| `nivel` | Global | Entorno Desarrollo / Producción | Carpeta 3 | Subcarpeta 3.1 |\n| `var_global` | sí | | | |\n| `var_entorno` | | sí | | |\n| `api_version` | v1 | | v2 | |\n| `var_carpeta` | | | sí | |\n\n## Autenticación y cabeceras\n- Esta carpeta define auth Bearer con `${[ token ]}` y la cabecera `X-Nivel-Cabecera: carpeta 3`.\n- Las peticiones con auth en \"Inherit\" (heredar) la reciben de la carpeta; si no la tuviera, de la carpeta padre o del workspace.\n- Las cabeceras se acumulan desde el workspace hasta la petición; si una petición define una cabecera con el mismo nombre, gana la de la petición.\n\n## Dónde verlo en Yaak\n- Variables de carpeta: ajustes de la carpeta (clic derecho > Settings) > pestaña Variables.\n- Pasa el ratón por encima de una variable en una petición para ver su valor resuelto.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "X-Nivel-Cabecera",
+            "value": "carpeta 3"
+          }
+        ],
+        "name": "3. Variables y herencia",
+        "sortPriority": 3
+      },
+      {
+        "model": "folder",
+        "id": "fl_demoherenc2",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoherenc1",
+        "authentication": {},
+        "authenticationType": null,
+        "description": "## Objetivo\nMostrar que una subcarpeta puede redefinir variables de su carpeta padre.\n\nAquí solo se redefine `nivel`. Todo lo demás (`var_carpeta`, `api_version`, auth y cabeceras) se hereda de \"3. Variables y herencia\" y, por encima, del entorno y de Global.",
+        "headers": [],
+        "name": "3.1 Subcarpeta",
+        "sortPriority": 10
+      },
+      {
+        "model": "folder",
+        "id": "fl_demologin01",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {
+          "token": "${[ access_token ]}"
+        },
+        "authenticationType": "bearer",
+        "description": "## Objetivo\nMostrar cómo Yaak sustituye a los scripts pre/post request (que no tiene) para el caso más típico: hacer login, guardar el token y usarlo en el resto de peticiones.\n\n## Cómo está montado\n1. La carpeta tiene una variable de carpeta `access_token` cuyo valor no es fijo, sino `${[ response.body.path(request='rq_demologin01' (la petición \"1. Login\"), path='$.accessToken', behavior='ttl', ttl='1800') ]}`.\n2. La carpeta usa auth **Bearer** con `${[ access_token ]}`; las peticiones la heredan.\n3. \"1. Login\" tiene auth **No Auth** para no depender de sí misma.\n\n## Resultado\n- Sin enviar el login, lanza \"2. Mi perfil\": Yaak ve que el login no tiene respuesta, lo envía automáticamente, extrae el token y lo usa.\n- Con `behavior='ttl'` y `ttl='1800'`, el login se repite solo cuando su última respuesta tiene más de 30 minutos (el token caduca a los 30 minutos: `expiresInMins: 30`).\n\n## Dónde verlo\nAjustes de la carpeta (clic derecho > Settings) > Variables y Auth.\n\nAPI usada: dummyjson.com (usuario de prueba público).",
+        "headers": [],
+        "name": "7. Login y token automático",
+        "sortPriority": 7
+      },
+      {
+        "model": "folder",
+        "id": "fl_demosecur01",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "## Objetivo\nMostrar cómo Yaak protege valores sensibles para poder compartir el workspace (por ejemplo en git) sin exponer secretos.\n\n## Conceptos\n- `secure(...)` guarda el valor cifrado (ChaCha20-Poly1305). En el YAML de la carpeta sincronizada solo aparece el texto cifrado.\n- Al activar el cifrado se crea una **clave de workspace** (formato `YKV2DK-...`). Hay que guardarla: es necesaria para descifrar en otro equipo.\n- Con el cifrado activo, los campos sensibles (cabecera `Authorization`, contraseñas de auth, valores de variables de entorno) se cifran por defecto.\n- Si un entorno compartible tiene valores sin cifrar, Yaak muestra un aviso.\n\nEste workspace ya tiene el cifrado activado.",
+        "headers": [],
+        "name": "8. Secretos cifrados",
+        "sortPriority": 8
+      },
+      {
+        "model": "folder",
+        "id": "fl_democurl001",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "## Objetivo\nMostrar la integración con cURL, el formato habitual para compartir peticiones (documentación de APIs, DevTools del navegador, compañeros).\n\n## Funcionalidades\n- **Pegar en la barra de URL:** un comando cURL pegado en la URL se convierte en la petición (método, cabeceras, body).\n- **Detección en el portapapeles:** si copias un cURL, Yaak muestra un botón en la cabecera para importarlo como petición nueva.\n- **Importar fichero:** un fichero con varios comandos cURL crea una petición por comando.\n- **Copiar como cURL:** clic derecho en cualquier petición > Copy as Curl.",
+        "headers": [],
+        "name": "9. Importar y copiar cURL",
+        "sortPriority": 9
+      },
+      {
+        "model": "folder",
+        "id": "fl_demoplugin1",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "## Objetivo\nMostrar que Yaak se puede ampliar con plugins propios escritos en TypeScript, y enseñar los que hemos desarrollado.\n\n## Plugins\n| Plugin | Funciones | Para qué sirve |\n|---|---|---|\n| yaak-str-transform | `str.transform`, `str.replace` | Convertir textos entre estilos (camelCase, snake_case, slug...) y buscar/reemplazar con regex |\n| yaak-select | `select.choose`, `select.fromEnv` | Mostrar un desplegable al enviar para elegir un valor, con opciones fijas o tomadas de una variable de entorno |\n| yaak-aws-secret | `aws.secret` | Leer una clave de un secreto JSON de AWS Secrets Manager |\n| yaak-aws-parameter | `aws.parameter` | Leer un parámetro (o una clave dentro de su JSON) de AWS SSM Parameter Store |\n| yaak-lastpass-field | `lastpass.field` | Leer usuario, contraseña, URL, notas o un campo personalizado de LastPass |\n\n## Instalación\n1. Compilar cada plugin: `npm install` y `npm run build` (o `npx yaak plugin build`) en su carpeta de `yaak_collections/pluggins`.\n2. En Yaak: Settings > Plugins > añadir plugin local apuntando a la carpeta del plugin (la que contiene `build/`).\n3. Las funciones aparecen en el autocompletado (`${[` o Ctrl+Espacio), igual que las de Yaak.\n\n## Requisitos de los plugins de secretos\n- **AWS**: AWS CLI v2 con sesión SSO activa (`aws sso login --profile <perfil>`). En Windows se ejecuta dentro de WSL (distro `Debian` por defecto).\n- **LastPass**: `lpass` con sesión iniciada (`lpass login <email>`), también vía WSL en Windows.\n- Antes de la demo, cambia en las variables de esta carpeta los valores de ejemplo (`aws_*`, `lastpass_entry`) por recursos reales.\n\n## Seguridad en la demo\nLas peticiones de secretos **no envían el valor real** a httpbin.org (es un servicio público): envían solo su hash SHA-256 para demostrar que se ha resuelto. El valor real se ve haciendo clic en la etiqueta (vista previa local).\n\n## Mensaje clave\nSi Yaak no tiene una integración, se programa: los plugins de secretos tienen unas 300 líneas y se apoyan en las CLIs que ya usamos.",
+        "headers": [],
+        "name": "10. Plugins propios",
+        "sortPriority": 10.0
+      },
+      {
+        "model": "folder",
+        "id": "fl_demostress1",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "## Objetivo\nMostrar que una colección de Yaak se puede ejecutar desde la terminal con el CLI, sin abrir la aplicación: útil para scripts, tareas programadas o integración continua.\n\n## Requisito: Yaak CLI\nEste apartado necesita el **CLI de Yaak**, que es un programa aparte de la aplicación de escritorio y no viene incluido con ella.\n\n- Necesita Node.js y npm para instalarse.\n- Instalación (una sola vez):\n  ```\n  npm install -g --allow-scripts=@yaakapp/cli @yaakapp/cli\n  ```\n  El paquete ejecuta un script `postinstall` que prepara el binario. Las versiones recientes de npm lo bloquean por defecto y avisan con `install-scripts ... not yet covered by allowScripts`; `--allow-scripts=@yaakapp/cli` lo autoriza. **Ojo:** el comando que propone ese aviso no incluye el nombre del paquete al final y falla con `Could not read package.json`.\n  Alternativa (autoriza el script para siempre):\n  ```\n  npm config set allow-scripts=@yaakapp/cli --location=user\n  npm install -g @yaakapp/cli\n  ```\n- Comprobación:\n  ```\n  yaak --version\n  ```\n  Si responde `command not found` / \"no se reconoce como comando\", el CLI no está instalado o la carpeta global de npm no está en el `PATH`.\n- Debe instalarse en el **mismo equipo y sistema** que la aplicación (en Windows, en Windows y no en WSL), porque lee la misma base de datos local.\n- Antes de la demo, comprueba que `yaak workspace list` muestra \"Demo Yaak\".\n- Si `yaak send` responde `Could not resolve ID '...' as request, folder, or workspace` o `yaak workspace list` dice `No workspaces found`, el CLI está leyendo otra base de datos: casi siempre es que se ha instalado en WSL y la app está en Windows. El CLI **no lee los archivos `yaak.*.yaml`**, sino la base de datos de la app (en Windows, `%APPDATA%\\app.yaak.desktop`). Solución: instálalo y ejecútalo desde PowerShell. Desde una terminal de WSL se puede llamar al de Windows con `cmd.exe /c yaak send rq_demostres01 -e ev_demodev0001`.\n\n## Descubrir los IDs\nLos comandos trabajan con IDs. Para consultarlos:\n```\nyaak workspace list\nyaak folder list wk_demo000001\nyaak request list wk_demo000001\nyaak environment list wk_demo000001\n```\nEn la app también se ven en el nombre de los archivos sincronizados (`yaak.<id>.yaml`).\n\n## Entorno: usa siempre `-e`\nEl CLI **no usa el entorno seleccionado en la app**. Sin `-e` solo aplica Global Variables y las variables de carpeta, así que las peticiones que usan `echo_url` (definida en Desarrollo y Producción) fallan con:\n```\nVariable \"echo_url\" is not defined in active environment\n```\n`-e` recibe el **ID** del entorno, no el nombre: Desarrollo es `ev_demodev0001` y Producción `ev_demoprod001` (lista completa con `yaak environment list wk_demo000001`).\n\n## Lanzar peticiones\n| Comando | Qué hace |\n|---|---|\n| `yaak send rq_demostres01 -e ev_demodev0001` | Envía una sola petición |\n| `yaak send fl_demostress1 -e ev_demodev0001` | Envía todas las peticiones de esta carpeta, en el orden de la barra lateral |\n| `yaak send fl_demostress1 -e ev_demodev0001 --parallel` | Las envía todas a la vez |\n| `yaak send fl_demostress1 -e ev_demodev0001 --fail-fast` | Para en la primera que falle |\n| `yaak send fl_demostress1 -e ev_demoprod001` | Usa el entorno Producción en vez de Desarrollo |\n| `yaak send fl_demostress1 -e ev_demodev0001 -v` | Muestra los detalles: URL, cabeceras enviadas y recibidas, y el código de estado |\n\nAl enviar una carpeta termina con un resumen:\n```\nSend summary: 3 succeeded, 0 failed\n```\n\n## Lanzar toda la colección\n`yaak send` acepta también el ID de un workspace o de una carpeta raíz, e incluye todas las subcarpetas:\n```\nyaak send wk_demo000001 -e ev_demodev0001\n```\n- Sin `--parallel`, las peticiones se envían **una detrás de otra** en el orden de la barra lateral; con `--parallel`, todas a la vez.\n- Sin `--fail-fast` continúa aunque alguna falle y al final muestra `Send summary: X succeeded, Y failed`; con `--fail-fast` para en la primera.\n- El código de salida es distinto de 0 si algún envío falla.\n\n**En este workspace no conviene lanzarlo entero**:\n- `prompt.text`, `select.choose` y `select.fromEnv` **preguntan en la terminal** y la ejecución se queda esperando; sin terminal interactiva (por ejemplo, en un pipeline) fallan con `cannot prompt in non-interactive mode`.\n- Los plugins de AWS y LastPass (carpeta 10) fallan con los valores de ejemplo o sin sesión iniciada.\n- Las peticiones lentas alargan la ejecución si no se usa `--parallel`.\n\nPara enseñarlo está la carpeta **\"12. Colección completa (CLI)\"**: 6 peticiones sencillas e independientes que se lanzan sin intervención y sin `-e`.\n```\nyaak send fl_demobat0001\n```\nResultado esperado: `Send summary: 6 succeeded, 0 failed`.\n\n## Qué enseñar\n1. Ejecuta `yaak send fl_demostress1 -e ev_demodev0001` en una terminal junto a Yaak.\n2. Abre las peticiones de esta carpeta en Yaak: las respuestas aparecen en su historial, igual que si las hubieras enviado desde la app.\n3. Repite con `-v` para ver el detalle y con `-e ev_demoprod001` para cambiar de entorno.\n4. Comprueba el código de salida (`echo $?` o `$LASTEXITCODE` en PowerShell): es distinto de 0 si algún envío falla, así que se puede usar en un pipeline.\n\n## A tener en cuenta\n- Un 4xx o 5xx cuenta como envío correcto; solo fallan los errores de red o de plantilla.\n- Variables, autenticación y funciones de plantilla funcionan igual que en la app. Las que piden datos al usuario (`prompt.text`, `select.choose`) no tienen sentido en una ejecución desatendida: evita esas carpetas o lanza peticiones concretas.\n- En la app existe el equivalente: clic derecho en una carpeta > **Send All** (las envía a la vez).",
+        "headers": [],
+        "name": "11. Ejecutar desde el CLI",
+        "sortPriority": 11.0
+      },
+      {
+        "model": "folder",
+        "id": "fl_demobat0001",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "## Objetivo\nUna colección pequeña que se lanza **entera, de una vez y sin intervención** desde el CLI: el caso de una batería de comprobaciones en un pipeline o una tarea programada.\n\n## Cómo lanzarla\n```\nyaak send fl_demobat0001\n```\n- Las 6 peticiones se envían una detrás de otra, en el orden de la lista.\n- Resultado esperado: `Send summary: 6 succeeded, 0 failed`.\n- No hace falta `-e`: la URL está en una variable de esta carpeta (`api` = `https://httpbin.org`).\n- Variantes: `-v` para ver cada petición y su código de estado, `--parallel` para enviarlas todas a la vez, `--fail-fast` para parar en el primer fallo.\n\n## Las peticiones\n1. **Comprobar servicio**: GET simple.\n2. **Crear elemento**: POST con body JSON.\n3. **Actualizar elemento**: PUT con body JSON.\n4. **Borrar elemento**: DELETE.\n5. **Enviar cabecera**: GET con una cabecera propia.\n6. **Comprobar estado 200**: GET que debe devolver 200.\n\nTodas son independientes: no dependen de otras peticiones, de entornos ni de plugins.\n\n## Qué enseñar\n1. Ejecuta el comando en una terminal junto a Yaak.\n2. Abre cualquier petición de esta carpeta: la respuesta recién recibida aparece en su historial.\n3. Ejecuta `echo $?` (bash) o `$LASTEXITCODE` (PowerShell): `0` si todo ha ido bien. Si la API no responde, el código es distinto de 0 y un pipeline se marcaría como fallido.\n\n## Comparativa con el runner\nPara comentar después de la demo: ver la petición **\"Comparativa: Yaak CLI vs Collection Runner / Newman\"** en la carpeta \"13. Para comentar: Yaak vs runner\".\n\n## Requisito\nCLI de Yaak instalado en el mismo sistema que la app (ver la Info de \"11. Ejecutar desde el CLI\").",
+        "headers": [],
+        "name": "12. Colección completa (CLI)",
+        "sortPriority": 12.0
+      },
+      {
+        "model": "folder",
+        "id": "fl_democomp01",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "Material para comentar con el equipo tras la demo. Abre la petición de esta carpeta y mira su pestaña Info.",
+        "headers": [],
+        "name": "13. Para comentar: Yaak vs runner",
+        "sortPriority": 13.0
+      },
+      {
+        "model": "folder",
+        "id": "fl_demogit0001",
+        "workspaceId": "wk_demo000001",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "Compartir las colecciones con el equipo usando git. Abre la petición de esta carpeta y mira su pestaña Info.",
+        "headers": [],
+        "name": "14. Compartir con git",
+        "sortPriority": 14.0
+      }
+    ],
+    "httpRequests": [
+      {
+        "model": "http_request",
+        "id": "rq_demolist001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demousers01",
+        "name": "Listar posts (con query params)",
+        "method": "GET",
+        "url": "${[ base_url ]}/posts",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "userId",
+            "value": "1"
+          },
+          {
+            "enabled": false,
+            "name": "_limit",
+            "value": "5"
+          }
+        ],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 1,
+        "description": "## Objetivo\nMostrar la petición más básica: un GET que usa variables de entorno y query params.\n\n## Qué enseñar\n- La URL usa `${[ base_url ]}`: el valor sale del entorno activo. Cambia de entorno (Desarrollo / Producción) y la petición apunta al nuevo servidor sin tocarla.\n- La pestaña de params muestra `userId` y `_limit` como tabla editable.\n- `_limit` está desactivado: actívalo con el checkbox y vuelve a enviar para ver cómo cambia la respuesta (5 resultados).\n- En la respuesta, el visor JSON con resaltado y el filtro JSONPath (por ejemplo `$[*].title`).\n\n## Por qué está en la demo\nEs el punto de partida: enseña la interfaz básica y el concepto de entornos, en el que se apoya el resto de la colección."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoget0001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demousers01",
+        "name": "Obtener un post (path param)",
+        "method": "GET",
+        "url": "${[ base_url ]}/posts/:id",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":id",
+            "value": "1"
+          }
+        ],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 2,
+        "description": "## Objetivo\nMostrar los path params.\n\n## Qué enseñar\n- La URL contiene `:id`. Yaak lo detecta y lo muestra como un parámetro editable en la pestaña de params, separado de los query params.\n- Cambia el valor de `id` (1, 2, 50...) y envía: la URL final se construye automáticamente.\n\n## Por qué está en la demo\nEvita editar la URL a mano y deja claro qué partes de la ruta son variables."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_democreate01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demousers01",
+        "name": "Crear post (JSON)",
+        "method": "POST",
+        "url": "${[ base_url ]}/posts",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "text": "{\n  \"title\": \"Hola desde Yaak\",\n  \"body\": \"Creado el ${[ timestamp.unix() ]}\",\n  \"userId\": 1\n}"
+        },
+        "bodyType": "application/json",
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 3,
+        "description": "## Objetivo\nMostrar un POST con body JSON y funciones de plantilla dentro del body.\n\n## Qué enseñar\n- Editor JSON con resaltado de sintaxis y formateo.\n- El body incluye `${[ timestamp.unix() ]}`: se evalúa en cada envío, así que cada petición lleva un valor distinto.\n- La respuesta (201 Created) devuelve el objeto creado con su nuevo `id`.\n\n## Por qué está en la demo\nEs el caso más habitual al probar APIs: crear recursos con datos dinámicos sin editarlos a mano cada vez."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoupdate1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demousers01",
+        "name": "Actualizar post (PUT)",
+        "method": "PUT",
+        "url": "${[ base_url ]}/posts/1",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "text": "{\n  \"id\": 1,\n  \"title\": \"Título actualizado\",\n  \"body\": \"Contenido nuevo\",\n  \"userId\": 1\n}"
+        },
+        "bodyType": "application/json",
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 4,
+        "description": "## Objetivo\nCompletar el CRUD con un PUT y repasar la información de la respuesta.\n\n## Qué enseñar\n- Barra de la respuesta: código de estado, tiempo y tamaño.\n- Pestaña de cabeceras de la respuesta.\n- Pestaña Timeline: los pasos de la petición (DNS, conexión, envío, recepción).\n\n## Por qué está en la demo\nSirve para detenerse en todo lo que Yaak muestra de una respuesta, más allá del body."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demodelete1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demousers01",
+        "name": "Borrar post",
+        "method": "DELETE",
+        "url": "${[ base_url ]}/posts/1",
+        "urlParameters": [],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 5,
+        "description": "## Objetivo\nCerrar el CRUD con un DELETE y mostrar el historial de respuestas.\n\n## Qué enseñar\n- Envía la petición varias veces y abre el historial de respuestas: Yaak guarda cada una y puedes volver a consultarlas o compararlas.\n- La respuesta de un DELETE suele venir vacía; Yaak lo indica claramente.\n\n## Por qué está en la demo\nEl historial es muy útil para depurar: puedes comparar respuestas sin repetir la petición."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demochain01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demochain01",
+        "name": "Paso 1: obtener un usuario",
+        "description": "## Objetivo\nPrimera parte del encadenamiento de peticiones.\n\n## Qué enseñar\n- Pide el usuario con id 3. Su respuesta es la fuente de datos de \"Paso 2\".\n- Ejecútala primero y señala el campo `id` en la respuesta: es el que usará la siguiente petición.\n\n## Por qué está en la demo\nPrepara el ejemplo de encadenamiento, uno de los puntos fuertes de Yaak.",
+        "method": "GET",
+        "url": "${[ base_url ]}/users/3",
+        "urlParameters": [],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 1
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demochain02",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demochain01",
+        "name": "Paso 2: posts del usuario (usa respuesta del paso 1)",
+        "description": "## Objetivo\nMostrar el encadenamiento de peticiones: usar datos de una respuesta en otra petición.\n\n## Qué enseñar\n- El query param `userId` vale `${[ response.body.path(...) ]}`: lee `$.id` de la respuesta de \"Paso 1\".\n- Haz clic en la etiqueta de la función para ver sus argumentos (petición origen, JSONPath, comportamiento) y la vista previa del valor.\n- Con `behavior='smart'`, si \"Paso 1\" no tiene respuesta, Yaak la lanza automáticamente antes.\n- Cambia el id en \"Paso 1\" (por ejemplo a 5), envía las dos y comprueba que el resultado cambia.\n\n## Por qué está en la demo\nElimina el copiar y pegar entre peticiones: típico con ids recién creados o tokens de login.",
+        "method": "GET",
+        "url": "${[ base_url ]}/posts",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "userId",
+            "value": "${[ response.body.path(request='rq_demochain01', path='$.id', behavior='smart') ]}"
+          }
+        ],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 2
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobearer01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoauth001",
+        "name": "Bearer token",
+        "method": "GET",
+        "url": "${[ echo_url ]}/bearer",
+        "urlParameters": [],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {
+          "token": "${[ token ]}"
+        },
+        "authenticationType": "bearer",
+        "sortPriority": 3,
+        "description": "## Objetivo\nMostrar la autenticación Bearer con un token guardado en una variable.\n\n## Qué enseñar\n- Pestaña Auth: tipo Bearer, con el token `${[ token ]}` definido en las variables globales.\n- httpbin devuelve el token recibido, así que se ve que se ha enviado correctamente.\n- Cambia el valor de `token` en el entorno global y vuelve a enviar: todas las peticiones que lo usan se actualizan.\n\n## Por qué está en la demo\nMantener los secretos en variables permite cambiarlos en un único sitio y no repetirlos en cada petición."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobasic001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoauth001",
+        "name": "Basic auth",
+        "method": "GET",
+        "url": "${[ echo_url ]}/basic-auth/usuario/clave",
+        "urlParameters": [],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {
+          "username": "usuario",
+          "password": "clave"
+        },
+        "authenticationType": "basic",
+        "sortPriority": 2,
+        "description": "## Objetivo\nMostrar la autenticación Basic.\n\n## Qué enseñar\n- Pestaña Auth: tipo Basic con usuario `usuario` y clave `clave`. Yaak genera la cabecera `Authorization` por ti.\n- Respuesta 200 con `authenticated: true`.\n- Cambia la clave y envía: la respuesta pasa a 401, lo que permite enseñar también un fallo de autenticación.\n\n## Por qué está en la demo\nMuestra que Yaak soporta varios tipos de autenticación sin construir las cabeceras a mano."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoheaders1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoauth001",
+        "name": "Cabeceras personalizadas",
+        "method": "GET",
+        "url": "${[ echo_url ]}/headers",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "X-Demo",
+            "value": "yaak"
+          },
+          {
+            "enabled": true,
+            "name": "X-Request-Id",
+            "value": "${[ uuid.v4() ]}"
+          }
+        ],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 1,
+        "description": "## Objetivo\nMostrar cabeceras personalizadas, estáticas y dinámicas.\n\n## Qué enseñar\n- `X-Demo` es una cabecera fija.\n- `X-Request-Id` usa `${[ uuid.v4() ]}`, que genera un UUID nuevo en cada envío.\n- httpbin devuelve las cabeceras recibidas: envía dos veces y compara el UUID.\n- Desactiva una cabecera con el checkbox para enseñar que se puede excluir sin borrarla.\n\n## Por qué está en la demo\nLas cabeceras de correlación o trazabilidad son habituales y aquí se generan solas."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoform0001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoother01",
+        "name": "Formulario urlencoded",
+        "method": "POST",
+        "url": "${[ echo_url ]}/post",
+        "urlParameters": [],
+        "headers": [],
+        "body": {
+          "form": [
+            {
+              "enabled": true,
+              "name": "nombre",
+              "value": "Ada"
+            },
+            {
+              "enabled": true,
+              "name": "lenguaje",
+              "value": "Rust"
+            }
+          ]
+        },
+        "bodyType": "application/x-www-form-urlencoded",
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 1,
+        "description": "## Objetivo\nMostrar otro tipo de body: formulario `application/x-www-form-urlencoded`.\n\n## Qué enseñar\n- El body se edita como una tabla clave/valor, no como texto.\n- httpbin devuelve los campos recibidos en `form`.\n- Desde el selector de tipo de body se ven las demás opciones (JSON, multipart, binario, XML...).\n\n## Por qué está en la demo\nMuestra que Yaak no se limita a JSON y que cada tipo de body tiene su propio editor."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demodelay001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoother01",
+        "name": "Respuesta lenta (2s)",
+        "method": "GET",
+        "url": "${[ echo_url ]}/delay/2",
+        "urlParameters": [],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 3,
+        "description": "## Objetivo\nMostrar el comportamiento de Yaak ante una respuesta lenta.\n\n## Por qué existe\nEn una demo las APIs responden en milisegundos y no se aprecia qué ocurre mientras se espera. `httpbin.org/delay/2` tarda 2 segundos a propósito para que dé tiempo a enseñarlo.\n\n## Qué enseñar\n- El indicador de carga mientras la petición está en curso.\n- Cancelar la petición antes de que termine (útil con APIs lentas o colgadas).\n- El tiempo de respuesta: unos 2 s frente a los ~100 ms del resto, lo que da pie a hablar de rendimiento.\n- Que la interfaz no se bloquea: mientras espera puedes seguir navegando y editando otras peticiones.\n\n## Extra\n- Cambia el número de la URL (`/delay/5`) para alargar la espera. El máximo de httpbin es 10 s.\n- Si pones un valor mayor que el timeout configurado (Workspace Settings > Request timeout), enseñas cómo Yaak gestiona un timeout."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demostatus01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoother01",
+        "name": "Error 404",
+        "method": "GET",
+        "url": "${[ echo_url ]}/status/404",
+        "urlParameters": [],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 2,
+        "description": "## Objetivo\nMostrar cómo se ve una respuesta de error.\n\n## Qué enseñar\n- El código 404 aparece resaltado en otro color, frente al verde de las respuestas correctas.\n- Cambia el número de la URL (`/status/500`, `/status/401`, `/status/201`) para mostrar otros códigos y sus colores.\n\n## Por qué está en la demo\nIdentificar errores de un vistazo es clave al depurar."
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoprompt01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demofunc001",
+        "name": "Prompt: pedir datos al enviar",
+        "description": "## Objetivo\nMostrar la función `prompt.text`: pedir datos al usuario en el momento de enviar.\n\n## Qué enseñar\n- Al pulsar Send, Yaak abre un diálogo pidiendo el nombre (con valor por defecto `Ada`) y la contraseña.\n- La contraseña usa `password=true`, así que se escribe oculta.\n- httpbin devuelve el body recibido en `json`, donde se ven los valores introducidos.\n- Haz clic en la etiqueta `prompt.text` del body para mostrar sus opciones (label, título, valor por defecto, password).\n\n## Por qué está en la demo\nPermite trabajar con datos sensibles o variables (contraseñas, códigos OTP, ids puntuales) sin guardarlos en la colección ni en git.",
+        "method": "POST",
+        "url": "${[ echo_url ]}/post",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "text": "{\n  \"nombre\": \"${[ prompt.text(label='Nombre', title='¿Quién eres?', defaultValue='Ada') ]}\",\n  \"password\": \"${[ prompt.text(label='Contraseña', title='Introduce la contraseña', password=true) ]}\"\n}"
+        },
+        "bodyType": "application/json",
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 3
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demofuncs001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demofunc001",
+        "name": "Funciones de plantilla (uuid, random, hash, base64...)",
+        "description": "## Objetivo\nMostrar el catálogo de funciones de plantilla.\n\n## Qué enseñar\n- El body usa `uuid.v4()`, `timestamp.unix()`, `timestamp.iso8601()`, `random.range()`, `hash.sha256()` y `base64.encode()`.\n- Envía varias veces: los valores cambian en cada envío (salvo el hash y el base64, que dependen solo de su entrada).\n- Escribe `${[` en cualquier campo (o pulsa Ctrl+Espacio) para ver el autocompletado con todas las funciones y variables.\n- Haz clic en una etiqueta para editar sus argumentos con vista previa del resultado.\n\n## Por qué está en la demo\nLas funciones evitan generar datos de prueba a mano y se pueden ampliar con plugins.",
+        "method": "POST",
+        "url": "${[ echo_url ]}/post",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "text": "{\n  \"uuid\": \"${[ uuid.v4() ]}\",\n  \"timestamp_unix\": \"${[ timestamp.unix() ]}\",\n  \"fecha_iso\": \"${[ timestamp.iso8601() ]}\",\n  \"aleatorio\": \"${[ random.range(min='1', max='100') ]}\",\n  \"sha256\": \"${[ hash.sha256(input='yaak') ]}\",\n  \"base64\": \"${[ base64.encode(value='hola yaak') ]}\"\n}"
+        },
+        "bodyType": "application/json",
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 1
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoprmchain1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demofunc001",
+        "name": "Reutilizar respuesta anterior (prompt + uuid)",
+        "description": "## Objetivo\nCombinar funciones de plantilla con encadenamiento de peticiones.\n\n## Qué enseñar\n- El query param `uuid_previo` lee `$.json.uuid` de la respuesta de \"Funciones de plantilla\".\n- Ejecuta antes aquella petición y comprueba que el UUID que devuelve esta coincide con el generado allí.\n- Vuelve a enviar \"Funciones de plantilla\" y después esta: el valor se actualiza.\n\n## Por qué está en la demo\nDemuestra que un valor generado dinámicamente en una petición se puede reutilizar en otra, sin copiarlo a mano.",
+        "method": "GET",
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "uuid_previo",
+            "value": "${[ response.body.path(request='rq_demofuncs001', path='$.json.uuid', behavior='smart') ]}"
+          }
+        ],
+        "headers": [],
+        "body": {},
+        "bodyType": null,
+        "authentication": {},
+        "authenticationType": null,
+        "sortPriority": 4
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoherenc1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoherenc1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nVer qué valor toma cada variable cuando la petición está en la carpeta 3.\n\n## Qué enseñar\n- Envía la petición y mira `args` en la respuesta de httpbin:\n  - `nivel` = **Carpeta 3**: la carpeta gana al entorno y a Global.\n  - `api_version` = **v2**: la carpeta redefine el `v1` de Global.\n  - `var_entorno` viene del entorno activo y `var_global` de Global, porque la carpeta no las redefine.\n- Cambia de entorno (Desarrollo/Producción) y vuelve a enviar: solo cambia `var_entorno`; `nivel` sigue siendo \"Carpeta 3\".\n- En `headers` aparecen `Authorization: Bearer mi-token-secreto` y `X-Nivel-Cabecera`, ambos heredados de la carpeta (la petición tiene auth en Inherit y no define cabeceras).\n\n## Por qué está en la demo\nMuestra que la carpeta es un nivel más de configuración: agrupa peticiones que comparten valores sin tocar el entorno global.",
+        "headers": [],
+        "method": "GET",
+        "name": "Ver variables desde la carpeta",
+        "sortPriority": 1,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "${[ nivel ]}"
+          },
+          {
+            "enabled": true,
+            "name": "var_global",
+            "value": "${[ var_global ]}"
+          },
+          {
+            "enabled": true,
+            "name": "var_entorno",
+            "value": "${[ var_entorno ]}"
+          },
+          {
+            "enabled": true,
+            "name": "var_carpeta",
+            "value": "${[ var_carpeta ]}"
+          },
+          {
+            "enabled": true,
+            "name": "api_version",
+            "value": "${[ api_version ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoherenc2",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoherenc2",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nVer cómo una subcarpeta redefine una variable de su carpeta padre.\n\n## Qué enseñar\n- Compara con \"Ver variables desde la carpeta\":\n  - `nivel` = **Subcarpeta 3.1**: la subcarpeta gana a la carpeta.\n  - `var_carpeta` y `api_version` = v2 se heredan de la carpeta 3.\n  - `var_entorno` y `var_global` siguen viniendo del entorno y de Global.\n- La auth Bearer y `X-Nivel-Cabecera` también llegan heredadas de la carpeta 3, dos niveles por encima.\n\n## Por qué está en la demo\nDemuestra que la herencia es en cadena: cada nivel solo redefine lo que necesita y el resto lo recibe de arriba.",
+        "headers": [],
+        "method": "GET",
+        "name": "Ver variables desde la subcarpeta",
+        "sortPriority": 1,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "${[ nivel ]}"
+          },
+          {
+            "enabled": true,
+            "name": "var_global",
+            "value": "${[ var_global ]}"
+          },
+          {
+            "enabled": true,
+            "name": "var_entorno",
+            "value": "${[ var_entorno ]}"
+          },
+          {
+            "enabled": true,
+            "name": "var_carpeta",
+            "value": "${[ var_carpeta ]}"
+          },
+          {
+            "enabled": true,
+            "name": "api_version",
+            "value": "${[ api_version ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoherenc3",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoherenc2",
+        "authentication": {},
+        "authenticationType": "none",
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar que la propia petición tiene la última palabra.\n\n## Qué enseñar\n- El query param `nivel` está escrito a mano como **Petición**: un valor fijo en la petición no depende de ninguna variable.\n- `api_version` usa `${[ api_version ]}` (v2, heredado) para comparar con el valor fijo.\n- La cabecera `X-Nivel-Cabecera: petición` sustituye a la de la carpeta porque tiene el mismo nombre.\n- La auth está en **No Auth**: anula la Bearer heredada; en la respuesta ya no aparece `Authorization`.\n- Cambia la auth a \"Inherit\" y vuelve a enviar para que reaparezca el token.\n\n## Por qué está en la demo\nCierra la explicación: Global > Entorno > Carpeta > Subcarpeta > Petición, y cada nivel puede redefinir lo heredado.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "X-Nivel-Cabecera",
+            "value": "petición"
+          }
+        ],
+        "method": "GET",
+        "name": "Sobrescribir en la petición",
+        "sortPriority": 2,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "nivel",
+            "value": "Petición"
+          },
+          {
+            "enabled": true,
+            "name": "api_version",
+            "value": "${[ api_version ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demologin01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demologin01",
+        "authentication": {},
+        "authenticationType": "none",
+        "body": {
+          "text": "{\n  \"username\": \"${[ usuario ]}\",\n  \"password\": \"${[ password ]}\",\n  \"expiresInMins\": 30\n}"
+        },
+        "bodyType": "application/json",
+        "description": "## Objetivo\nObtener el token. Es la petición de la que dependen las demás de la carpeta.\n\n## Qué enseñar\n- Body JSON con `${[ usuario ]}` y `${[ password ]}`, variables de la carpeta.\n- Auth en **No Auth**: anula el Bearer de la carpeta (si heredara, dependería de su propio token).\n- La respuesta devuelve `accessToken`, que la variable `access_token` lee con JSONPath.\n- No hace falta enviarla a mano: las demás peticiones la disparan cuando el token no existe o ha caducado.\n\n## Por qué está en la demo\nEs el patrón \"login y guarda el token\" que en Postman se hace con un script; en Yaak no hace falta código.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "name": "1. Login",
+        "sortPriority": 1,
+        "url": "${[ login_url ]}/auth/login",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demologin02",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demologin01",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nDemostrar que el token se obtiene y se envía solo.\n\n## Qué enseñar\n1. Borra el historial de respuestas de \"1. Login\" (o no la envíes nunca).\n2. Envía esta petición: Yaak lanza primero el login, extrae `accessToken` y lo pone en `Authorization: Bearer ...`.\n3. La respuesta es el perfil de Emily: el token es válido.\n4. Abre \"1. Login\" y verás que tiene una respuesta nueva que no has enviado tú.\n5. Pasa el ratón por `access_token` en la pestaña Auth para ver el token resuelto.\n\n## Por qué está en la demo\nEs el momento clave de la demo: autenticación sin scripts y sin copiar tokens a mano.",
+        "headers": [],
+        "method": "GET",
+        "name": "2. Mi perfil (token automático)",
+        "sortPriority": 2,
+        "url": "${[ login_url ]}/auth/me",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demologin03",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demologin01",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar que el token se reutiliza y no se pide uno nuevo en cada petición.\n\n## Qué enseñar\n- Envíala después de \"2. Mi perfil\": usa el mismo token, sin nuevo login (mira que \"1. Login\" no tiene respuestas nuevas).\n- El login solo se repetirá cuando su última respuesta tenga más de 1800 s (TTL configurado en la variable).\n- Cambia el TTL a `10` en la variable `access_token`, espera 10 segundos y envía: ahora sí se hace login de nuevo.\n\n## Por qué está en la demo\nEnseña el control de caducidad (`behavior='ttl'`), que evita tokens caducados sin repetir el login en cada envío.",
+        "headers": [],
+        "method": "GET",
+        "name": "3. Productos (reutiliza el token)",
+        "sortPriority": 3,
+        "url": "${[ login_url ]}/auth/products",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "limit",
+            "value": "3"
+          },
+          {
+            "enabled": true,
+            "name": "select",
+            "value": "title,price"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demosecur01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demosecur01",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nVer el antes y el después de cifrar un valor.\n\n## Qué enseñar\n1. **Antes:** abre `yaak.ev_demodev0001.yaml` (entorno Desarrollo) en un editor o con `git diff`: `secreto` se ve en claro (`palabra_secreta_desa`).\n2. Envía esta petición: httpbin devuelve la cabecera `X-Secreto` con el valor.\n3. **Cifrar:** edita el entorno Desarrollo y convierte el valor de `secreto` en un valor cifrado (opción de cifrar del campo, o escribiendo `secure` con Ctrl+Espacio).\n4. **Después:** vuelve a abrir el YAML: el valor es ahora un texto cifrado ilegible.\n5. Envía de nuevo: la petición sigue funcionando igual, porque Yaak descifra el valor al enviar.\n6. Muestra dónde está la clave del workspace: Workspace Settings > Encryption.\n\n## Por qué está en la demo\nResponde a la pregunta típica: \"si guardo la colección en git, ¿se suben las contraseñas?\". Con el cifrado, no.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "X-Secreto",
+            "value": "${[ secreto ]}"
+          }
+        ],
+        "method": "GET",
+        "name": "Usar un secreto cifrado",
+        "sortPriority": 1,
+        "url": "${[ echo_url ]}/headers",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_democurl001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_democurl001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nConvertir un comando cURL en una petición de Yaak pegándolo en la barra de URL.\n\n## Qué enseñar\n1. Copia este comando:\n\n```\ncurl -X POST 'https://httpbin.org/anything?origen=curl' -H 'Content-Type: application/json' -H 'X-Demo: importado-desde-curl' -d '{\"importado\": true, \"herramienta\": \"curl\"}'\n```\n\n2. Selecciona toda la URL de esta petición y pega: Yaak la sustituye por el método POST, la URL con el query param, las dos cabeceras y el body JSON del comando.\n3. Revisa las pestañas Params, Headers y Body para enseñar que todo se ha separado correctamente.\n4. Envía: httpbin devuelve lo recibido.\n5. Variante: copia el comando sin estar en Yaak y vuelve a la ventana; aparece el botón para importarlo como petición nueva.\n\nTruco: en Chrome/Firefox, DevTools > Network > clic derecho en una petición > Copy as cURL, y pégalo aquí.\n\n## Por qué está en la demo\nReproducir en Yaak una petición de la documentación o del navegador lleva segundos.",
+        "headers": [],
+        "method": "GET",
+        "name": "Importar desde cURL (pega aquí)",
+        "sortPriority": 1,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_democurl002",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_democurl001",
+        "authentication": {
+          "token": "${[ token ]}"
+        },
+        "authenticationType": "bearer",
+        "body": {
+          "text": "{\n  \"mensaje\": \"copiado desde Yaak\",\n  \"entorno\": \"${[ ctx.environment() ]}\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "## Objetivo\nHacer el camino inverso: exportar una petición de Yaak como comando cURL.\n\n## Qué enseñar\n1. Clic derecho sobre esta petición en la barra lateral > **Copy as Curl**.\n2. Pégalo en una terminal y ejecútalo: obtienes la misma respuesta que en Yaak.\n3. Fíjate en que las variables (`${[ echo_url ]}`, `${[ token ]}`) y la función `uuid.v4()` aparecen ya resueltas en el comando, con sus valores reales.\n\n## Por qué está en la demo\nSirve para compartir una petición con alguien que no usa Yaak o para usarla en scripts y CI.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "enabled": true,
+            "name": "X-Request-Id",
+            "value": "${[ uuid.v4() ]}"
+          }
+        ],
+        "method": "POST",
+        "name": "Copiar como cURL",
+        "sortPriority": 2,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demofuncs002",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demofunc001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"fechas\": {\n    \"ahora\": \"${[ timestamp.format(format='dd/MM/yyyy HH:mm:ss') ]}\",\n    \"manana_iso\": \"${[ timestamp.offset(expression='+1d') ]}\",\n    \"hace_una_semana\": \"${[ timestamp.format(date=timestamp.offset(expression='-7d'), format='dd/MM/yyyy') ]}\",\n    \"caduca_en_2h_unix\": \"${[ timestamp.unix(date=timestamp.offset(expression='+2h')) ]}\"\n  },\n  \"seguridad\": {\n    \"firma_hmac_hex\": \"${[ hmac.sha256(input='POST /anything', key=token, encoding='hex') ]}\",\n    \"sha256_hex\": \"${[ hash.sha256(input='yaak', encoding='hex') ]}\"\n  },\n  \"texto\": {\n    \"dominio_extraido_con_regex\": \"${[ regex.match(input=echo_url, regex='https?://([^/]+)') ]}\",\n    \"url_codificada\": \"${[ url.encode(value='hola mundo & más') ]}\"\n  },\n  \"de_otras_peticiones\": {\n    \"content_type_de_listar_posts\": \"${[ response.header(request='rq_demolist001', header='content-type', behavior='smart') ]}\"\n  },\n  \"contexto\": {\n    \"nombre_de_esta_peticion\": \"${[ request.name(requestId=ctx.request()) ]}\",\n    \"id_entorno_activo\": \"${[ ctx.environment() ]}\",\n    \"id_workspace\": \"${[ ctx.workspace() ]}\"\n  }\n}"
+        },
+        "bodyType": "application/json",
+        "description": "## Objetivo\nMostrar funciones de plantilla más avanzadas y que se pueden **anidar** (el resultado de una función como argumento de otra).\n\n## Qué enseñar\nEnvía y mira `json` en la respuesta de httpbin:\n- **Fechas:** `timestamp.format` con formato propio, `timestamp.offset` con expresiones como `+1d` o `-7d` (unidades y, M, d, h, m, s) y combinaciones anidadas (`format(offset(...))`).\n- **Seguridad:** `hmac.sha256` firma un texto usando la variable `token` como clave, el caso típico de APIs que exigen firmar peticiones. `hash.sha256` en hexadecimal.\n- **Texto:** `regex.match` extrae el dominio de la variable `echo_url` (devuelve el primer grupo de captura). `url.encode` codifica caracteres especiales.\n- **Otras peticiones:** `response.header` lee una cabecera de la respuesta de \"Listar posts\" (la envía sola si no tiene respuesta).\n- **Contexto:** `request.name(ctx.request())` devuelve el nombre de esta misma petición; `ctx.environment()` y `ctx.workspace()` los IDs activos. Cambia de entorno y vuelve a enviar para ver cambiar el ID.\n\n## Truco\nHaz clic en cualquier etiqueta para ver sus argumentos y la vista previa del resultado sin enviar la petición.\n\n## Por qué está en la demo\nCubre lo que en otras herramientas se resuelve con scripts: fechas relativas, firmas, extracción de texto y metadatos.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "name": "Más funciones (fechas, HMAC, regex, contexto)",
+        "sortPriority": 2,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugstr1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"original\": \"${[ texto_demo ]}\",\n  \"camelCase\": \"${[ str.transform(text=texto_demo, style='camelCase') ]}\",\n  \"snake_case\": \"${[ str.transform(text=texto_demo, style='snake_case') ]}\",\n  \"kebab-case\": \"${[ str.transform(text=texto_demo, style='kebab-case') ]}\",\n  \"PascalCase\": \"${[ str.transform(text=texto_demo, style='PascalCase') ]}\",\n  \"SCREAMING_SNAKE\": \"${[ str.transform(text=texto_demo, style='SCREAMING_SNAKE') ]}\",\n  \"Title Case\": \"${[ str.transform(text=texto_demo, style='Title Case') ]}\",\n  \"dot.case\": \"${[ str.transform(text=texto_demo, style='dot.case') ]}\",\n  \"slug_con_acentos\": \"${[ str.transform(text=texto_acentos, style='slug') ]}\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "## Objetivo\nMostrar `str.transform`, que convierte un texto a distintos estilos de nomenclatura.\n\n## Qué enseñar\n- Envía y mira `json` en la respuesta: el mismo texto (`texto_demo` = \"Mi Primer Texto de Demo\") en camelCase, snake_case, kebab-case, PascalCase, SCREAMING_SNAKE, Title Case y dot.case.\n- `slug` elimina tildes y eñes: \"Canción del Ñandú Pingüino\" pasa a `cancion-del-nandu-pinguino`.\n- Haz clic en una etiqueta: el desplegable **Style** muestra los 23 estilos con un ejemplo de cada uno y la vista previa se actualiza en directo (`previewType: live`).\n- El texto de entrada puede ser una variable (`text=texto_demo`), así que sirve para derivar identificadores de otros valores.\n\n## Casos de uso\nGenerar nombres de recursos, claves o slugs coherentes a partir de un único valor.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "name": "str.transform: estilos de texto",
+        "sortPriority": 1.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugstr2",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"literal\": \"${[ str.replace(text='foo-bar-baz', pattern='-', replacement='_') ]}\",\n  \"fecha_original\": \"${[ timestamp.format(format='yyyy-MM-dd') ]}\",\n  \"fecha_reordenada\": \"${[ str.replace(text=timestamp.format(format='yyyy-MM-dd'), pattern='([0-9]{4})-([0-9]{2})-([0-9]{2})', replacement='$3/$2/$1', regex='true') ]}\",\n  \"limpio\": \"${[ str.replace(text='¡Hola, Mundo! (v2.0) #demo', pattern='[^a-zA-Z ]+', replacement='', regex='true') ]}\",\n  \"limpio_y_kebab\": \"${[ str.transform(text=str.replace(text='¡Hola, Mundo! (v2.0) #demo', pattern='[^a-zA-Z ]+', replacement='', regex='true'), style='kebab-case') ]}\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "## Objetivo\nMostrar `str.replace`: reemplazo literal o con expresiones regulares y grupos de captura.\n\n## Qué enseñar\n- **Literal:** `foo-bar-baz` pasa a `foo_bar_baz` (reemplaza todas las apariciones).\n- **Regex con grupos:** la fecha de hoy en formato `yyyy-MM-dd` (generada con `timestamp.format`) se reordena a `dd/MM/yyyy` usando `$3/$2/$1`.\n- **Limpieza:** quita todo lo que no sea letra o espacio de un texto con símbolos.\n- **Combinación de plugins:** el resultado de `str.replace` se pasa a `str.transform` para obtener un identificador en kebab-case.\n- Al editar la etiqueta, el campo **Regex flags** solo aparece cuando se marca \"Treat pattern as regex\" (argumento dinámico).\n\n## Nota técnica\nDentro de una cadena de plantilla de Yaak, `\\` escapa el carácter siguiente, así que `\\d` se convierte en `d`. Por eso los ejemplos usan `[0-9]` en vez de `\\d`.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "name": "str.replace: buscar y reemplazar",
+        "sortPriority": 2.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugsel1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar `select.choose`: al enviar, Yaak abre un desplegable para elegir un valor de una lista fija. Es un `prompt.text` con opciones cerradas, sin errores al escribir.\n\n## Qué enseñar\n1. Envía: aparece el diálogo \"Elige el entorno destino\" con Desarrollo, Preproducción y Producción.\n2. Elige una opción: httpbin devuelve en `args.entorno` el **valor** (`dev`, `pre`, `pro`), no la etiqueta.\n3. Vuelve a enviar: con `sticky=true` aparece preseleccionada la última elección.\n4. El parámetro `formato` usa otro desplegable con opciones sin etiqueta (`json;xml;csv`), en las que etiqueta y valor coinciden.\n5. Si el mismo desplegable se usa varias veces en una petición, solo pregunta una vez.\n\n## Formato de las opciones\n`Etiqueta=valor; Etiqueta2=valor2` (separadas por `;`). El valor puede contener `/`, `#`, `:` o `,`.",
+        "headers": [],
+        "method": "GET",
+        "name": "select.choose: desplegable al enviar",
+        "sortPriority": 3.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "entorno",
+            "value": "${[ select.choose(options='Desarrollo=dev; Preproducción=pre; Producción=pro', label='Entorno', title='Elige el entorno destino', sticky=true) ]}"
+          },
+          {
+            "enabled": true,
+            "name": "formato",
+            "value": "${[ select.choose(options='json;xml;csv', label='Formato', title='Formato de salida', default='json') ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugsel2",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar `select.fromEnv`: las opciones del desplegable salen de una variable de entorno, así que cada entorno puede ofrecer una lista distinta sin tocar la petición.\n\n## Qué enseñar\n1. Con el entorno **Desarrollo** activo, envía: el desplegable ofrece Irlanda y París.\n2. Cambia a **Producción** y envía: ahora ofrece Irlanda y Fráncfort.\n3. Abre los entornos y enseña la variable `regiones_aws`: cambiar la lista ahí cambia el desplegable sin editar ninguna petición.\n\n## Por qué está en la demo\nCombina el plugin con la herencia de variables del bloque 3: la lista se mantiene en un solo sitio por entorno.",
+        "headers": [],
+        "method": "GET",
+        "name": "select.fromEnv: opciones según el entorno",
+        "sortPriority": 4.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "region",
+            "value": "${[ select.fromEnv(var='regiones_aws', label='Región', title='Elige la región de AWS', sticky=true) ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugaws1",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar `aws.secret`: obtener una clave de un secreto JSON de AWS Secrets Manager en el momento de enviar, sin copiarla a Yaak.\n\n## Antes de la demo\n- Inicia sesión: `aws sso login --profile <perfil>` (en WSL si usas Windows).\n- En las variables de la carpeta, cambia `aws_profile`, `aws_secret_name` y `aws_secret_key` por un secreto real.\n\n## Qué enseñar\n- La etiqueta usa variables: `aws.secret(secret=aws_secret_name, key=aws_secret_key, profile=aws_profile)`, así el mismo secreto puede variar por entorno.\n- El campo **key** admite rutas: `db.password`, `hosts[0]`, claves con puntos (`clients.admincli.secret`) o `['clave.rara']`.\n- Si la clave no existe, el error indica qué claves hay disponibles en ese nivel.\n- Si la sesión SSO ha caducado, el error indica el comando exacto para renovarla.\n\n## Seguridad\nEl valor real no se envía a httpbin: la petición manda solo su hash SHA-256 (`hash.sha256` anidado), que prueba que se ha resuelto sin exponerlo. Para ver el valor, haz clic en la etiqueta del plugin y pulsa la vista previa (`previewType: click`, solo se ejecuta bajo demanda).",
+        "headers": [],
+        "method": "GET",
+        "name": "aws.secret: AWS Secrets Manager",
+        "sortPriority": 5.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "secreto_sha256",
+            "value": "${[ hash.sha256(input=aws.secret(secret=aws_secret_name, key=aws_secret_key, profile=aws_profile), encoding='hex') ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugaws2",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar `aws.parameter`: leer un parámetro de AWS SSM Parameter Store (también `SecureString`, que se descifra) y, si su valor es JSON, extraer una clave.\n\n## Antes de la demo\n- Sesión SSO activa e IAM con `ssm:GetParameter`.\n- En las variables de la carpeta, cambia `aws_parameter_name`, `aws_parameter_key`, `aws_region` y `aws_profile` por un parámetro real.\n\n## Qué enseñar\n- `parametro_completo_sha256`: el parámetro entero (sin `key`).\n- `clave_json_sha256`: solo una clave del JSON del parámetro (con `key`), con la misma sintaxis de rutas que `aws.secret`.\n- `region` permite consultar otra región sin cambiar el perfil.\n\n## Seguridad\nEl valor real no se envía a httpbin: la petición manda solo su hash SHA-256 (`hash.sha256` anidado), que prueba que se ha resuelto sin exponerlo. Para ver el valor, haz clic en la etiqueta del plugin y pulsa la vista previa (`previewType: click`, solo se ejecuta bajo demanda).",
+        "headers": [],
+        "method": "GET",
+        "name": "aws.parameter: AWS Parameter Store",
+        "sortPriority": 6.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "parametro_completo_sha256",
+            "value": "${[ hash.sha256(input=aws.parameter(parameter=aws_parameter_name, profile=aws_profile, region=aws_region), encoding='hex') ]}"
+          },
+          {
+            "enabled": true,
+            "name": "clave_json_sha256",
+            "value": "${[ hash.sha256(input=aws.parameter(parameter=aws_parameter_name, key=aws_parameter_key, profile=aws_profile, region=aws_region), encoding='hex') ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demoplugpass",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demoplugin1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar `lastpass.field`: leer usuario, contraseña, URL, notas o campos personalizados de una entrada de LastPass localizada por expresión regular.\n\n## Antes de la demo\n- Inicia sesión: `lpass login <email>` (en WSL si usas Windows).\n- En las variables de la carpeta, cambia `lastpass_entry` por un patrón que identifique **una sola** entrada (si coincide con varias, el plugin da error en vez de devolver la equivocada).\n\n## Qué enseñar\n- `usuario` y `password_sha256`: dos campos de la misma entrada (Field = Username / Password).\n- `host_desde_url`: Field = URL con una **regex de post-proceso** (`^[a-z]+://[^/]+`) que se queda solo con el esquema y el host. El host no es secreto, por eso se envía en claro.\n- Al editar la etiqueta, \"Custom field name\" solo aparece si eliges \"Custom field…\" y \"Regex capture group\" solo si hay regex (argumentos dinámicos).\n- En la práctica se define en una variable de entorno (`KC_ADMIN_PASS = ${[ lastpass.field(...) ]}`) y las peticiones usan la variable.\n\n## Seguridad\nEl valor real no se envía a httpbin: la petición manda solo su hash SHA-256 (`hash.sha256` anidado), que prueba que se ha resuelto sin exponerlo. Para ver el valor, haz clic en la etiqueta del plugin y pulsa la vista previa (`previewType: click`, solo se ejecuta bajo demanda).",
+        "headers": [],
+        "method": "GET",
+        "name": "lastpass.field: campos de LastPass",
+        "sortPriority": 7.0,
+        "url": "${[ echo_url ]}/anything",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "usuario",
+            "value": "${[ lastpass.field(entry=lastpass_entry, field='Username') ]}"
+          },
+          {
+            "enabled": true,
+            "name": "password_sha256",
+            "value": "${[ hash.sha256(input=lastpass.field(entry=lastpass_entry, field='Password'), encoding='hex') ]}"
+          },
+          {
+            "enabled": true,
+            "name": "host_desde_url",
+            "value": "${[ lastpass.field(entry=lastpass_entry, field='URL', regex='^[a-z]+://[^/]+') ]}"
+          }
+        ]
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demostres01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demostress1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nLa petición más sencilla para la primera ejecución desde la terminal.\n\n```\nyaak send rq_demostres01 -e ev_demodev0001\n```\nEl CLI imprime el body de la respuesta. Con `-v` se ven también la URL, las cabeceras y el código de estado.\n\n> Requiere el **CLI de Yaak** (`npm install -g @yaakapp/cli`). Ver la Info de la carpeta \"11. Ejecutar desde el CLI\".",
+        "headers": [],
+        "method": "GET",
+        "name": "1. GET simple",
+        "sortPriority": 1.0,
+        "url": "${[ echo_url ]}/get",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demostres02",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demostress1",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"id\": \"${[ uuid.v4() ]}\",\n  \"momento\": \"${[ timestamp.iso8601() ]}\",\n  \"origen\": \"yaak-cli\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "## Objetivo\nComprobar que las funciones de plantilla se evalúan también desde el CLI: cada ejecución envía un `uuid` y una marca de tiempo distintos.\n\nEjecuta dos veces `yaak send rq_demostres02 -e ev_demodev0001` y compara el campo `json` de las respuestas.\n\n> Requiere el **CLI de Yaak** (`npm install -g @yaakapp/cli`). Ver la Info de la carpeta \"11. Ejecutar desde el CLI\".",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "name": "2. POST con datos dinámicos",
+        "sortPriority": 2.0,
+        "url": "${[ echo_url ]}/post",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demostres05",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demostress1",
+        "authentication": {
+          "token": "${[ token ]}"
+        },
+        "authenticationType": "bearer",
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nComprobar que la autenticación y las variables funcionan desde el CLI: usa `${[ token ]}` de Global Variables y `echo_url` del entorno.\n\n```\nyaak send rq_demostres05 -e ev_demodev0001 -v\n```\nEn la salida aparece la cabecera `authorization: Bearer mi-token-secreto` y httpbin responde `authenticated: true`.\n\n> Requiere el **CLI de Yaak** (`npm install -g @yaakapp/cli`). Ver la Info de la carpeta \"11. Ejecutar desde el CLI\".",
+        "headers": [],
+        "method": "GET",
+        "name": "3. Con autenticación Bearer",
+        "sortPriority": 3.0,
+        "url": "${[ echo_url ]}/bearer",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobat0001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demobat0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "GET simple: comprueba que el servicio responde.\n\nSe lanza con el resto de la carpeta: `yaak send fl_demobat0001`",
+        "headers": [],
+        "method": "GET",
+        "name": "1. Comprobar servicio",
+        "sortPriority": 1.0,
+        "url": "${[ api ]}/get",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobat0002",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demobat0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"nombre\": \"Elemento de prueba\",\n  \"activo\": true\n}"
+        },
+        "bodyType": "application/json",
+        "description": "POST con un body JSON fijo. httpbin lo devuelve en `json`.\n\nSe lanza con el resto de la carpeta: `yaak send fl_demobat0001`",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "name": "2. Crear elemento",
+        "sortPriority": 2.0,
+        "url": "${[ api ]}/post",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobat0003",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demobat0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"nombre\": \"Elemento actualizado\",\n  \"activo\": false\n}"
+        },
+        "bodyType": "application/json",
+        "description": "PUT con un body JSON fijo.\n\nSe lanza con el resto de la carpeta: `yaak send fl_demobat0001`",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "PUT",
+        "name": "3. Actualizar elemento",
+        "sortPriority": 3.0,
+        "url": "${[ api ]}/put",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobat0004",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demobat0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "DELETE sin body.\n\nSe lanza con el resto de la carpeta: `yaak send fl_demobat0001`",
+        "headers": [],
+        "method": "DELETE",
+        "name": "4. Borrar elemento",
+        "sortPriority": 4.0,
+        "url": "${[ api ]}/delete",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobat0005",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demobat0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "GET con la cabecera `X-Origen: yaak-cli`. httpbin devuelve las cabeceras recibidas.\n\nSe lanza con el resto de la carpeta: `yaak send fl_demobat0001`",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "X-Origen",
+            "value": "yaak-cli"
+          }
+        ],
+        "method": "GET",
+        "name": "5. Enviar cabecera",
+        "sortPriority": 5.0,
+        "url": "${[ api ]}/headers",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demobat0006",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demobat0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "GET que siempre devuelve 200 sin body.\n\nSe lanza con el resto de la carpeta: `yaak send fl_demobat0001`",
+        "headers": [],
+        "method": "GET",
+        "name": "6. Comprobar estado 200",
+        "sortPriority": 6.0,
+        "url": "${[ api ]}/status/200",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_democomp01",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_democomp01",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## ¿Sustituye Yaak CLI al Collection Runner de Postman / Newman?\n**Respuesta corta:** cubre *lanzar* la colección, pero no *comprobar* los resultados ni *iterar* con datos.\n\n| Funcionalidad del runner | Yaak | Cómo / comentario |\n|---|---|---|\n| Ejecutar colección o carpeta en orden | Sí | `yaak send <carpeta>` |\n| Ejecutar en paralelo | Sí | `--parallel`, o **Send All** en la app |\n| Parar en el primer fallo | Sí | `--fail-fast` |\n| Elegir entorno | Sí | `-e <id_entorno>` |\n| Pasar datos entre peticiones | Sí | `response.body.path(...)` en lugar de scripts |\n| Resumen y código de salida para CI | Parcial | `Send summary: X succeeded, Y failed`; solo falla por errores de red o de plantilla |\n| Tests / aserciones (`pm.test`, `pm.expect`) | No | Yaak no tiene scripts pre/post request |\n| Fallar si la respuesta es 4xx/5xx | No | Un 500 cuenta como envío correcto |\n| Iteraciones (repetir N veces) | No | Solo con un bucle en un script de shell |\n| Datos desde CSV/JSON (data-driven) | No | Según la documentación, aún no existe |\n| Retardo entre peticiones | No | — |\n| Informes (HTML, JUnit...) | No | — |\n| Runner con interfaz en la app | No | Solo **Send All**, que lanza todo a la vez y sin orden |\n\n## Cuándo sirve\n- Comprobación de humo: confirmar que todo responde, en local o en un pipeline.\n- Preparar datos encadenando peticiones (login, crear, consultar).\n- Lanzar a mano una carpeta sin abrir la app.\n\n## Cuándo no sirve (todavía)\n- Colecciones con tests que validan códigos de estado, campos del body o tiempos: Yaak no puede comprobarlos y el pipeline pasaría en verde aunque la API devolviera 500.\n- Ejecuciones con ficheros CSV/JSON o que dependen de los informes de Newman.\n\n## Opciones para la discusión\n1. **Convivir:** Yaak para el día a día y la exploración; Newman (o el CLI de Bruno, que sí tiene aserciones) para las pruebas automáticas.\n2. **Script envoltorio:** `yaak send ... -v` y revisar los códigos de estado (fallar si alguno es >= 400). Cubre lo básico, no valida el contenido.\n3. **Plugin propio:** es lo que sugiere la documentación de Yaak. Requiere desarrollo y habría que comprobar si la API de plugins permite validar respuestas.\n\n## Preguntas para el equipo\n- ¿Nuestras colecciones del runner usan tests (`pm.test`)? ¿Cuántos y de qué tipo?\n- ¿Usamos ficheros de datos o iteraciones?\n- ¿Dependemos de los informes de Newman en CI?\n- ¿Nos basta con un \"todo responde\" o necesitamos validar respuestas?\n\n## Fuentes\n- [Running Multiple Requests](https://yaak.app/docs/advanced/running-multiple-requests): sin interfaz de runner, ejecución ordenada desde el CLI, CSV no implementado, posibilidad de hacerlo como plugin.\n- [Pre/Post Request Scripting](https://yaak.app/docs/templating/pre-post-request-scripting): Yaak no admite scripts; usa funciones de plantilla.\n- Código fuente del CLI (`crates-cli/yaak-cli/src/commands/send.rs`): un envío solo falla por errores de red o de plantilla, no por el código HTTP.\n\n## Sobre esta petición\nEsta petición solo sirve para mostrar el texto en la pestaña Info. Si la envías, hace un GET a httpbin.org sin más efecto, y no se lanza con `yaak send fl_demobat0001` porque está en otra carpeta.",
+        "headers": [],
+        "method": "GET",
+        "name": "Comparativa: Yaak CLI vs Collection Runner / Newman",
+        "sortPriority": 1.0,
+        "url": "https://httpbin.org/get",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_demogit0001",
+        "workspaceId": "wk_demo000001",
+        "folderId": "fl_demogit0001",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "## Objetivo\nMostrar cómo compartimos las colecciones dentro del equipo: el workspace está sincronizado con una carpeta y esa carpeta es un repositorio git.\n\n## Qué enseñar\n1. **La carpeta**: un archivo `yaak.<id>.yaml` por recurso. Abre uno (por ejemplo `yaak.rq_demolist001.yaml`) y muestra que es legible.\n2. **El historial**, en una terminal dentro de la carpeta:\n   ```\n   git log --graph --oneline --all --decorate\n   ```\n   Se ve la evolución de la demo por bloques y tres ramas de funcionalidad fusionadas en `main`.\n3. **Un cambio pequeño y su diff**: el commit \"fix: usar base64.encode...\" cambia una sola línea de una petición:\n   ```\n   git log --oneline -- yaak.rq_demofuncs001.yaml\n   git show <commit> -- yaak.rq_demofuncs001.yaml\n   ```\n4. **Un cambio en vivo**: edita una petición en Yaak y ejecuta `git diff`: solo cambia su archivo.\n5. **El cliente git de Yaak**: desplegable de sincronización del workspace → ramas, commit, push, pull e historial, con diff por petición.\n6. **Secretos**: recuerda el bloque 8. Lo que se sube cifrado no se puede leer sin la clave del workspace.\n\n## Abrir el workspace en Yaak\n\n1. Clona el repositorio:\n   ```bash\n   git clone <url-del-repositorio> demo_yaak\n   ```\n2. En Yaak: menú de workspaces → **New Workspace** → **Open Folder**, y elige la carpeta clonada.\n   Yaak importa los archivos y deja configurada la sincronización.\n\n> No uses \"Directory Sync\" en Workspace Settings para abrir un repositorio clonado: esa opción\n> exige una carpeta vacía. Para un repositorio existente es **Open Folder**.\n\nEn Windows con el repositorio dentro de WSL, la ruta es del tipo\n`\\\\wsl.localhost\\<distro>\\home\\<usuario>\\demo_yaak`. En ese caso Yaak no detecta los cambios\nhechos desde WSL (por ejemplo, un `git pull`) hasta que se vuelve a abrir el workspace.\n\n## Compartir con el equipo usando git\n\n### Cómo funciona\n- Yaak escribe un archivo YAML por recurso cada vez que cambias algo en la app.\n- Si cambias los archivos desde fuera (por ejemplo, con `git pull`), Yaak muestra un resumen\n  de los cambios y pide confirmación antes de aplicarlos.\n- Cada petición es un archivo, así que los diffs son pequeños y legibles, y dos personas\n  pueden trabajar en peticiones distintas sin conflictos.\n\n### Flujo de trabajo\n1. Actualiza antes de empezar: `git pull`.\n2. Crea una rama para tu cambio: `git switch -c feature/mi-cambio`.\n3. Trabaja en Yaak con normalidad; los archivos se actualizan solos.\n4. Revisa y confirma:\n   ```bash\n   git status\n   git diff\n   git add yaak.*.yaml\n   git commit -m \"feat: peticiones de pedidos\"\n   git push -u origin feature/mi-cambio\n   ```\n5. Abre una pull/merge request para que otra persona lo revise.\n\nYaak también tiene un cliente de git integrado (desplegable de sincronización del workspace):\nramas, commit, push, pull e historial, con diff por petición.\n\n### Reglas del equipo\n- **Nunca subas secretos en claro.** Usa el cifrado de Yaak (`secure(...)`, Workspace Settings\n  → Encryption) o funciones que lean el secreto en el momento (AWS Secrets Manager, Parameter\n  Store, LastPass con nuestros plugins). Revisa el diff antes de cada commit.\n- **Entornos:** Yaak solo sincroniza los entornos marcados como **sharable** (clic derecho sobre\n  el entorno). Los privados se quedan en tu equipo: úsalos para valores personales.\n- **Clave de cifrado:** los valores cifrados solo se descifran con la clave del workspace\n  (`YKV2DK-...`, en Workspace Settings). Compártela por un canal seguro (gestor de contraseñas),\n  **nunca** en el repositorio.\n- **Plugins propios:** quien use las funciones `str.*`, `select.*`, `aws.*` o `lastpass.*` debe\n  tener instalados los plugins (ver la carpeta 10 del workspace).\n- **Conflictos:** si dos personas editan la misma petición, git marca el conflicto en su YAML.\n  Resuélvelo en el archivo y vuelve a abrir el workspace en Yaak para que lo cargue.\n- **Licencias:** el uso comercial de Yaak requiere una licencia por persona\n  ([Team License Management](https://yaak.app/docs/teams-and-licensing/team-license-management)).\n\nEl mismo texto está en el `README.md` del repositorio.",
+        "headers": [],
+        "method": "GET",
+        "name": "Guía: compartir colecciones con git",
+        "sortPriority": 1.0,
+        "url": "https://httpbin.org/get",
+        "urlParameters": []
+      }
+    ],
+    "grpcRequests": [],
+    "websocketRequests": []
+  }
+}
