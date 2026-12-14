@@ -2,7 +2,7 @@ type: workspace
 model: workspace
 id: wk_demo000001
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:13
+updatedAt: 2026-12-14T10:00:14
 authentication: {}
 authenticationType: null
 description: |-
@@ -23,6 +23,7 @@ description: |-
   12. **Colección completa (CLI)**: lanzar de una vez 6 peticiones sencillas, sin intervención, con `yaak send fl_demobat0001`.
   13. **Para comentar: Yaak vs runner**: comparativa con el Collection Runner de Postman / Newman (qué cubre Yaak y qué no).
   14. **Compartir con git**: cómo compartimos las colecciones en el equipo (historial, ramas, diffs y secretos).
+  15. **Para comentar: compartir con externos**: opciones para colaboradores y empresas que consumen la API, con o sin Yaak (OpenAPI, Postman).
 
   Cada petición explica en su pestaña Info qué enseñar y por qué.
 headers: []
