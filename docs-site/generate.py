@@ -394,6 +394,7 @@ flowchart LR
     `docs-site/generate.py`. En Yaak, cada Info empieza con un enlace directo a su página.
     Si cambias una Info, sigue la guía [Cómo actualizar esta documentación](mantenimiento.md).
     Cómo está montado por dentro: [Cómo funciona](arquitectura.md).
+    Despliegue en producción (pendiente de decidir): [Despliegue](despliegue.md).
 """)
 
 # Carpetas ---------------------------------------------------------------
@@ -513,7 +514,7 @@ for gname, nums in GROUPS:
     group = [f for f in top if block_number(f["name"]) in nums]
     if group:
         nav.append({gname: [{f["name"]: [page[f["id"]]] + nav_items(f["id"])} for f in group]})
-nav += [{"Cómo funciona": "arquitectura.md"}, {"Cómo actualizar": "mantenimiento.md"}, {"Etiquetas": "etiquetas.md"}, {"Posibilidades de MkDocs": "mkdocs/index.md"}]
+nav += [{"Cómo funciona": "arquitectura.md"}, {"Cómo actualizar": "mantenimiento.md"}, {"Despliegue (pendiente)": "despliegue.md"}, {"Etiquetas": "etiquetas.md"}, {"Posibilidades de MkDocs": "mkdocs/index.md"}]
 nav_yaml = yaml.safe_dump({"nav": nav}, allow_unicode=True, sort_keys=False, width=10**9)
 
 MKDOCS_YML = f"""# Generado por generate.py: no editar a mano (se sobrescribe en cada ejecución)

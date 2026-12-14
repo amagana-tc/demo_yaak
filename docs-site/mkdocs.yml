@@ -191,5 +191,6 @@ nav:
     - 'Compartir con externos: Postman, OpenAPI y Yaak': 15-para-comentar-compartir-con-externos/compartir-con-externos-postman-openapi-y-yaak.md
 - Cómo funciona: arquitectura.md
 - Cómo actualizar: mantenimiento.md
+- Despliegue (pendiente): despliegue.md
 - Etiquetas: etiquetas.md
 - Posibilidades de MkDocs: mkdocs/index.md

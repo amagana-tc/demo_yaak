@@ -154,6 +154,7 @@ Guía completa: [`docs-site/extra/mantenimiento.md`](docs-site/extra/mantenimien
 (también en el propio sitio, página *Cómo actualizar*).
 Cómo está montado por dentro: [`docs-site/extra/arquitectura.md`](docs-site/extra/arquitectura.md)
 (página *Cómo funciona*).
+Despliegue en producción, pendiente de decidir: [`docs-site/extra/despliegue.md`](docs-site/extra/despliegue.md).
 
 ## Ejecutar desde la terminal
 

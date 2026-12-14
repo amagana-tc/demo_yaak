@@ -270,3 +270,4 @@ Las páginas nuevas de `extra/` hay que añadirlas también a la navegación (li
       comprobación de que produce los avisos esperados.
 - [ ] Revisar el generador al actualizar Yaak a una versión nueva.
 - [ ] Decidir qué hacer con la pestaña YAML antes de publicar fuera de la empresa.
+- [ ] Decidir cómo se despliega en producción: ver [Despliegue en producción](despliegue.md).

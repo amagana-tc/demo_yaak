@@ -131,3 +131,4 @@ flowchart LR
     `docs-site/generate.py`. En Yaak, cada Info empieza con un enlace directo a su página.
     Si cambias una Info, sigue la guía [Cómo actualizar esta documentación](mantenimiento.md).
     Cómo está montado por dentro: [Cómo funciona](arquitectura.md).
+    Despliegue en producción (pendiente de decidir): [Despliegue](despliegue.md).

@@ -13,6 +13,11 @@ enlace directo a su página:
 Arquitectura, qué decide el generador, puntos de extensión y limitaciones: página
 **Cómo funciona** del propio sitio, fuente en [`extra/arquitectura.md`](extra/arquitectura.md).
 
+## Despliegue en producción
+
+Pendiente de decidir (servidor en otra máquina, actualización al hacer push): análisis, opciones y
+preguntas abiertas en la página **Despliegue (pendiente)**, fuente en [`extra/despliegue.md`](extra/despliegue.md).
+
 ## Flujo
 
 > Guía completa (casos, convenciones, problemas habituales y automatización): página

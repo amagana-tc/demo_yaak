@@ -166,6 +166,12 @@ git push
 
 ### 7. Publicar (si la documentación está en un servidor externo)
 
+!!! note "Pendiente"
+
+    Cómo automatizar la publicación al hacer push está en análisis: ver
+    [Despliegue en producción](despliegue.md).
+
+
 Los enlaces de Yaak son absolutos. Para publicar hay que generar con la URL final y compilar:
 
 ```bash
