@@ -152,6 +152,8 @@ docs-site/update-docs.sh
 
 Guía completa: [`docs-site/extra/mantenimiento.md`](docs-site/extra/mantenimiento.md)
 (también en el propio sitio, página *Cómo actualizar*).
+Cómo está montado por dentro: [`docs-site/extra/arquitectura.md`](docs-site/extra/arquitectura.md)
+(página *Cómo funciona*).
 
 ## Ejecutar desde la terminal
 

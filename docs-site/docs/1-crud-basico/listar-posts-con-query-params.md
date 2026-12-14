@@ -60,7 +60,7 @@ Mostrar la petición más básica: un GET que usa variables de entorno y query p
     model: http_request
     id: rq_demolist001
     createdAt: 2026-12-14T10:00:00
-    updatedAt: 2026-12-14T12:41:05.234538500
+    updatedAt: 2026-12-14T12:55:06.437922900
     workspaceId: wk_demo000001
     folderId: fl_demousers01
     authentication: {}
@@ -81,7 +81,11 @@ Mostrar la petición más básica: un GET que usa variables de entorno y query p
 
       ## Por qué está en la demo
       Es el punto de partida: enseña la interfaz básica y el concepto de entornos, en el que se apoya el resto de la colección.
-    headers: []
+    headers:
+    - enabled: true
+      name: ''
+      value: ''
+      id: Q7TqkGgy5r
     method: GET
     name: Listar posts (con query params)
     sortPriority: 1.0

@@ -49,7 +49,7 @@ GROUPS = [("Fundamentos", range(1, 6)), ("Avanzado", range(6, 11)), ("CLI y equi
 # Secciones de las descripciones que se muestran como avisos (admonitions) de colores
 ADMONITIONS = [
     ("Por qué está en la demo", "tip"), ("Por qué existe", "question"), ("Truco", "tip"),
-    ("Nota técnica", "info"), ("Sobre esta petición", "info"), ("A tener en cuenta", "warning"),
+    ("Nota técnica", "info"), ("Sobre esta petición", "info"), ("Sobre esta Info", "info"), ("A tener en cuenta", "warning"),
     ("Limitaciones", "warning"), ("Seguridad", "danger"), ("Requisito", "note"),
     ("Antes de la demo", "example"), ("Extra", "example"), ("Casos de uso", "example"),
     ("Mensaje clave", "success"), ("Resultado", "success"),
@@ -393,6 +393,7 @@ flowchart LR
     Cada página sale de la descripción (pestaña **Info**) de su carpeta o petición en Yaak, con
     `docs-site/generate.py`. En Yaak, cada Info empieza con un enlace directo a su página.
     Si cambias una Info, sigue la guía [Cómo actualizar esta documentación](mantenimiento.md).
+    Cómo está montado por dentro: [Cómo funciona](arquitectura.md).
 """)
 
 # Carpetas ---------------------------------------------------------------
@@ -512,7 +513,7 @@ for gname, nums in GROUPS:
     group = [f for f in top if block_number(f["name"]) in nums]
     if group:
         nav.append({gname: [{f["name"]: [page[f["id"]]] + nav_items(f["id"])} for f in group]})
-nav += [{"Cómo actualizar": "mantenimiento.md"}, {"Etiquetas": "etiquetas.md"}, {"Posibilidades de MkDocs": "mkdocs/index.md"}]
+nav += [{"Cómo funciona": "arquitectura.md"}, {"Cómo actualizar": "mantenimiento.md"}, {"Etiquetas": "etiquetas.md"}, {"Posibilidades de MkDocs": "mkdocs/index.md"}]
 nav_yaml = yaml.safe_dump({"nav": nav}, allow_unicode=True, sort_keys=False, width=10**9)
 
 MKDOCS_YML = f"""# Generado por generate.py: no editar a mano (se sobrescribe en cada ejecución)

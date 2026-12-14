@@ -2,7 +2,7 @@ type: folder
 model: folder
 id: fl_demosecur01
 createdAt: '2026-12-14T08:59:24.746688'
-updatedAt: '2026-12-14T12:24:42.075368'
+updatedAt: '2026-12-14T12:50:12.350921'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
@@ -20,6 +20,15 @@ description: |-
   - Si un entorno compartible tiene valores sin cifrar, Yaak muestra un aviso.
 
   Este workspace ya tiene el cifrado activado.
+
+  ## Sobre esta Info
+  Este texto es la **Info de la carpeta** en Yaak, escrito en Markdown normal. Al ejecutar `docs-site/update-docs.sh` se publica como la **página de introducción de la carpeta** en MkDocs (enlace al principio de esta Info). Allí:
+
+  - Las secciones con títulos conocidos ("Por qué está en la demo", "A tener en cuenta", "Sobre esta Info"...) se muestran como **avisos de colores**. Esta misma sección aparece como un aviso azul.
+  - Las peticiones de la carpeta aparecen como **tarjetas**, con su método y la primera frase de su Info.
+  - Algunas carpetas añaden un **diagrama**.
+
+  Compara esta pestaña con su página para ver la diferencia.
 headers: []
 name: 8. Secretos cifrados
 sortPriority: 8.0

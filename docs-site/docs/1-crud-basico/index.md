@@ -5,7 +5,34 @@ tags:
 
 # :material-database-edit: 1. CRUD básico
 
+## Objetivo
+Primer contacto con Yaak: las cinco operaciones básicas de una API REST (listar, consultar, crear, actualizar y borrar) contra JSONPlaceholder, una API pública de pruebas.
 
+## Peticiones
+1. **Listar posts**: GET con variables de entorno y query params.
+2. **Obtener un post**: path params (`:id`).
+3. **Crear post**: POST con body JSON y una función de plantilla.
+4. **Actualizar post**: PUT y la información de la respuesta (estado, tiempo, tamaño, timeline).
+5. **Borrar post**: DELETE y el historial de respuestas.
+
+## Qué enseñar
+- La interfaz: barra lateral, URL, pestañas de la petición y panel de respuesta.
+- El selector de entornos: `${[ base_url ]}` cambia de valor sin tocar las peticiones.
+- El historial: cada envío queda guardado y se puede consultar después.
+
+!!! tip "Por qué está en la demo"
+
+    Es la base del resto de bloques: todo lo que viene después se apoya en estas cinco peticiones.
+
+!!! info "Sobre esta Info"
+
+    Este texto es la **Info de la carpeta** en Yaak, escrito en Markdown normal. Al ejecutar `docs-site/update-docs.sh` se publica como la **página de introducción de la carpeta** en MkDocs (enlace al principio de esta Info). Allí:
+
+    - Las secciones con títulos conocidos ("Por qué está en la demo", "A tener en cuenta", "Sobre esta Info"...) se muestran como **avisos de colores**. Esta misma sección aparece como un aviso azul.
+    - Las peticiones de la carpeta aparecen como **tarjetas**, con su método y la primera frase de su Info.
+    - Algunas carpetas añaden un **diagrama**.
+
+    Compara esta pestaña con su página para ver la diferencia.
 
 ## Contenido
 

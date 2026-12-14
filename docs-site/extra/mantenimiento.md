@@ -7,6 +7,7 @@ tags:
 
 Esta documentación **no se edita directamente**: se genera a partir de la pestaña **Info** de
 cada carpeta y petición de Yaak. Si alguien cambia una Info, hay que regenerar el sitio.
+Cómo está montado por dentro (piezas, decisiones del generador, limitaciones): [Cómo funciona](arquitectura.md).
 
 ```mermaid
 flowchart LR

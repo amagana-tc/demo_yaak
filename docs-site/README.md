@@ -8,6 +8,11 @@ enlace directo a su página:
 > **Documentación:** [1. GET simple](http://localhost:8086/11-ejecutar-desde-el-cli/1-get-simple/)
 ```
 
+## Cómo funciona
+
+Arquitectura, qué decide el generador, puntos de extensión y limitaciones: página
+**Cómo funciona** del propio sitio, fuente en [`extra/arquitectura.md`](extra/arquitectura.md).
+
 ## Flujo
 
 > Guía completa (casos, convenciones, problemas habituales y automatización): página
@@ -73,7 +78,7 @@ colección y de cada petición.
 |------|-----------|------------|
 | `generate.py` | Generador | Sí |
 | `update-docs.sh` | Regenerar, comprobar, servir, publicar o hacer commit en un paso | Sí |
-| `extra/` | Páginas, estilos e imágenes escritos a mano (se copian a `docs/`) | Sí |
+| `extra/` | Páginas, estilos e imágenes escritos a mano (se copian a `docs/`): `arquitectura.md`, `mantenimiento.md`, `etiquetas.md`, `mkdocs/` | Sí |
 | `includes/abbreviations.md` | Glosario de los tooltips | Sí |
 | `docker-compose.yml` | Servidor local | Sí |
 | `docs/`, `mkdocs.yml` | Generados | **No**: se sobrescriben |

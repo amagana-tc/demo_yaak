@@ -3,7 +3,7 @@ model: folder
 id: fl_demobat0001
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T10:51:21.865506'
-updatedAt: '2026-12-14T12:24:42.075368'
+updatedAt: '2026-12-14T12:50:12.350921'
 folderId: null
 authentication: {}
 authenticationType: null
@@ -42,6 +42,15 @@ description: |-
 
   ## Requisito
   CLI de Yaak instalado en el mismo sistema que la app (ver la Info de "11. Ejecutar desde el CLI").
+
+  ## Sobre esta Info
+  Este texto es la **Info de la carpeta** en Yaak, escrito en Markdown normal. Al ejecutar `docs-site/update-docs.sh` se publica como la **página de introducción de la carpeta** en MkDocs (enlace al principio de esta Info). Allí:
+
+  - Las secciones con títulos conocidos ("Por qué está en la demo", "A tener en cuenta", "Sobre esta Info"...) se muestran como **avisos de colores**. Esta misma sección aparece como un aviso azul.
+  - Las peticiones de la carpeta aparecen como **tarjetas**, con su método y la primera frase de su Info.
+  - Algunas carpetas añaden un **diagrama**.
+
+  Compara esta pestaña con su página para ver la diferencia.
 headers: []
 name: 12. Colección completa (CLI)
 sortPriority: 12.0

@@ -27,13 +27,13 @@ flowchart LR
 
     ---
 
-    &nbsp;
+    Primer contacto con Yaak: las cinco operaciones básicas de una API REST (listar, consultar, crear, actualizar y borrar) contra JSONPlaceholder, una…
 
 -   :material-file-document-multiple:{ .lg .middle } **[2. Formatos y respuestas](2-formatos-y-respuestas/index.md)**
 
     ---
 
-    &nbsp;
+    Ver que Yaak no se limita a JSON y cómo muestra las respuestas que no son un 200 inmediato.
 
 -   :material-family-tree:{ .lg .middle } **[3. Variables y herencia](3-variables-y-herencia/index.md)**
 
@@ -45,13 +45,13 @@ flowchart LR
 
     ---
 
-    &nbsp;
+    Enviar cabeceras propias y autenticarse sin construir las cabeceras a mano.
 
 -   :material-function-variant:{ .lg .middle } **[5. Funciones y prompt](5-funciones-y-prompt/index.md)**
 
     ---
 
-    &nbsp;
+    Generar datos dinámicos y pedir datos al usuario en el momento de enviar, sin scripts.
 
 </div>
 ## Avanzado
@@ -62,7 +62,7 @@ flowchart LR
 
     ---
 
-    &nbsp;
+    Usar un dato de la respuesta de una petición en otra, sin copiar y pegar.
 
 -   :material-login:{ .lg .middle } **[7. Login y token automático](7-login-y-token-automatico/index.md)**
 
@@ -109,19 +109,19 @@ flowchart LR
 
     ---
 
-    Material para comentar con el equipo tras la demo. Abre la petición de esta carpeta y mira su pestaña Info.
+    Material para comentar con el equipo tras la demo: si yaak send puede sustituir al Collection Runner de Postman o a Newman.
 
 -   :material-git:{ .lg .middle } **[14. Compartir con git](14-compartir-con-git/index.md)**
 
     ---
 
-    Compartir las colecciones con el equipo usando git. Abre la petición de esta carpeta y mira su pestaña Info.
+    Explicar cómo compartimos las colecciones dentro del equipo: el workspace se sincroniza con una carpeta y esa carpeta es un repositorio git.
 
 -   :material-share-variant:{ .lg .middle } **[15. Para comentar: compartir con externos](15-para-comentar-compartir-con-externos/index.md)**
 
     ---
 
-    Punto abierto para comentar: cómo compartir colecciones con colaboradores externos y empresas que consumen nuestra API. Abre la petición de esta…
+    Punto abierto para comentar: cómo compartir colecciones con colaboradores externos y empresas que consumen nuestra API, que pueden no usar Yaak (lo…
 
 </div>
 
@@ -130,3 +130,4 @@ flowchart LR
     Cada página sale de la descripción (pestaña **Info**) de su carpeta o petición en Yaak, con
     `docs-site/generate.py`. En Yaak, cada Info empieza con un enlace directo a su página.
     Si cambias una Info, sigue la guía [Cómo actualizar esta documentación](mantenimiento.md).
+    Cómo está montado por dentro: [Cómo funciona](arquitectura.md).
