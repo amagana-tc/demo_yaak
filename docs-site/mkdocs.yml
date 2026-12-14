@@ -1,6 +1,7 @@
-# Generado por generate.py: no editar a mano (se sobrescribe en cada ejecución)
+# Generado por generate.py: no editar a mano (se sobrescribe en cada ejecución).
+# Para cambiar algo del sitio, edita config.yml.
 site_name: "Demo Yaak · Documentación"
-site_description: Documentación del workspace de demostración de Yaak
+site_description: "Documentación del workspace de demostración de Yaak"
 site_url: http://localhost:8086/
 docs_dir: docs
 copyright: Generado desde las descripciones de Yaak con <code>docs-site/generate.py</code>

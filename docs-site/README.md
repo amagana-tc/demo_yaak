@@ -23,6 +23,13 @@ preguntas abiertas en la página **Despliegue (pendiente)**, fuente en [`extra/d
 Pendiente de decidir (skill de IA para documentar APIs Spring Boot de forma automática): página
 **Generación desde Spring Boot (pendiente)**, fuente en [`extra/spring-boot.md`](extra/spring-boot.md).
 
+## Reutilizar en otro proyecto
+
+`generate.py` es genérico: copia `docs-site/` junto a los `yaak.*.yaml` de otra colección, borra o
+adapta `config.yml` y `diagramas/` (son de esta demo) y ejecuta `docs-site/update-docs.sh`. Sin
+`config.yml` se genera un sitio correcto con valores por defecto. Detalle en la página **Cómo
+funciona** del sitio ("Puntos de extensión").
+
 ## Flujo
 
 > Guía completa (casos, convenciones, problemas habituales y automatización): página
@@ -72,11 +79,11 @@ colección y de cada petición.
   un diagrama del recorrido y botones.
 - **Avisos de colores**: las secciones de las descripciones con títulos conocidos ("Por qué está en
   la demo", "Seguridad", "A tener en cuenta", "Requisito"...) se convierten en avisos automáticamente
-  (lista en `ADMONITIONS`, en `generate.py`).
+  (predeterminados en `generate.py` y los del proyecto en `config.yml`, clave `avisos`).
 - **Pestañas en cada petición**: *Petición* (parámetros, cabeceras, auth y body), *cURL* (comando
   equivalente) y *YAML* (el archivo tal como lo guarda Yaak).
 - **Diagramas Mermaid** en las carpetas de herencia, encadenamiento, login, CLI, git y externos
-  (`DIAGRAMS`, en `generate.py`).
+  (archivos de `diagramas/`, asociados a carpetas en `config.yml`).
 - **Etiquetas** por método HTTP y bloque, con página de índice.
 - **Etiquetas de color por método** (`GET`, `POST`, `PUT`, `DELETE`), modo claro/oscuro,
   búsqueda en español, **tooltips de glosario** y **fecha de la última modificación** según git.
@@ -86,7 +93,9 @@ colección y de cada petición.
 
 | Ruta | Contenido | ¿Se edita? |
 |------|-----------|------------|
-| `generate.py` | Generador | Sí |
+| `generate.py` | Generador **genérico** (no contiene nada de esta colección) | Solo para cambiar la conversión |
+| `config.yml` | Todo lo específico del proyecto: grupos, iconos, diagramas, botones, avisos, colores, textos | Sí |
+| `diagramas/` | Diagramas Mermaid que `config.yml` asocia a carpetas | Sí |
 | `update-docs.sh` | Regenerar, comprobar, servir, publicar o hacer commit en un paso | Sí |
 | `../documentacion/` | Documentación del equipo que no está en Yaak (`.md` publicados, `.pdf` enlazados) | Sí |
 | `extra/` | Páginas sobre esta documentación, estilos e imágenes (se copian a `docs/`): `arquitectura.md`, `mantenimiento.md`, `etiquetas.md`, `mkdocs/` | Sí |

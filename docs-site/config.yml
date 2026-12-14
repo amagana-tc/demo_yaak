@@ -1,0 +1,88 @@
+# Configuración del sitio de documentación para ESTE proyecto.
+#
+# generate.py es genérico: todo lo específico de una colección va aquí. Todas las claves son
+# opcionales; sin este archivo (o con él vacío) se genera un sitio correcto con valores por defecto.
+# Nada de esto se guarda en la colección de Yaak.
+#
+# Las carpetas se identifican por su ID de Yaak (fl_...) o por su nombre exacto.
+
+sitio:
+  # nombre: "Mi API · Documentación"        # por defecto: "<nombre del workspace> · Documentación"
+  descripcion: Documentación del workspace de demostración de Yaak
+  url_base: http://localhost:8086           # la variable de entorno DOCS_BASE_URL tiene prioridad
+  idioma: es
+  color_principal: indigo
+  color_acento: deep orange
+  enlaces:                                  # iconos de enlaces externos en el pie de página
+    - icono: material/api
+      url: https://yaak.app/docs
+      nombre: Documentación de Yaak
+  exportacion_json: yaak-demo-collection.json   # exportación de Yaak que se mantiene con las mismas descripciones
+
+portada:
+  # La Info del workspace se usa como introducción; se corta en este título (el resto es el guion de la demo)
+  introduccion_hasta: "## Guion"
+  diagrama: diagramas/recorrido.md          # se muestra en la portada y en la entrada de la API
+  botones:
+    - texto: Empezar por el bloque 1
+      icono: rocket-launch
+      destino: fl_demousers01               # ID o nombre de carpeta/petición, o ruta de una página (.md)
+      principal: true
+
+api:
+  # Grupos de la pestaña API. Sin grupos, cada carpeta raíz aparece directamente.
+  # Las carpetas que no estén en ningún grupo se añaden al final, en un grupo "Otros".
+  grupos:
+    - nombre: Fundamentos
+      carpetas: [fl_demousers01, fl_demoother01, fl_demoherenc1, fl_demoauth001, fl_demofunc001]
+    - nombre: Avanzado
+      carpetas: [fl_demochain01, fl_demologin01, fl_demosecur01, fl_democurl001, fl_demoplugin1]
+    - nombre: CLI y equipo
+      carpetas: [fl_demostress1, fl_demobat0001, fl_democomp01, fl_demogit0001, fl_demoext0001]
+
+  # Icono (Material Design) de cada carpeta raíz; el resto usa icono_por_defecto
+  icono_por_defecto: folder-outline
+  iconos:
+    fl_demousers01: database-edit
+    fl_demoother01: file-document-multiple
+    fl_demoherenc1: family-tree
+    fl_demoauth001: shield-key
+    fl_demofunc001: function-variant
+    fl_demochain01: link-variant
+    fl_demologin01: login
+    fl_demosecur01: lock
+    fl_democurl001: console
+    fl_demoplugin1: puzzle
+    fl_demostress1: console-line
+    fl_demobat0001: playlist-play
+    fl_democomp01: scale-balance
+    fl_demogit0001: git
+    fl_demoext0001: share-variant
+
+  # Diagramas que se añaden a la página de una carpeta (archivos de docs-site/diagramas/)
+  diagramas:
+    fl_demoherenc1: diagramas/herencia-de-variables.md
+    fl_demochain01: diagramas/encadenar-peticiones.md
+    fl_demologin01: diagramas/login-con-token.md
+    fl_demobat0001: diagramas/coleccion-desde-el-cli.md
+    fl_demogit0001: diagramas/historial-git.md
+    fl_demoext0001: diagramas/compartir-con-externos.md
+
+# Títulos "## ..." de la Info que se muestran como avisos de colores, además de los predeterminados
+# (Nota, Nota técnica, Truco, Consejo, A tener en cuenta, Atención, Limitaciones, Seguridad,
+# Requisito, Ejemplo, Casos de uso, Resultado). Se compara el principio del título.
+# Tipos: note, info, tip, success, question, warning, danger, example...
+avisos:
+  - { titulo: Por qué está en la demo, tipo: tip }
+  - { titulo: Por qué existe, tipo: question }
+  - { titulo: Sobre esta petición, tipo: info }
+  - { titulo: Sobre esta Info, tipo: info }
+  - { titulo: Antes de la demo, tipo: example }
+  - { titulo: Extra, tipo: example }
+  - { titulo: Mensaje clave, tipo: success }
+
+documentacion:
+  carpeta: documentacion                    # carpeta de la raíz del repositorio con .md y .pdf
+
+# textos:                                   # para cambiar los textos fijos del sitio (por ejemplo, a otro idioma);
+#   pestana_api: API                        # la lista completa de claves está en TEXTOS, en generate.py

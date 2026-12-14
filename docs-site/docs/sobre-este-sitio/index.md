@@ -35,7 +35,7 @@ Cada página lleva, bajo el título, una cabecera de color que indica de dónde 
 
     **Fuente:** la carpeta **`docs-site/extra/`**.
 
-    **Se edita en:** esos archivos, y cada página se da de alta en el menú (`generate.py`).
+    **Se edita en:** esos archivos. Entran solas en el menú con `sitio: {orden: N}` en su cabecera.
 
 </div>
 
@@ -47,9 +47,9 @@ Las dos contienen Markdown escrito a mano, pero tienen **propósitos distintos**
 |---|---|---|
 | **Es** | Contenido **para quien usa la API**: guías, normativa, manuales, PDF | El **manual de la herramienta** de documentación (estas páginas) y sus estilos |
 | **Lo escribe** | Cualquiera del equipo, sin saber nada de MkDocs | Quien mantiene el generador |
-| **Cómo entra** | Se descubre sola: basta con dejar el archivo | Se copia, y cada página nueva se da de alta en el menú |
+| **Cómo entra** | Se descubre sola: basta con dejar el archivo | Se descubre sola si declara `sitio: {orden: N}` en su cabecera |
 | **PDF** | Se enlazan | No se usan |
-| **Relación con la API** | Un `.md` puede aparecer en los bloques que declare (`bloques: [...]`) | Ninguna |
+| **Relación con la API** | Un `.md` puede aparecer en las carpetas que declare (`carpetas: [...]`) | Ninguna |
 | **Si se cambiara de herramienta** | Se queda: es contenido | Desaparece con la herramienta |
 
 ## Páginas de esta sección
@@ -60,36 +60,30 @@ Las dos contienen Markdown escrito a mano, pero tienen **propósitos distintos**
 
     ---
 
-    Piezas, qué decide el generador, puntos de extensión y limitaciones.
+    Piezas, generador y limitaciones.
 
 -   :material-file-document-edit:{ .lg .middle } **[Cómo actualizar](../mantenimiento.md)**
 
     ---
 
-    Qué hacer cuando cambia una Info o se añade un documento.
+    Qué hacer cuando cambia una Info o un documento.
 
 -   :material-server-network:{ .lg .middle } **[Despliegue (pendiente)](../despliegue.md)**
 
     ---
 
-    Opciones para publicar en otra máquina al hacer push.
+    Publicar en otra máquina al hacer push.
 
 -   :material-leaf:{ .lg .middle } **[Generación desde Spring Boot (pendiente)](../spring-boot.md)**
 
     ---
 
-    Skill para que el asistente de IA documente APIs Spring Boot de forma automática.
+    Skill para documentar APIs Spring Boot automáticamente.
 
 -   :material-palette:{ .lg .middle } **[Posibilidades de MkDocs](../mkdocs/index.md)**
 
     ---
 
-    Escaparate de lo que permite el tema Material.
-
--   :material-tag-multiple:{ .lg .middle } **[Etiquetas](../etiquetas.md)**
-
-    ---
-
-    Todas las páginas agrupadas por etiqueta.
+    Escaparate del tema Material.
 
 </div>

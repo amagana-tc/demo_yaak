@@ -1,6 +1,12 @@
 ---
 hide:
-  - toc
+- toc
+sitio:
+  orden: 60
+  titulo: Etiquetas
+  icono: tag-multiple
+  resumen: Todas las páginas agrupadas por etiqueta.
+  tarjeta: false
 ---
 
 # :material-tag-multiple: Etiquetas

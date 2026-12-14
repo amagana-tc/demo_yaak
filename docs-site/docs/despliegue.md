@@ -1,6 +1,11 @@
 ---
 tags:
-  - MkDocs
+- MkDocs
+sitio:
+  orden: 30
+  titulo: Despliegue (pendiente)
+  icono: server-network
+  resumen: Publicar en otra máquina al hacer push.
 ---
 
 # :material-server-network: Despliegue en producción (pendiente de decidir)

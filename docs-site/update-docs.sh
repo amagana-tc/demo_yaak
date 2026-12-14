@@ -84,6 +84,8 @@ run_generator() {
 
 cd "$REPO_DIR"
 need git "Instala git."
+# Exportación JSON de Yaak que mantiene generate.py (opcional, clave sitio.exportacion_json de config.yml)
+EXPORT_JSON="$(sed -nE 's/^[[:space:]]*exportacion_json:[[:space:]]*([^[:space:]#]+).*/\1/p' "$SCRIPT_DIR/config.yml" 2>/dev/null | head -1)"
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || fail "$REPO_DIR no es un repositorio git."
 
 # ---------------------------------------------------------------- 1. git pull
@@ -100,7 +102,7 @@ fi
 bold "2. Generando la documentación (enlaces a $BASE_URL)"
 if (( CHECK )); then
   # Partimos de un árbol limpio para que solo cuente lo que cambie el generador
-  [[ -z "$(git status --porcelain -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json)" ]] \
+  [[ -z "$(git status --porcelain -- docs-site documentacion yaak.*.yaml ${EXPORT_JSON})" ]] \
     || fail "Hay cambios sin commit en la documentación o en los YAML: el modo --check necesita un árbol limpio."
 fi
 output="$(run_generator)"
@@ -108,12 +110,12 @@ echo "$output"
 updated="$(sed -nE 's/.*descripciones actualizadas: ([0-9]+).*/\1/p' <<< "$output")"
 
 if (( CHECK )); then
-  if git diff --quiet -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json \
+  if git diff --quiet -- docs-site documentacion yaak.*.yaml ${EXPORT_JSON} \
      && [[ -z "$(git ls-files --others --exclude-standard -- docs-site)" ]]; then
     ok "La documentación está al día."
     exit 0
   fi
-  git status --short -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json >&2
+  git status --short -- docs-site documentacion yaak.*.yaml ${EXPORT_JSON} >&2
   fail "La documentación no está al día: ejecuta docs-site/update-docs.sh y haz commit."
 fi
 
@@ -131,7 +133,7 @@ fi
 
 # ---------------------------------------------------------------- 4. resumen
 bold "4. Resumen"
-changes="$(git status --porcelain -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json)"
+changes="$(git status --porcelain -- docs-site documentacion yaak.*.yaml ${EXPORT_JSON})"
 if [[ -z "$changes" ]]; then
   ok "Nada que confirmar: la documentación ya estaba al día."
 else
@@ -176,7 +178,7 @@ if [[ -n "$COMMIT_MSG" ]]; then
   else
     git add -- yaak.*.yaml docs-site
     [[ -d documentacion ]] && git add -- documentacion
-    [[ -f yaak-demo-collection.json ]] && git add -- yaak-demo-collection.json
+    [[ -n "$EXPORT_JSON" && -f "$EXPORT_JSON" ]] && git add -- "$EXPORT_JSON"
     git commit -m "$COMMIT_MSG"
     ok "Commit creado. Súbelo con: git push"
   fi

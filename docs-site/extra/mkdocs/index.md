@@ -1,6 +1,11 @@
 ---
 tags:
-  - MkDocs
+- MkDocs
+sitio:
+  orden: 50
+  titulo: Posibilidades de MkDocs
+  icono: palette
+  resumen: Escaparate del tema Material.
 ---
 
 # :material-palette: Posibilidades de MkDocs

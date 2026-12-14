@@ -1,6 +1,11 @@
 ---
 tags:
-  - MkDocs
+- MkDocs
+sitio:
+  orden: 40
+  titulo: Generación desde Spring Boot (pendiente)
+  icono: leaf
+  resumen: Skill para documentar APIs Spring Boot automáticamente.
 ---
 
 # :material-leaf: Generación desde Spring Boot (pendiente de decidir)
@@ -104,11 +109,11 @@ pequeño si se quiere probar también la lectura del código.
 ## A tener en cuenta
 
 - **Revisión humana:** lo que redacta la IA hay que revisarlo. La skill hace el resultado coherente,
-  no infalible. La revisión encaja en el flujo de pull request ya descrito en
-  [Compartir con git](14-compartir-con-git/index.md).
+  no infalible. La revisión encaja en el flujo de pull request descrito en el `README.md` del
+  repositorio (apartado "Compartir con el equipo usando git").
 - **Datos sensibles:** el código puede contener URL internas, nombres de secretos o datos de ejemplo
-  reales. La skill debe indicar que no se copien a la Info (ver
-  [Gestión de secretos](documentacion/02-seguridad/gestion-de-secretos.md)).
+  reales. La skill debe indicar que no se copien a la Info (en esta demo, ver la guía "Gestión de
+  secretos" de la documentación del equipo).
 - **Relación con el despliegue:** si cada API tiene su colección, habrá varios sitios o un portal
   común; ver la pregunta 7 de [Despliegue](despliegue.md#preguntas-para-decidir).
 

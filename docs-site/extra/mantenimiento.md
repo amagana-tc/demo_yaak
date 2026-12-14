@@ -1,6 +1,11 @@
 ---
 tags:
-  - MkDocs
+- MkDocs
+sitio:
+  orden: 20
+  titulo: Cómo actualizar
+  icono: file-document-edit
+  resumen: Qué hacer cuando cambia una Info o un documento.
 ---
 
 # :material-file-document-edit: Cómo actualizar esta documentación
@@ -23,7 +28,8 @@ flowchart LR
     |-----|-----------------|
     | Texto de una carpeta o petición | Pestaña **Info** en Yaak |
     | Nombre, URL, cabeceras, body... | En Yaak (las páginas los leen del YAML) |
-    | Diagramas, avisos automáticos, iconos | `docs-site/generate.py` (`DIAGRAMS`, `ADMONITIONS`, `ICONS`) |
+    | Grupos, iconos, diagramas, avisos automáticos, botones, colores | `docs-site/config.yml` (y `docs-site/diagramas/`) |
+    | La conversión en sí | `docs-site/generate.py` (genérico) |
     | Documentación que no está en Yaak (`.md`, `.pdf`) | `documentacion/` |
     | Páginas sobre esta documentación, estilos | `docs-site/extra/` |
     | Glosario de los tooltips | `docs-site/includes/abbreviations.md` |
@@ -205,7 +211,8 @@ Opciones en la cabecera de un `.md`:
 ```markdown
 ---
 title: Gestión de secretos     # opcional: si no, el primer "# Título" o el nombre del archivo
-bloques: [4, 7, 8]             # opcional: aparece también en esos bloques ("Documentación relacionada")
+carpetas: [fl_demoauth001]     # opcional: también en esas carpetas raíz (ID o nombre), en "Documentación relacionada"
+                               # (se admite también bloques: [4, 7] con el número del nombre de la carpeta)
 tags: [Seguridad]              # opcional: se añade siempre la etiqueta "Documentación"
 ---
 ```
@@ -258,8 +265,8 @@ Para que la página quede bien sin escribir nada específico de MkDocs:
     | Antes de la demo, Extra, Casos de uso | :material-test-tube: ejemplo |
     | Mensaje clave, Resultado | :material-check-circle: éxito |
 
-    El aviso abarca desde el título hasta el siguiente `##`. Para añadir otros títulos, edita
-    `ADMONITIONS` en `docs-site/generate.py`.
+    El aviso abarca desde el título hasta el siguiente `##`. Para añadir otros títulos, añádelos en
+    `avisos` de `docs-site/config.yml`.
 
 - Los términos del glosario (CLI, JSONPath, TTL, OpenAPI...) muestran su definición al pasar el
   ratón. Para añadir uno, edita `docs-site/includes/abbreviations.md`.

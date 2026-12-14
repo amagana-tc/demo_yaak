@@ -8,6 +8,10 @@ hide:
 
 Colección para demostrar las capacidades de Yaak. Las carpetas siguen el orden de la demo, de lo básico a lo avanzado; cada bloque se apoya en los anteriores.
 
+[:material-rocket-launch: Empezar por el bloque 1](1-crud-basico/index.md){ .md-button .md-button--primary }
+[:material-bookshelf: Documentación del equipo](documentacion/index.md){ .md-button }
+[:material-palette: Posibilidades de MkDocs](mkdocs/index.md){ .md-button }
+
 Este sitio reúne **tres tipos de documentación**, cada uno con su color:
 
 <div class="grid" markdown>

@@ -21,8 +21,9 @@ Lo mínimo para empezar a trabajar con las colecciones del equipo en tu equipo.
 !!! tip "Documento de ejemplo"
 
     Este archivo vive en `documentacion/01-guias/primeros-pasos.md`, **fuera de Yaak**. Como declara
-    `bloques: [1, 11, 14]` en su cabecera, aparece también en las páginas de esos bloques, en la
-    sección "Documentación relacionada".
+    `bloques: [1, 11, 14]` en su cabecera (el número del nombre de la carpeta), aparece también en
+    las páginas de esos bloques, en la sección "Documentación relacionada". La otra forma, que no
+    depende de la numeración, es `carpetas: [...]` con el ID o el nombre de la carpeta.
 
 ## 1. Instalar las herramientas
 

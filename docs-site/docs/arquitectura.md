@@ -1,6 +1,11 @@
 ---
 tags:
-  - MkDocs
+- MkDocs
+sitio:
+  orden: 10
+  titulo: Cómo funciona
+  icono: cog-transfer
+  resumen: Piezas, generador y limitaciones.
 ---
 
 # :material-cog-transfer: Cómo funciona esta documentación
@@ -53,7 +58,9 @@ El proceso tiene **dos conversiones**:
 
 | Pieza | Qué hace | Entrada → salida | ¿Se edita? |
 |-------|----------|------------------|:----------:|
-| **`generate.py`** | Lee los YAML de Yaak y genera páginas, navegación y enlaces | `yaak.*.yaml` → `docs/*.md`, `mkdocs.yml` y el enlace en cada Info | Sí |
+| **`generate.py`** | Lee los YAML de Yaak y genera páginas, navegación y enlaces. **Genérico**: no contiene nada de esta colección | `yaak.*.yaml` → `docs/*.md`, `mkdocs.yml` y el enlace en cada Info | Solo para cambiar la conversión |
+| **`config.yml`** | Todo lo específico del proyecto: grupos, iconos, diagramas, botones de la portada, avisos, colores, textos | Lo lee `generate.py` | Sí |
+| `diagramas/` | Diagramas Mermaid que `config.yml` asocia a carpetas | Se insertan en la página de la carpeta | Sí |
 | **MkDocs + Material** | Convierte el Markdown en el sitio | `docs/*.md` → HTML | No (configuración generada) |
 | `documentacion/` (raíz del repositorio) | Documentación del equipo que no está en Yaak: `.md` y `.pdf` | `.md` publicados, `.pdf` enlazados, páginas índice y menú generados | Sí |
 | `extra/` | Páginas sobre esta documentación, estilos e imágenes | Se copian a `docs/` | Sí |
@@ -88,23 +95,25 @@ El script trabaja en tres fases, en este orden:
 - **La dirección sale del nombre** (función `slug`: minúsculas, sin tildes, guiones). Por eso
   **renombrar o mover** una petición cambia su URL.
 - **El orden** del menú y de las tarjetas es el de la barra lateral de Yaak (`sortPriority`).
-- **Grupos de pestañas** según el número del bloque (`GROUPS`): Fundamentos (1-5), Avanzado (6-10)
-  y CLI y equipo (11-15).
+- **Grupos de la pestaña API**: los que defina `config.yml` (`api.grupos`), con las carpetas por ID o
+  nombre. Sin grupos, cada carpeta raíz aparece directamente; las que no estén en ningún grupo van a
+  "Otros".
 
 ### Transformaciones de la Info
 
 | Transformación | Cómo | Dónde |
 |----------------|------|-------|
 | Quitar la línea del enlace | Expresión regular al principio del texto | `LINK_RE`, `strip_link` |
-| Secciones → avisos de colores | Títulos `##` conocidos pasan a `!!! tipo "Título"` y se indenta su contenido hasta el siguiente `##` | `ADMONITIONS`, `admonitionize` |
+| Secciones → avisos de colores | Títulos `##` conocidos pasan a `!!! tipo "Título"` y se indenta su contenido hasta el siguiente `##` | `DEFAULT_ADMONITIONS` + `avisos` de `config.yml`, `admonitionize` |
 | Resumen de las tarjetas | Primera frase normal (no título, lista, tabla, cita ni código), recortada a 150 caracteres | `summary` |
 
 ### Contenido que no está en la Info
 
 - Pestañas **Petición** (parámetros, cabeceras, autenticación y body), **cURL** (comando
   equivalente, `curl_for`) y **YAML** (el archivo tal cual).
-- **Tarjetas** de la portada y de las carpetas (`cards`), con **iconos** por bloque (`ICONS`).
-- **Diagramas Mermaid** de algunas carpetas (`DIAGRAMS`).
+- **Tarjetas** de la portada y de las carpetas (`cards`), con el **icono** de cada carpeta
+  (`api.iconos` de `config.yml`; las subcarpetas heredan el de su carpeta raíz).
+- **Diagramas Mermaid** de las carpetas que indique `config.yml` (`api.diagramas`), leídos de `diagramas/`.
 - **Etiquetas** por método y bloque, y **etiquetas de color** por método HTTP.
 - **Enmascarado**: en la pestaña Petición, los campos `password` y `secret` de la autenticación
   se muestran como `••••••`.
@@ -114,15 +123,16 @@ El script trabaja en tres fases, en este orden:
 La carpeta `documentacion/` es una **segunda fuente de contenido**, independiente de Yaak:
 
 - **`.md`**: se copian con su cabecera; se les añade la etiqueta "Documentación". Si declaran
-  `bloques: [N, ...]`, el bloque N muestra una sección "Documentación relacionada" con tarjetas.
+  `carpetas: [...]` (ID o nombre de carpeta raíz; también se admite `bloques: [N]` con el número del
+  nombre), esas carpetas muestran una sección "Documentación relacionada" con tarjetas.
 - **`.pdf`**: solo se **enlazan** (menú y página de su carpeta, con `target=_blank`). El generador no
   los abre: el título sale del nombre del archivo o de `pdfs:` en el `index.md` de su carpeta.
 - **Carpetas**: cada una tiene página índice (la escrita a mano o una generada) y es una sección de la
   pestaña **Documentación**.
 
 Diferencia con `extra/`: `extra/` es parte de la **herramienta** (páginas sobre esta documentación y
-estilos, dadas de alta a mano en la navegación); `documentacion/` es **contenido del equipo**, que se
-descubre solo y no requiere tocar `generate.py`.
+estilos); `documentacion/` es **contenido del equipo**. Las dos se descubren solas y ninguna requiere
+tocar `generate.py`.
 
 ## La línea del enlace
 
@@ -249,38 +259,100 @@ generador. Es una decisión deliberada:
 - **Una sola fuente.** Quien escribe en Yaak no necesita conocer MkDocs: basta con usar los
   [títulos convenidos](mantenimiento.md#convenciones-para-escribir-la-info).
 
-La contrapartida: un diagrama o un aviso nuevo en una página concreta se añade en `generate.py`,
-no en Yaak.
+La contrapartida: un diagrama o un aviso nuevo se configura en `docs-site/config.yml` (y
+`docs-site/diagramas/`), no en Yaak. Así la colección no lleva información que solo sirve al sitio.
 
 ## Puntos de extensión
 
-Todo lo configurable está al principio de `generate.py`:
+`generate.py` es **genérico**: todo lo específico de un proyecto está en **`docs-site/config.yml`**.
+Todas sus claves son opcionales; sin el archivo se genera un sitio correcto con valores por defecto.
+Las carpetas se indican por su **ID de Yaak** (`fl_...`) o por su **nombre** exacto: no hace falta
+que estén numeradas.
 
-| Constante | Para qué | Ejemplo de cambio |
-|-----------|----------|-------------------|
-| `ICONS` | Icono de cada bloque, por su número | Icono para un bloque 16 nuevo |
-| `GROUPS` | Grupos de pestañas del menú | Separar "CLI" y "Equipo" |
-| `ADMONITIONS` | Títulos que se convierten en avisos y su tipo | Añadir `("Ejemplo", "example")` |
-| `DIAGRAMS` | Diagrama Mermaid por ID de carpeta | Diagrama para la carpeta de autenticación |
-| `AUTH_NAMES` | Texto de cada tipo de autenticación | Añadir `"aws": "AWS Signature"` |
+| Clave de `config.yml` | Para qué | Por defecto |
+|-----------------------|----------|-------------|
+| `sitio.nombre`, `descripcion`, `idioma`, `color_principal`, `color_acento`, `enlaces` | Datos y aspecto del sitio | Nombre del workspace, español, índigo |
+| `sitio.url_base` | URL de los enlaces de la Info (la variable `DOCS_BASE_URL` tiene prioridad) | `http://localhost:8086` |
+| `sitio.exportacion_json` | Exportación JSON de Yaak que se mantiene con las mismas descripciones | Ninguna |
+| `portada.introduccion_hasta` | Título en el que se corta la Info del workspace para la portada | La Info completa |
+| `portada.diagrama`, `portada.botones` | Diagrama y botones de la portada | Ninguno |
+| `api.grupos` | Grupos de la pestaña API | Sin grupos |
+| `api.iconos`, `api.icono_por_defecto` | Icono de cada carpeta | `folder-outline` |
+| `api.diagramas` | Diagrama (archivo de `diagramas/`) de cada carpeta | Ninguno |
+| `avisos` | Títulos `##` que se convierten en avisos, además de los predeterminados | Nota, Truco, Seguridad, Requisito... |
+| `documentacion.carpeta` | Carpeta de la documentación del equipo | `documentacion` |
+| `textos` | Cualquier texto fijo del sitio (por ejemplo, para otro idioma) | Ver `TEXTOS` en `generate.py` |
 
-Y fuera del script:
+Y fuera de `config.yml`:
 
 | Ruta | Para qué |
 |------|----------|
-| `extra/` | Páginas escritas a mano (como esta) y estilos (`extra/stylesheets/extra.css`) |
+| `diagramas/` | Diagramas Mermaid (un bloque `mermaid` por archivo) |
+| `extra/` | Páginas sobre esta documentación y estilos (`extra/stylesheets/extra.css`) |
 | `includes/abbreviations.md` | Términos del glosario |
-| Plantilla `MKDOCS_YML` en `generate.py` | Tema, colores, extensiones, plugins |
 
-Las páginas nuevas de `extra/` hay que añadirlas también a la navegación (lista de la pestaña
-*Sobre este sitio*, al final de `generate.py`).
+Las páginas de `extra/` entran solas en la pestaña *Sobre este sitio* si declaran en su cabecera:
+
+```yaml
+---
+sitio:
+  orden: 10                  # posición en el menú (obligatorio para salir en él)
+  titulo: Cómo funciona      # opcional: si no, el primer "# Título"
+  icono: cog-transfer        # opcional: icono de su tarjeta
+  resumen: Piezas, generador y limitaciones.
+  tarjeta: false             # opcional: en el menú pero sin tarjeta
+---
+```
+
+Una página de `extra/` puede incluir las tarjetas de las demás con el marcador
+`<div class="grid cards" markdown>
+
+-   :material-cog-transfer:{ .lg .middle } **[Cómo funciona](arquitectura.md)**
+
+    ---
+
+    Piezas, generador y limitaciones.
+
+-   :material-file-document-edit:{ .lg .middle } **[Cómo actualizar](mantenimiento.md)**
+
+    ---
+
+    Qué hacer cuando cambia una Info o un documento.
+
+-   :material-server-network:{ .lg .middle } **[Despliegue (pendiente)](despliegue.md)**
+
+    ---
+
+    Publicar en otra máquina al hacer push.
+
+-   :material-leaf:{ .lg .middle } **[Generación desde Spring Boot (pendiente)](spring-boot.md)**
+
+    ---
+
+    Skill para documentar APIs Spring Boot automáticamente.
+
+-   :material-palette:{ .lg .middle } **[Posibilidades de MkDocs](mkdocs/index.md)**
+
+    ---
+
+    Escaparate del tema Material.
+
+</div>`.
+
+### Reutilizar en otro proyecto
+
+1. Copiar la carpeta `docs-site/` al repositorio de la otra colección (junto a sus `yaak.*.yaml`).
+2. Borrar `config.yml` y `diagramas/` (son de esta demo) o adaptarlos.
+3. Revisar las páginas de `extra/`: describen la herramienta, pero algunas (Despliegue, Spring Boot,
+   Posibilidades de MkDocs) son puntos de esta demo que pueden no aplicar.
+4. Ejecutar `docs-site/update-docs.sh`.
 
 ## Limitaciones conocidas
 
 !!! warning "Punto único de fallo"
 
-    Toda la conversión está en un solo archivo (unas 630 líneas). Si `generate.py` se rompe, deja
-    de actualizarse toda la documentación.
+    Toda la conversión está en un solo archivo (`generate.py`). Si se rompe, deja de actualizarse
+    toda la documentación.
 
 !!! warning "Formato de Yaak"
 

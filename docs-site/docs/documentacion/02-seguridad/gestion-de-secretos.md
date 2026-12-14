@@ -1,10 +1,10 @@
 ---
 title: Gestión de secretos
-bloques:
-- 4
-- 7
-- 8
-- 10
+carpetas:
+- fl_demoauth001
+- 7. Login y token automático
+- fl_demosecur01
+- fl_demoplugin1
 tags:
 - Seguridad
 - Documentación
