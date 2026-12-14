@@ -317,10 +317,193 @@ if os.path.exists(json_path):
     with open(json_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=2)
 
+# ---------------------------------------------------------------- origen de cada página
+# Tres fuentes, cada una con su color (ver extra/stylesheets/extra.css):
+#   origen-api    -> generado desde la Info de Yaak
+#   origen-equipo -> documentacion/
+#   origen-sitio  -> docs-site/extra/
+def origin_banner(kind, detail):
+    titles = {"api": "Documentación de la API · generada desde Yaak",
+              "equipo": "Documentación del equipo",
+              "sitio": "Sobre este sitio"}
+    return f'!!! origen-{kind} "{titles[kind]}"\n\n    {detail}\n'
+
+
+def insert_after_h1(body, banner):
+    """Coloca la cabecera de origen justo después del primer '# Título' (o al principio)."""
+    m = re.search(r"^# .+$", body, re.M)
+    if not m:
+        return banner + "\n" + body
+    return body[: m.end()] + "\n\n" + banner + body[m.end():]
+
+
 # ---------------------------------------------------------------- 2. páginas
 if os.path.isdir(DOCS_DIR):
     shutil.rmtree(DOCS_DIR)
 shutil.copytree(EXTRA_DIR, DOCS_DIR)   # páginas y estilos escritos a mano
+
+# Cabecera "Sobre este sitio" en las páginas de extra/
+for _path in glob.glob(os.path.join(DOCS_DIR, "**", "*.md"), recursive=True):
+    _rel = os.path.relpath(_path, DOCS_DIR)
+    with open(_path, encoding="utf-8") as _fh:
+        _front_m = re.match(r"\A---\n.*?\n---\n?", _fh.read(), re.S) or None
+    with open(_path, encoding="utf-8") as _fh:
+        _text = _fh.read()
+    _head = _front_m.group(0) if _front_m else ""
+    _body = _text[len(_head):]
+    _banner = origin_banner("sitio", f"Página de la herramienta de documentación. Fuente: `docs-site/extra/{_rel}`.")
+    with open(_path, "w", encoding="utf-8", newline="\n") as _fh:
+        _fh.write(_head + insert_after_h1(_body, _banner))
+
+
+# ---------------------------------------------------------------- documentación propia (documentacion/)
+# Fuente de contenido que no está en Yaak: .md (se publican) y .pdf (solo se enlazan).
+# Se copia tal cual a docs/documentacion/ y se generan las páginas índice que falten.
+DOC_SRC = os.path.join(WS_DIR, "documentacion")
+DOC_DST = os.path.join(DOCS_DIR, "documentacion")
+FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
+
+
+def humanize(name):
+    """'01-guias-de-uso' -> 'Guias de uso' (sin prefijo numérico de orden)."""
+    name = re.sub(r"^\d+[-_ ]*", "", os.path.splitext(name)[0])
+    name = name.replace("-", " ").replace("_", " ").strip()
+    return name[:1].upper() + name[1:] if name else "Documento"
+
+
+def split_front(text):
+    m = FRONT_RE.match(text)
+    if not m:
+        return {}, text
+    return (yaml.safe_load(m.group(1)) or {}), text[m.end():]
+
+
+def md_title(front, body, filename):
+    if front.get("title"):
+        return str(front["title"])
+    m = re.search(r"^# (.+)$", body, re.M)
+    return re.sub(r"[*`]|:[a-z0-9-]+:", "", m.group(1)).strip() if m else humanize(filename)
+
+
+def file_size(path):
+    size = os.path.getsize(path)
+    return f"{size / 1024:.0f} KB" if size < 1024 * 1024 else f"{size / 1024 / 1024:.1f} MB"
+
+
+doc_tree = None          # árbol de documentacion/ para el menú y las páginas índice
+doc_by_block = {}        # número de bloque -> documentos .md relacionados
+doc_warnings = []
+
+
+def scan_docs(src_dir, rel_dir):
+    """Recorre documentacion/, copia los archivos y devuelve el árbol del directorio."""
+    node = {"dir": rel_dir, "title": None, "index": None, "subdirs": [], "docs": [], "pdfs": []}
+    dst_dir = os.path.join(DOCS_DIR, rel_dir)
+    os.makedirs(dst_dir, exist_ok=True)
+    # Títulos opcionales de los PDF en la cabecera del index.md de la carpeta (no se lee el PDF):
+    #   pdfs:
+    #     nombre-del-archivo.pdf: Título que se muestra
+    pdf_titles = {}
+    index_src = os.path.join(src_dir, "index.md")
+    if os.path.isfile(index_src):
+        with open(index_src, encoding="utf-8") as fh:
+            pdf_titles = split_front(fh.read())[0].get("pdfs") or {}
+    for name in sorted(os.listdir(src_dir)):
+        if name.startswith("."):
+            continue
+        src, rel = os.path.join(src_dir, name), f"{rel_dir}/{name}"
+        if os.path.isdir(src):
+            child = scan_docs(src, rel)
+            if child["docs"] or child["pdfs"] or child["subdirs"] or child["index"]:
+                node["subdirs"].append(child)
+            continue
+        ext = os.path.splitext(name)[1].lower()
+        if ext == ".md":
+            with open(src, encoding="utf-8") as fh:
+                front, body = split_front(fh.read())
+            title = md_title(front, body, name)
+            # Etiqueta común para todo lo que viene de documentacion/
+            tags = list(front.get("tags") or [])
+            if "Documentación" not in tags:
+                tags.append("Documentación")
+            front["tags"] = tags
+            banner = origin_banner("equipo", f"Documento del equipo, fuera de Yaak. Fuente: `{rel}`.")
+            with open(os.path.join(dst_dir, name), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("---\n" + yaml.safe_dump(front, allow_unicode=True, sort_keys=False) + "---\n\n"
+                         + insert_after_h1(body.lstrip("\n"), banner))
+            doc = {"path": rel, "title": title, "summary": summary(body)}
+            if name.lower() == "index.md":
+                node["index"], node["title"] = doc, title
+                continue
+            node["docs"].append(doc)
+            for b in front.get("bloques") or []:
+                try:
+                    doc_by_block.setdefault(int(b), []).append(doc)
+                except (TypeError, ValueError):
+                    doc_warnings.append(f"{rel}: 'bloques' debe ser una lista de números (valor: {b!r})")
+        else:
+            shutil.copy2(src, os.path.join(dst_dir, name))   # PDF, imágenes y otros adjuntos
+            if ext == ".pdf":
+                node["pdfs"].append({"path": rel, "title": str(pdf_titles.get(name) or humanize(name)), "size": file_size(src)})
+    if node["title"] is None:
+        node["title"] = "Documentación" if rel_dir == "documentacion" else humanize(os.path.basename(rel_dir))
+    return node
+
+
+def rel_from(from_page, to_path):
+    return os.path.relpath(to_path, os.path.dirname(from_page) or ".")
+
+
+def doc_cards(from_page, subdirs=(), docs=(), pdfs=()):
+    lines = ['<div class="grid cards" markdown>', ""]
+    for d in subdirs:
+        lines += [f"-   :material-folder-open:{{ .lg .middle }} **[{d['title']}]({rel_from(from_page, d['dir'] + '/index.md')})**",
+                  "", "    ---", "", f"    {d['index']['summary'] if d['index'] and d['index']['summary'] else 'Carpeta de documentación'}", ""]
+    for d in docs:
+        lines += [f"-   :material-file-document:{{ .lg .middle }} **[{d['title']}]({rel_from(from_page, d['path'])})**",
+                  "", "    ---", "", f"    {d['summary'] or '&nbsp;'}", ""]
+    for p in pdfs:
+        lines += [f"-   :material-file-pdf-box:{{ .lg .middle }} **[{p['title']}]({rel_from(from_page, p['path'])}){{ target=_blank }}**",
+                  "", "    ---", "", f"    PDF · {p['size']} · se abre en una pestaña nueva", ""]
+    lines.append("</div>")
+    return "\n".join(lines)
+
+
+def write_doc_indexes(node):
+    """Página índice de cada carpeta: la escrita a mano (index.md) más la lista de su contenido."""
+    index_rel = f"{node['dir']}/index.md"
+    path = os.path.join(DOCS_DIR, index_rel)
+    listing = doc_cards(index_rel, node["subdirs"], node["docs"], node["pdfs"])
+    if node["index"]:
+        with open(path, encoding="utf-8") as fh:
+            content = fh.read().rstrip()
+        content += "\n\n## Contenido\n\n" + listing + "\n"
+    else:
+        intro = ""
+        if node["dir"] == "documentacion":
+            intro = ("Documentación del equipo que no forma parte de la colección de Yaak. Se publica sola: "
+                     "basta con dejar el archivo en la carpeta `documentacion/` del repositorio y regenerar.\n\n")
+        banner = origin_banner("equipo", f"Carpeta `{node['dir']}/` del repositorio. La lista se genera sola.")
+        content = (f"---\ntags:\n  - Documentación\n---\n\n# :material-bookshelf: {node['title']}\n\n{banner}\n{intro}"
+                   f"## Contenido\n\n{listing}\n")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
+    for child in node["subdirs"]:
+        write_doc_indexes(child)
+
+
+def doc_nav(node):
+    items = [f"{node['dir']}/index.md"]
+    for child in node["subdirs"]:
+        items.append({child["title"]: doc_nav(child)})
+    items += [{d["title"]: d["path"]} for d in node["docs"]]
+    items += [{f"{p['title']} (PDF)": p["path"]} for p in node["pdfs"]]
+    return items
+
+
+if os.path.isdir(DOC_SRC):
+    doc_tree = scan_docs(DOC_SRC, "documentacion")
+    write_doc_indexes(doc_tree)
 
 
 def write(model_id, content, front=None):
@@ -355,15 +538,62 @@ def crumb(model):
     return " › ".join(f"[{f['name']}]({rel_link(model['id'], f['id'])})" for f in ancestors(model))
 
 
-# Portada --------------------------------------------------------------
+# Portada y página de entrada de la API -------------------------------
 ws_desc = strip_link(workspace.get("description"))
 intro = ws_desc.split("## Guion")[0].strip()
 top, _ = children(None)
-group_sections = []
-for gname, nums in GROUPS:
-    items = [f for f in top if block_number(f["name"]) in nums]
-    if items:
-        group_sections.append(f"## {gname}\n\n{cards(workspace['id'], items)}")
+
+API_ID = "__api__"
+page[API_ID] = "api/index.md"
+
+ROUTE_DIAGRAM = """```mermaid
+flowchart LR
+    F["Fundamentos<br/>bloques 1-5"] --> A["Avanzado<br/>bloques 6-10"] --> C["CLI y equipo<br/>bloques 11-15"]
+    style F fill:#3949ab,color:#fff
+    style A fill:#5c6bc0,color:#fff
+    style C fill:#7986cb,color:#fff
+```"""
+
+
+def group_cards(from_id):
+    out = []
+    for gname, nums in GROUPS:
+        items = [f for f in top if block_number(f["name"]) in nums]
+        if items:
+            out.append(f"### {gname}\n\n{cards(from_id, items)}")
+    return "\n\n".join(out)
+
+
+write(API_ID, f"""# :material-api: Documentación de la API
+
+{origin_banner("api", "Todas las páginas de esta sección se generan desde la **Info** de las carpetas y peticiones de Yaak.")}
+{intro}
+
+{ROUTE_DIAGRAM}
+
+{group_cards(API_ID)}
+""", {"tags": ["API"]})
+
+doc_section = ""
+if doc_tree:
+    doc_section = f"""## :material-bookshelf: Documentación del equipo {{ .seccion-equipo }}
+
+Guías, normativa y manuales que no forman parte de la colección. Se publican desde la carpeta
+`documentacion/`.
+
+{doc_cards("index.md", doc_tree["subdirs"], doc_tree["docs"], doc_tree["pdfs"])}
+"""
+
+SITE_PAGES = [("cog-transfer", "Cómo funciona", "arquitectura.md", "Piezas, generador y limitaciones."),
+              ("file-document-edit", "Cómo actualizar", "mantenimiento.md", "Qué hacer cuando cambia una Info o un documento."),
+              ("server-network", "Despliegue (pendiente)", "despliegue.md", "Publicar en otra máquina al hacer push."),
+              ("leaf", "Generación desde Spring Boot (pendiente)", "spring-boot.md", "Skill para documentar APIs Spring Boot automáticamente."),
+              ("palette", "Posibilidades de MkDocs", "mkdocs/index.md", "Escaparate del tema Material.")]
+site_cards = "\n".join(['<div class="grid cards" markdown>', ""] + [
+    f"-   :material-{i}:{{ .lg .middle }} **[{t}]({p})**\n\n    ---\n\n    {d}\n" for i, t, p, d in SITE_PAGES] + ["</div>"])
+
+equipo_box = ('!!! origen-equipo "Documentación del equipo"\n\n    Guías, normativa y PDF que no están en Yaak.\n\n'
+              '    [:material-arrow-right: Ver la documentación](documentacion/index.md)\n') if doc_tree else ""
 
 write(workspace["id"], f"""---
 hide:
@@ -375,26 +605,35 @@ hide:
 
 {intro}
 
-[:material-rocket-launch: Empezar por el bloque 1]({rel_link(workspace['id'], top[0]['id'])}){{ .md-button .md-button--primary }}
-[:material-palette: Posibilidades de MkDocs](mkdocs/index.md){{ .md-button }}
+Este sitio reúne **tres tipos de documentación**, cada uno con su color:
 
-```mermaid
-flowchart LR
-    F["Fundamentos<br/>bloques 1-5"] --> A["Avanzado<br/>bloques 6-10"] --> C["CLI y equipo<br/>bloques 11-15"]
-    style F fill:#3949ab,color:#fff
-    style A fill:#5c6bc0,color:#fff
-    style C fill:#7986cb,color:#fff
-```
+<div class="grid" markdown>
 
-{chr(10).join(group_sections)}
+!!! origen-api "Documentación de la API"
 
-!!! info "Cómo se genera esta documentación"
+    Una página por carpeta y petición de la colección, generada desde la **Info de Yaak**.
 
-    Cada página sale de la descripción (pestaña **Info**) de su carpeta o petición en Yaak, con
-    `docs-site/generate.py`. En Yaak, cada Info empieza con un enlace directo a su página.
-    Si cambias una Info, sigue la guía [Cómo actualizar esta documentación](mantenimiento.md).
-    Cómo está montado por dentro: [Cómo funciona](arquitectura.md).
-    Despliegue en producción (pendiente de decidir): [Despliegue](despliegue.md).
+    [:material-arrow-right: Ver la API](api/index.md)
+
+{equipo_box}
+!!! origen-sitio "Sobre este sitio"
+
+    Cómo funciona esta documentación, cómo se actualiza y qué permite MkDocs.
+
+    [:material-arrow-right: Ver](sobre-este-sitio/index.md)
+
+</div>
+
+## :material-api: Documentación de la API {{ .seccion-api }}
+
+{ROUTE_DIAGRAM}
+
+{group_cards(workspace["id"])}
+
+{doc_section}
+## :material-cog-outline: Sobre este sitio {{ .seccion-sitio }}
+
+{site_cards}
 """)
 
 # Carpetas ---------------------------------------------------------------
@@ -403,11 +642,15 @@ for fid, f in folders.items():
     body = [f"# :material-{icon_for(root_folder(f))}: {f['name']}", ""]
     if crumb(f):
         body += [f"*{crumb(f)}*", ""]
+    body += [origin_banner("api", "Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera."), ""]
     body += [admonitionize(strip_link(f.get("description"))), ""]
     if fid in DIAGRAMS:
         body += ["## Diagrama", "", DIAGRAMS[fid], ""]
     if subs or reqs:
         body += ["## Contenido", "", cards(fid, subs + reqs), ""]
+    related = doc_by_block.get(block_number(f["name"])) if not f.get("folderId") else None
+    if related:
+        body += ["## Documentación relacionada", "", doc_cards(page[fid], docs=related), ""]
     write(fid, "\n".join(body), {"tags": [root_folder(f)["name"]]})
 
 
@@ -490,6 +733,7 @@ for rid, r in requests.items():
     content = "\n".join([
         f"# {r['name']}", "",
         f"*{crumb(r)}*", "",
+        origin_banner("api", "Generada desde la **Info de esta petición** en Yaak: para cambiarla, edita la Info y regenera."),
         f"{method_badge(method)} `{r.get('url', '')}`", "",
         admonitionize(strip_link(r.get("description"))), "",
         "## Detalles", "", tabs, "",
@@ -510,11 +754,22 @@ def nav_items(parent_id):
 
 
 nav = [{"Inicio": "index.md"}]
+api_nav = [page[API_ID]]
 for gname, nums in GROUPS:
     group = [f for f in top if block_number(f["name"]) in nums]
     if group:
-        nav.append({gname: [{f["name"]: [page[f["id"]]] + nav_items(f["id"])} for f in group]})
-nav += [{"Cómo funciona": "arquitectura.md"}, {"Cómo actualizar": "mantenimiento.md"}, {"Despliegue (pendiente)": "despliegue.md"}, {"Etiquetas": "etiquetas.md"}, {"Posibilidades de MkDocs": "mkdocs/index.md"}]
+        api_nav.append({gname: [{f["name"]: [page[f["id"]]] + nav_items(f["id"])} for f in group]})
+nav.append({"API": api_nav})
+if doc_tree:
+    nav.append({"Documentación del equipo": doc_nav(doc_tree)})
+# Páginas de extra/: hay que darlas de alta aquí
+nav.append({"Sobre este sitio": ["sobre-este-sitio/index.md",
+                                 {"Cómo funciona": "arquitectura.md"},
+                                 {"Cómo actualizar": "mantenimiento.md"},
+                                 {"Despliegue (pendiente)": "despliegue.md"},
+                                 {"Generación desde Spring Boot (pendiente)": "spring-boot.md"},
+                                 {"Posibilidades de MkDocs": "mkdocs/index.md"},
+                                 {"Etiquetas": "etiquetas.md"}]})
 nav_yaml = yaml.safe_dump({"nav": nav}, allow_unicode=True, sort_keys=False, width=10**9)
 
 MKDOCS_YML = f"""# Generado por generate.py: no editar a mano (se sobrescribe en cada ejecución)
@@ -631,4 +886,14 @@ markdown_extensions:
 with open(os.path.join(SITE_DIR, "mkdocs.yml"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(MKDOCS_YML)
 
-print(f"Páginas: {len(page)} | descripciones actualizadas: {changed} | enlaces a {BASE_URL}")
+n_docs = n_pdfs = 0
+def _count(node):
+    global n_docs, n_pdfs
+    n_docs += len(node["docs"]) + (1 if node["index"] else 0); n_pdfs += len(node["pdfs"])
+    for c in node["subdirs"]: _count(c)
+if doc_tree:
+    _count(doc_tree)
+for w in doc_warnings:
+    print(f"AVISO: {w}")
+print(f"Páginas: {len(page)} | descripciones actualizadas: {changed} | enlaces a {BASE_URL}"
+      f" | documentacion/: {n_docs} md, {n_pdfs} pdf")

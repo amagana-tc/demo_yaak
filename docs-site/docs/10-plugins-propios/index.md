@@ -5,6 +5,11 @@ tags:
 
 # :material-puzzle: 10. Plugins propios
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Mostrar que Yaak se puede ampliar con plugins propios escritos en TypeScript, y enseñar los que hemos desarrollado.
 
@@ -91,5 +96,17 @@ Mostrar que Yaak se puede ampliar con plugins propios escritos en TypeScript, y 
     ---
 
     Mostrar lastpass.field: leer usuario, contraseña, URL, notas o campos personalizados de una entrada de LastPass localizada por expresión regular.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Gestión de secretos](../documentacion/02-seguridad/gestion-de-secretos.md)**
+
+    ---
+
+    Cómo manejar contraseñas, tokens y claves en las colecciones sin exponerlos en el repositorio.
 
 </div>

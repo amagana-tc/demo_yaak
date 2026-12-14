@@ -5,6 +5,11 @@ tags:
 
 # :material-console: 9. Importar y copiar cURL
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Mostrar la integración con cURL, el formato habitual para compartir peticiones (documentación de APIs, DevTools del navegador, compañeros).
 

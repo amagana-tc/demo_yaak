@@ -5,6 +5,11 @@ tags:
 
 # :material-console-line: 11. Ejecutar desde el CLI
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Mostrar que una colección de Yaak se puede ejecutar desde la terminal con el CLI, sin abrir la aplicación: útil para scripts, tareas programadas o integración continua.
 
@@ -128,5 +133,17 @@ Resultado esperado: `Send summary: 6 succeeded, 0 failed`.
     ---
 
     Comprobar que la autenticación y las variables funcionan desde el CLI: usa ${[ token ]} de Global Variables y echo_url del entorno.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Primeros pasos con las colecciones](../documentacion/01-guias/primeros-pasos.md)**
+
+    ---
+
+    Lo mínimo para empezar a trabajar con las colecciones del equipo en tu equipo.
 
 </div>

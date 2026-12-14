@@ -1,0 +1,63 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 593 >>
+stream
+BT
+/F2 20 Tf
+72 770 Td
+(Política de acceso a APIs) Tj
+/F1 11 Tf
+0 -34 Td
+(Documento de ejemplo para la demo de MkDocs.) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+(- Cada persona usa sus propias credenciales; no se comparten tokens.) Tj
+0 -17 Td
+(- Las credenciales de producción solo se leen en el momento \(AWS, LastPass\).) Tj
+0 -17 Td
+(- Los tokens de prueba caducan como máximo en 30 minutos.) Tj
+0 -17 Td
+(- Cualquier acceso a producción desde Yaak queda registrado en el historial.) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+(Este PDF solo se enlaza desde la documentación: su contenido no se analiza.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (Política de acceso a APIs) /Producer (demo_yaak) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000901 00000 n 
+0000000998 00000 n 
+0000001100 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1178
+%%EOF

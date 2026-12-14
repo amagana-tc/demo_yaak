@@ -8,6 +8,10 @@ tags:
 
 *[7. Login y token automático](index.md)*
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta petición** en Yaak: para cambiarla, edita la Info y regenera.
+
 <span class="http-method http-post">POST</span> `${[ login_url ]}/auth/login`
 
 ## Objetivo

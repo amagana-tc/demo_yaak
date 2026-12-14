@@ -155,6 +155,13 @@ Guía completa: [`docs-site/extra/mantenimiento.md`](docs-site/extra/mantenimien
 Cómo está montado por dentro: [`docs-site/extra/arquitectura.md`](docs-site/extra/arquitectura.md)
 (página *Cómo funciona*).
 Despliegue en producción, pendiente de decidir: [`docs-site/extra/despliegue.md`](docs-site/extra/despliegue.md).
+Generación automática para APIs Spring Boot (skill de IA), pendiente de decidir: [`docs-site/extra/spring-boot.md`](docs-site/extra/spring-boot.md).
+
+## Documentación que no está en Yaak
+
+Guías, normativa o manuales van en `documentacion/`: los `.md` se publican y los `.pdf` se enlazan
+en la pestaña **Documentación** del sitio. Basta con dejar el archivo y ejecutar `docs-site/update-docs.sh`.
+Detalle en la guía *Cómo actualizar* (`docs-site/extra/mantenimiento.md`).
 
 ## Ejecutar desde la terminal
 

@@ -18,6 +18,11 @@ Arquitectura, qué decide el generador, puntos de extensión y limitaciones: pá
 Pendiente de decidir (servidor en otra máquina, actualización al hacer push): análisis, opciones y
 preguntas abiertas en la página **Despliegue (pendiente)**, fuente en [`extra/despliegue.md`](extra/despliegue.md).
 
+## Generación desde Spring Boot
+
+Pendiente de decidir (skill de IA para documentar APIs Spring Boot de forma automática): página
+**Generación desde Spring Boot (pendiente)**, fuente en [`extra/spring-boot.md`](extra/spring-boot.md).
+
 ## Flujo
 
 > Guía completa (casos, convenciones, problemas habituales y automatización): página
@@ -83,7 +88,8 @@ colección y de cada petición.
 |------|-----------|------------|
 | `generate.py` | Generador | Sí |
 | `update-docs.sh` | Regenerar, comprobar, servir, publicar o hacer commit en un paso | Sí |
-| `extra/` | Páginas, estilos e imágenes escritos a mano (se copian a `docs/`): `arquitectura.md`, `mantenimiento.md`, `etiquetas.md`, `mkdocs/` | Sí |
+| `../documentacion/` | Documentación del equipo que no está en Yaak (`.md` publicados, `.pdf` enlazados) | Sí |
+| `extra/` | Páginas sobre esta documentación, estilos e imágenes (se copian a `docs/`): `arquitectura.md`, `mantenimiento.md`, `etiquetas.md`, `mkdocs/` | Sí |
 | `includes/abbreviations.md` | Glosario de los tooltips | Sí |
 | `docker-compose.yml` | Servidor local | Sí |
 | `docs/`, `mkdocs.yml` | Generados | **No**: se sobrescriben |

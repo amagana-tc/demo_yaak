@@ -8,6 +8,10 @@ tags:
 
 *[13. Para comentar: Yaak vs runner](index.md)*
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta petición** en Yaak: para cambiarla, edita la Info y regenera.
+
 <span class="http-method http-get">GET</span> `https://httpbin.org/get`
 
 ## ¿Sustituye Yaak CLI al Collection Runner de Postman / Newman?

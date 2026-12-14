@@ -7,6 +7,11 @@ tags:
 
 *[3. Variables y herencia](../index.md)*
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Mostrar que una subcarpeta puede redefinir variables de su carpeta padre.
 

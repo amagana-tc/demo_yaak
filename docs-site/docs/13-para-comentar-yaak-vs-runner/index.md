@@ -5,6 +5,11 @@ tags:
 
 # :material-scale-balance: 13. Para comentar: Yaak vs runner
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Material para comentar con el equipo tras la demo: si `yaak send` puede sustituir al Collection Runner de Postman o a Newman.
 

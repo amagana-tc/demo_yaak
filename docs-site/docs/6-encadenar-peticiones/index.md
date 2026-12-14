@@ -5,6 +5,11 @@ tags:
 
 # :material-link-variant: 6. Encadenar peticiones
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Usar un dato de la respuesta de una petición en otra, sin copiar y pegar.
 

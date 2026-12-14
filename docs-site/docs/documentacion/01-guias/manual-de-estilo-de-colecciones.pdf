@@ -1,0 +1,65 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 689 >>
+stream
+BT
+/F2 20 Tf
+72 770 Td
+(Manual de estilo de colecciones) Tj
+/F1 11 Tf
+0 -34 Td
+(Documento de ejemplo para la demo de MkDocs.) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+(1. Nombres de carpetas: prefijo numérico y nombre corto \("4. Autenticación"\).) Tj
+0 -17 Td
+(2. Nombres de peticiones: verbo + objeto \("Crear pedido", "Listar usuarios"\).) Tj
+0 -17 Td
+(3. Variables: snake_case y en el nivel más alto donde sean comunes.) Tj
+0 -17 Td
+(4. Secretos: nunca en claro; usar secure\(\), AWS o LastPass.) Tj
+0 -17 Td
+(5. Info: empezar con "## Objetivo" y una frase que se entienda sola.) Tj
+0 -17 Td
+() Tj
+0 -17 Td
+(Este PDF solo se enlaza desde la documentación: su contenido no se analiza.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (Manual de estilo de colecciones) /Producer (demo_yaak) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000997 00000 n 
+0000001094 00000 n 
+0000001196 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1280
+%%EOF

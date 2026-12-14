@@ -5,6 +5,11 @@ tags:
 
 # :material-palette: Posibilidades de MkDocs
 
+!!! origen-sitio "Sobre este sitio"
+
+    Página de la herramienta de documentación. Fuente: `docs-site/extra/mkdocs/index.md`.
+
+
 Escaparate de lo que permite **MkDocs** con el tema **Material**. Todo se escribe en Markdown:
 cada ejemplo muestra el resultado y, debajo, el código que lo produce.
 

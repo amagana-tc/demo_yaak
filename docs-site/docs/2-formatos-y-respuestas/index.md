@@ -5,6 +5,11 @@ tags:
 
 # :material-file-document-multiple: 2. Formatos y respuestas
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Ver que Yaak no se limita a JSON y cómo muestra las respuestas que no son un 200 inmediato.
 

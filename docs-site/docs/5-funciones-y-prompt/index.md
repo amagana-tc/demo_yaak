@@ -5,6 +5,11 @@ tags:
 
 # :material-function-variant: 5. Funciones y prompt
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Generar datos dinámicos y pedir datos al usuario en el momento de enviar, sin scripts.
 

@@ -8,8 +8,31 @@ hide:
 
 Colección para demostrar las capacidades de Yaak. Las carpetas siguen el orden de la demo, de lo básico a lo avanzado; cada bloque se apoya en los anteriores.
 
-[:material-rocket-launch: Empezar por el bloque 1](1-crud-basico/index.md){ .md-button .md-button--primary }
-[:material-palette: Posibilidades de MkDocs](mkdocs/index.md){ .md-button }
+Este sitio reúne **tres tipos de documentación**, cada uno con su color:
+
+<div class="grid" markdown>
+
+!!! origen-api "Documentación de la API"
+
+    Una página por carpeta y petición de la colección, generada desde la **Info de Yaak**.
+
+    [:material-arrow-right: Ver la API](api/index.md)
+
+!!! origen-equipo "Documentación del equipo"
+
+    Guías, normativa y PDF que no están en Yaak.
+
+    [:material-arrow-right: Ver la documentación](documentacion/index.md)
+
+!!! origen-sitio "Sobre este sitio"
+
+    Cómo funciona esta documentación, cómo se actualiza y qué permite MkDocs.
+
+    [:material-arrow-right: Ver](sobre-este-sitio/index.md)
+
+</div>
+
+## :material-api: Documentación de la API { .seccion-api }
 
 ```mermaid
 flowchart LR
@@ -19,7 +42,7 @@ flowchart LR
     style C fill:#7986cb,color:#fff
 ```
 
-## Fundamentos
+### Fundamentos
 
 <div class="grid cards" markdown>
 
@@ -54,7 +77,8 @@ flowchart LR
     Generar datos dinámicos y pedir datos al usuario en el momento de enviar, sin scripts.
 
 </div>
-## Avanzado
+
+### Avanzado
 
 <div class="grid cards" markdown>
 
@@ -89,7 +113,8 @@ flowchart LR
     Mostrar que Yaak se puede ampliar con plugins propios escritos en TypeScript, y enseñar los que hemos desarrollado.
 
 </div>
-## CLI y equipo
+
+### CLI y equipo
 
 <div class="grid cards" markdown>
 
@@ -125,10 +150,65 @@ flowchart LR
 
 </div>
 
-!!! info "Cómo se genera esta documentación"
+## :material-bookshelf: Documentación del equipo { .seccion-equipo }
 
-    Cada página sale de la descripción (pestaña **Info**) de su carpeta o petición en Yaak, con
-    `docs-site/generate.py`. En Yaak, cada Info empieza con un enlace directo a su página.
-    Si cambias una Info, sigue la guía [Cómo actualizar esta documentación](mantenimiento.md).
-    Cómo está montado por dentro: [Cómo funciona](arquitectura.md).
-    Despliegue en producción (pendiente de decidir): [Despliegue](despliegue.md).
+Guías, normativa y manuales que no forman parte de la colección. Se publican desde la carpeta
+`documentacion/`.
+
+<div class="grid cards" markdown>
+
+-   :material-folder-open:{ .lg .middle } **[Guías](documentacion/01-guias/index.md)**
+
+    ---
+
+    Guías prácticas para trabajar con las colecciones de Yaak en el equipo.
+
+-   :material-folder-open:{ .lg .middle } **[Seguridad](documentacion/02-seguridad/index.md)**
+
+    ---
+
+    Normas y guías para manejar credenciales y secretos en las colecciones.
+
+-   :material-file-document:{ .lg .middle } **[Glosario](documentacion/glosario.md)**
+
+    ---
+
+    Términos que aparecen en las colecciones y en esta documentación. Este documento está en la raíz
+
+</div>
+
+## :material-cog-outline: Sobre este sitio { .seccion-sitio }
+
+<div class="grid cards" markdown>
+
+-   :material-cog-transfer:{ .lg .middle } **[Cómo funciona](arquitectura.md)**
+
+    ---
+
+    Piezas, generador y limitaciones.
+
+-   :material-file-document-edit:{ .lg .middle } **[Cómo actualizar](mantenimiento.md)**
+
+    ---
+
+    Qué hacer cuando cambia una Info o un documento.
+
+-   :material-server-network:{ .lg .middle } **[Despliegue (pendiente)](despliegue.md)**
+
+    ---
+
+    Publicar en otra máquina al hacer push.
+
+-   :material-leaf:{ .lg .middle } **[Generación desde Spring Boot (pendiente)](spring-boot.md)**
+
+    ---
+
+    Skill para documentar APIs Spring Boot automáticamente.
+
+-   :material-palette:{ .lg .middle } **[Posibilidades de MkDocs](mkdocs/index.md)**
+
+    ---
+
+    Escaparate del tema Material.
+
+</div>

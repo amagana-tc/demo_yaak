@@ -5,6 +5,11 @@ tags:
 
 # :material-share-variant: 15. Para comentar: compartir con externos
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Punto abierto para comentar: cómo compartir colecciones con colaboradores externos y empresas que consumen nuestra API, que pueden no usar Yaak (lo habitual es Postman u OpenAPI).
 

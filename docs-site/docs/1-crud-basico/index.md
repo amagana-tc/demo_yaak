@@ -5,6 +5,11 @@ tags:
 
 # :material-database-edit: 1. CRUD básico
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Primer contacto con Yaak: las cinco operaciones básicas de una API REST (listar, consultar, crear, actualizar y borrar) contra JSONPlaceholder, una API pública de pruebas.
 
@@ -67,5 +72,17 @@ Primer contacto con Yaak: las cinco operaciones básicas de una API REST (listar
     ---
 
     Cerrar el CRUD con un DELETE y mostrar el historial de respuestas.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Primeros pasos con las colecciones](../documentacion/01-guias/primeros-pasos.md)**
+
+    ---
+
+    Lo mínimo para empezar a trabajar con las colecciones del equipo en tu equipo.
 
 </div>

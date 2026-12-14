@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # -----------------------------------------------------------------------------
-# Actualiza la documentación MkDocs a partir de la Info de Yaak.
+# Actualiza la documentación MkDocs a partir de la Info de Yaak y de documentacion/.
 #
 # Pasos: (opcional) git pull -> generate.py -> compilación estricta -> resumen
 #        -> (opcional) servidor local / commit / sitio estático para publicar.
@@ -100,7 +100,7 @@ fi
 bold "2. Generando la documentación (enlaces a $BASE_URL)"
 if (( CHECK )); then
   # Partimos de un árbol limpio para que solo cuente lo que cambie el generador
-  [[ -z "$(git status --porcelain -- docs-site yaak.*.yaml yaak-demo-collection.json)" ]] \
+  [[ -z "$(git status --porcelain -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json)" ]] \
     || fail "Hay cambios sin commit en la documentación o en los YAML: el modo --check necesita un árbol limpio."
 fi
 output="$(run_generator)"
@@ -108,12 +108,12 @@ echo "$output"
 updated="$(sed -nE 's/.*descripciones actualizadas: ([0-9]+).*/\1/p' <<< "$output")"
 
 if (( CHECK )); then
-  if git diff --quiet -- docs-site yaak.*.yaml yaak-demo-collection.json \
+  if git diff --quiet -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json \
      && [[ -z "$(git ls-files --others --exclude-standard -- docs-site)" ]]; then
     ok "La documentación está al día."
     exit 0
   fi
-  git status --short -- docs-site yaak.*.yaml yaak-demo-collection.json >&2
+  git status --short -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json >&2
   fail "La documentación no está al día: ejecuta docs-site/update-docs.sh y haz commit."
 fi
 
@@ -131,13 +131,15 @@ fi
 
 # ---------------------------------------------------------------- 4. resumen
 bold "4. Resumen"
-changes="$(git status --porcelain -- docs-site yaak.*.yaml yaak-demo-collection.json)"
+changes="$(git status --porcelain -- docs-site documentacion yaak.*.yaml yaak-demo-collection.json)"
 if [[ -z "$changes" ]]; then
   ok "Nada que confirmar: la documentación ya estaba al día."
 else
   n_yaak="$(grep -cE ' yaak\.[^ ]+\.yaml$' <<< "$changes" || true)"
   n_docs="$(grep -c ' docs-site/' <<< "$changes" || true)"
+  n_own="$(grep -c ' documentacion/' <<< "$changes" || true)"
   echo "  Archivos de Yaak con cambios: $n_yaak"
+  echo "  Archivos de documentacion/ con cambios: $n_own"
   echo "  Archivos de docs-site/ con cambios: $n_docs"
 fi
 if [[ "${updated:-0}" -gt 0 ]]; then
@@ -173,6 +175,7 @@ if [[ -n "$COMMIT_MSG" ]]; then
     ok "No hay cambios que confirmar."
   else
     git add -- yaak.*.yaml docs-site
+    [[ -d documentacion ]] && git add -- documentacion
     [[ -f yaak-demo-collection.json ]] && git add -- yaak-demo-collection.json
     git commit -m "$COMMIT_MSG"
     ok "Commit creado. Súbelo con: git push"

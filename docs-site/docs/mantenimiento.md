@@ -5,6 +5,11 @@ tags:
 
 # :material-file-document-edit: Cómo actualizar esta documentación
 
+!!! origen-sitio "Sobre este sitio"
+
+    Página de la herramienta de documentación. Fuente: `docs-site/extra/mantenimiento.md`.
+
+
 Esta documentación **no se edita directamente**: se genera a partir de la pestaña **Info** de
 cada carpeta y petición de Yaak. Si alguien cambia una Info, hay que regenerar el sitio.
 Cómo está montado por dentro (piezas, decisiones del generador, limitaciones): [Cómo funciona](arquitectura.md).
@@ -24,7 +29,8 @@ flowchart LR
     | Texto de una carpeta o petición | Pestaña **Info** en Yaak |
     | Nombre, URL, cabeceras, body... | En Yaak (las páginas los leen del YAML) |
     | Diagramas, avisos automáticos, iconos | `docs-site/generate.py` (`DIAGRAMS`, `ADMONITIONS`, `ICONS`) |
-    | Páginas escritas a mano, estilos | `docs-site/extra/` |
+    | Documentación que no está en Yaak (`.md`, `.pdf`) | `documentacion/` |
+    | Páginas sobre esta documentación, estilos | `docs-site/extra/` |
     | Glosario de los tooltips | `docs-site/includes/abbreviations.md` |
     | `docs-site/docs/` y `docs-site/mkdocs.yml` | **Nunca a mano**: se sobrescriben al generar |
 
@@ -159,7 +165,7 @@ anterior en el siguiente cambio.
 Confirma **juntos** los YAML de Yaak y la documentación, para que nunca estén desfasados:
 
 ```bash
-git add yaak.*.yaml yaak-demo-collection.json docs-site/
+git add yaak.*.yaml yaak-demo-collection.json docs-site/ documentacion/
 git commit -m "docs: actualizar la Info de <petición>"
 git push
 ```
@@ -182,6 +188,49 @@ docker run --rm -v "$PWD:/repo" -w /repo/docs-site \
 ```
 
 Y copiar `docs-site/site/` al servidor web.
+
+## Añadir documentación que no está en Yaak
+
+Guías, normativa, manuales... que no pertenecen a ninguna petición van en la carpeta
+**`documentacion/`** de la raíz del repositorio. No hay que registrar nada: el generador la recorre
+en cada ejecución.
+
+| Archivo | En el sitio | Búsqueda |
+|---------|-------------|----------|
+| `.md` | Página completa, con todas las [posibilidades de MkDocs](mkdocs/index.md) | Todo su contenido |
+| `.pdf` | Enlace en el menú y en la página de su carpeta; **se abre en una pestaña nueva** al pulsarlo | Solo el título (el contenido del PDF **no se analiza**) |
+| Imágenes y otros adjuntos | Se copian tal cual para que los `.md` los enlacen | — |
+
+Las **subcarpetas** se convierten en secciones de la pestaña **Documentación** (un prefijo numérico,
+como `01-guias`, fija el orden y no se muestra). Cada carpeta tiene una página índice con tarjetas;
+si contiene un `index.md` escrito a mano, se usa y la lista se añade debajo.
+
+Opciones en la cabecera de un `.md`:
+
+```markdown
+---
+title: Gestión de secretos     # opcional: si no, el primer "# Título" o el nombre del archivo
+bloques: [4, 7, 8]             # opcional: aparece también en esos bloques ("Documentación relacionada")
+tags: [Seguridad]              # opcional: se añade siempre la etiqueta "Documentación"
+---
+```
+
+Título de un PDF (opcional, en la cabecera del `index.md` de su carpeta; por defecto se usa el
+nombre del archivo, sin tildes):
+
+```markdown
+---
+pdfs:
+  politica-de-acceso-a-apis.pdf: Política de acceso a APIs
+---
+```
+
+Después, el flujo es el mismo: `docs-site/update-docs.sh` y commit. `--check` también detecta un
+documento añadido sin regenerar, y la compilación estricta, un enlace roto entre documentos.
+
+!!! tip "Nombres de archivo"
+
+    Usa nombres sin espacios ni tildes (`gestion-de-secretos.md`): forman la dirección de la página.
 
 ## Qué pasa en cada tipo de cambio
 

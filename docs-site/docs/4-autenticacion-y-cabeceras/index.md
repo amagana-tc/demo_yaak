@@ -5,6 +5,11 @@ tags:
 
 # :material-shield-key: 4. Autenticación y cabeceras
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Enviar cabeceras propias y autenticarse sin construir las cabeceras a mano.
 
@@ -53,5 +58,17 @@ Enviar cabeceras propias y autenticarse sin construir las cabeceras a mano.
     ---
 
     Mostrar la autenticación Bearer con un token guardado en una variable.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Gestión de secretos](../documentacion/02-seguridad/gestion-de-secretos.md)**
+
+    ---
+
+    Cómo manejar contraseñas, tokens y claves en las colecciones sin exponerlos en el repositorio.
 
 </div>

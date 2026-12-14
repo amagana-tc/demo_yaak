@@ -5,6 +5,11 @@ tags:
 
 # :material-family-tree: 3. Variables y herencia
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Explicar cómo Yaak hereda variables, autenticación y cabeceras entre niveles.
 

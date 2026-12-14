@@ -19,6 +19,7 @@ flowchart LR
     subgraph Repositorio
         Y[("yaak.*.yaml")]
         X["extra/ · includes/"]
+        O["documentacion/<br/>.md · .pdf"]
         G{{"generate.py"}}
         M["docs/*.md<br/>mkdocs.yml"]
     end
@@ -28,6 +29,7 @@ flowchart LR
     I -- "Directory Sync" --> Y
     Y --> G
     X --> G
+    O --> G
     G --> M
     G -- "enlace en cada Info" --> Y
     M -- "mkdocs build / serve" --> H
@@ -48,7 +50,8 @@ El proceso tiene **dos conversiones**:
 |-------|----------|------------------|:----------:|
 | **`generate.py`** | Lee los YAML de Yaak y genera páginas, navegación y enlaces | `yaak.*.yaml` → `docs/*.md`, `mkdocs.yml` y el enlace en cada Info | Sí |
 | **MkDocs + Material** | Convierte el Markdown en el sitio | `docs/*.md` → HTML | No (configuración generada) |
-| `extra/` | Páginas, estilos e imágenes escritos a mano | Se copian a `docs/` | Sí |
+| `documentacion/` (raíz del repositorio) | Documentación del equipo que no está en Yaak: `.md` y `.pdf` | `.md` publicados, `.pdf` enlazados, páginas índice y menú generados | Sí |
+| `extra/` | Páginas sobre esta documentación, estilos e imágenes | Se copian a `docs/` | Sí |
 | `includes/abbreviations.md` | Glosario de los tooltips | Se añade al final de todas las páginas | Sí |
 | `update-docs.sh` | Lanza todo en orden y hace las comprobaciones | `generate.py` → compilación → publicar / commit | Sí |
 | `docker-compose.yml` | Sirve el sitio en `http://localhost:8086` | — | Sí |
@@ -66,7 +69,8 @@ El script trabaja en tres fases, en este orden:
 
 === "2. Páginas"
 
-    Borra `docs/`, copia `extra/` y escribe una página por carpeta y por petición, más la portada.
+    Borra `docs/`, copia `extra/`, recorre `documentacion/` (copia los `.md`, `.pdf` y adjuntos y
+    genera las páginas índice) y escribe una página por carpeta y por petición, más la portada.
 
 === "3. Navegación"
 
@@ -99,6 +103,21 @@ El script trabaja en tres fases, en este orden:
 - **Etiquetas** por método y bloque, y **etiquetas de color** por método HTTP.
 - **Enmascarado**: en la pestaña Petición, los campos `password` y `secret` de la autenticación
   se muestran como `••••••`.
+
+## Documentación que no está en Yaak
+
+La carpeta `documentacion/` es una **segunda fuente de contenido**, independiente de Yaak:
+
+- **`.md`**: se copian con su cabecera; se les añade la etiqueta "Documentación". Si declaran
+  `bloques: [N, ...]`, el bloque N muestra una sección "Documentación relacionada" con tarjetas.
+- **`.pdf`**: solo se **enlazan** (menú y página de su carpeta, con `target=_blank`). El generador no
+  los abre: el título sale del nombre del archivo o de `pdfs:` en el `index.md` de su carpeta.
+- **Carpetas**: cada una tiene página índice (la escrita a mano o una generada) y es una sección de la
+  pestaña **Documentación**.
+
+Diferencia con `extra/`: `extra/` es parte de la **herramienta** (páginas sobre esta documentación y
+estilos, dadas de alta a mano en la navegación); `documentacion/` es **contenido del equipo**, que se
+descubre solo y no requiere tocar `generate.py`.
 
 ## La línea del enlace
 
@@ -134,6 +153,23 @@ Motivos para quitarla:
 
     La pestaña **YAML** de cada petición muestra el archivo completo, sin pasar por `strip_link`,
     así que ahí sí se ve la línea (ver [limitaciones](#limitaciones-conocidas)).
+
+## Origen de cada página
+
+El sitio separa visualmente sus **tres fuentes**: cada una tiene su pestaña en el menú, su color y una
+cabecera bajo el título de cada página que indica de dónde sale y dónde se edita.
+
+| Pestaña | Fuente | Color | Cabecera |
+|---------|--------|-------|----------|
+| **API** | Info de Yaak (`yaak.*.yaml`) | Azul | `!!! origen-api` |
+| **Documentación del equipo** | `documentacion/` | Verde | `!!! origen-equipo` |
+| **Sobre este sitio** | `docs-site/extra/` | Gris | `!!! origen-sitio` |
+
+- Las cabeceras las añade `generate.py` (`origin_banner` e `insert_after_h1`) **en las copias** que
+  escribe en `docs/`: los archivos de `documentacion/` y `extra/` no se modifican.
+- Son tres tipos de aviso propios, definidos en `extra/stylesheets/extra.css` (color, icono y tamaño).
+- La portada repite la separación: tres cuadros de entrada y una sección de cada color.
+- La diferencia entre las tres fuentes se explica en [Sobre este sitio](sobre-este-sitio/index.md).
 
 ## Detalles del formato YAML
 
@@ -231,8 +267,8 @@ Y fuera del script:
 | `includes/abbreviations.md` | Términos del glosario |
 | Plantilla `MKDOCS_YML` en `generate.py` | Tema, colores, extensiones, plugins |
 
-Las páginas nuevas de `extra/` hay que añadirlas también a la navegación (lista `nav` al final de
-`generate.py`).
+Las páginas nuevas de `extra/` hay que añadirlas también a la navegación (lista de la pestaña
+*Sobre este sitio*, al final de `generate.py`).
 
 ## Limitaciones conocidas
 
@@ -271,3 +307,4 @@ Las páginas nuevas de `extra/` hay que añadirlas también a la navegación (li
 - [ ] Revisar el generador al actualizar Yaak a una versión nueva.
 - [ ] Decidir qué hacer con la pestaña YAML antes de publicar fuera de la empresa.
 - [ ] Decidir cómo se despliega en producción: ver [Despliegue en producción](despliegue.md).
+- [ ] Decidir si se automatiza la generación para APIs Spring Boot: ver [Generación desde Spring Boot](spring-boot.md).

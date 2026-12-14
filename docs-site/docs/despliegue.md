@@ -5,6 +5,11 @@ tags:
 
 # :material-server-network: Despliegue en producción (pendiente de decidir)
 
+!!! origen-sitio "Sobre este sitio"
+
+    Página de la herramienta de documentación. Fuente: `docs-site/extra/despliegue.md`.
+
+
 !!! warning "Punto abierto"
 
     Esta página recoge el análisis para desplegar la documentación en producción. **No hay nada

@@ -8,6 +8,10 @@ tags:
 
 *[2. Formatos y respuestas](index.md)*
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta petición** en Yaak: para cambiarla, edita la Info y regenera.
+
 <span class="http-method http-get">GET</span> `${[ echo_url ]}/status/404`
 
 ## Objetivo

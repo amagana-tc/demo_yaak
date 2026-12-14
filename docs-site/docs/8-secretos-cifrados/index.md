@@ -5,6 +5,11 @@ tags:
 
 # :material-lock: 8. Secretos cifrados
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Mostrar cómo Yaak protege valores sensibles para poder compartir el workspace (por ejemplo en git) sin exponer secretos.
 
@@ -35,5 +40,17 @@ Este workspace ya tiene el cifrado activado.
     ---
 
     Ver el antes y el después de cifrar un valor.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Gestión de secretos](../documentacion/02-seguridad/gestion-de-secretos.md)**
+
+    ---
+
+    Cómo manejar contraseñas, tokens y claves en las colecciones sin exponerlos en el repositorio.
 
 </div>

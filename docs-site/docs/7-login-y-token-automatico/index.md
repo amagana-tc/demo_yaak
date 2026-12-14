@@ -5,6 +5,11 @@ tags:
 
 # :material-login: 7. Login y token automático
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Mostrar cómo Yaak sustituye a los scripts pre/post request (que no tiene) para el caso más típico: hacer login, guardar el token y usarlo en el resto de peticiones.
 
@@ -72,5 +77,17 @@ sequenceDiagram
     ---
 
     Mostrar que el token se reutiliza y no se pide uno nuevo en cada petición.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Gestión de secretos](../documentacion/02-seguridad/gestion-de-secretos.md)**
+
+    ---
+
+    Cómo manejar contraseñas, tokens y claves en las colecciones sin exponerlos en el repositorio.
 
 </div>

@@ -8,6 +8,10 @@ tags:
 
 *[1. CRUD básico](index.md)*
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta petición** en Yaak: para cambiarla, edita la Info y regenera.
+
 <span class="http-method http-get">GET</span> `${[ base_url ]}/posts/:id`
 
 ## Objetivo

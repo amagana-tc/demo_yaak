@@ -5,6 +5,11 @@ tags:
 
 # :material-git: 14. Compartir con git
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Explicar cómo compartimos las colecciones dentro del equipo: el workspace se sincroniza con una carpeta y esa carpeta es un repositorio git.
 
@@ -60,5 +65,17 @@ gitGraph
     ---
 
     Mostrar cómo compartimos las colecciones dentro del equipo: el workspace está sincronizado con una carpeta y esa carpeta es un repositorio git.
+
+</div>
+
+## Documentación relacionada
+
+<div class="grid cards" markdown>
+
+-   :material-file-document:{ .lg .middle } **[Primeros pasos con las colecciones](../documentacion/01-guias/primeros-pasos.md)**
+
+    ---
+
+    Lo mínimo para empezar a trabajar con las colecciones del equipo en tu equipo.
 
 </div>

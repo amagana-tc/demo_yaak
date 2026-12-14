@@ -5,6 +5,11 @@ tags:
 
 # :material-playlist-play: 12. Colección completa (CLI)
 
+!!! origen-api "Documentación de la API · generada desde Yaak"
+
+    Generada desde la **Info de esta carpeta** en Yaak: para cambiarla, edita la Info y regenera.
+
+
 ## Objetivo
 Una colección pequeña que se lanza **entera, de una vez y sin intervención** desde el CLI: el caso de una batería de comprobaciones en un pipeline o una tarea programada.
 
