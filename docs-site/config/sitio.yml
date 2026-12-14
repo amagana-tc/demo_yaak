@@ -1,0 +1,37 @@
+# Configuración GENERAL del sitio de documentación (docs-site/config/sitio.yml).
+#
+# Todos los archivos de config/ son opcionales: sin ellos se genera un sitio correcto con valores
+# por defecto. Nada de esto se guarda en la colección de Yaak.
+#   sitio.yml          general: datos del sitio, aspecto, portada y textos
+#   secciones/*.yml    una por sección, todas con la misma estructura; "tipo" indica de dónde sale:
+#                        yaak        la API, generada desde la colección de Yaak (api.yml)
+#                        automatico  una carpeta de estatico/ que se publica entera (documentacion.yml)
+#                        lista       una carpeta de estatico/ con sus páginas enumeradas (extra.yml)
+#   tema/              (opcional) extra.css y favicon.svg que sustituyen a los de herramienta/tema/
+# La herramienta (docs-site/herramienta/) aporta además su manual como sección: herramienta/secciones/.
+
+# nombre: "Mi API · Documentación"            # por defecto: "<nombre del workspace> · Documentación"
+descripcion: Documentación del workspace de demostración de Yaak
+url_base: http://localhost:8086                # la variable de entorno DOCS_BASE_URL tiene prioridad
+idioma: es
+color_principal: indigo
+color_acento: deep orange
+enlaces:                                       # iconos de enlaces externos en el pie de página
+  - icono: material/api
+    url: https://yaak.app/docs
+    nombre: Documentación de Yaak
+
+portada:
+  # La Info del workspace se usa como introducción; se corta en este título (el resto es el guion de la demo)
+  introduccion_hasta: "## Guion"
+  botones:
+    - texto: Empezar por el bloque 1
+      icono: rocket-launch
+      destino: 1-crud-basico/index.md          # ruta del .md dentro del sitio (la misma que su dirección)
+      principal: true
+    - texto: Posibilidades de MkDocs
+      icono: palette
+      destino: manual/mkdocs/index.md          # = docs-site/herramienta/manual/mkdocs/index.md
+
+# textos:                                      # para cambiar los textos fijos del sitio (por ejemplo, a otro idioma);
+#   api_titulo: Documentación de la API        # la lista completa de claves está en TEXTOS, en generate.py

@@ -1,0 +1,33 @@
+# Sección "documentacion": la carpeta docs-site/estatico/documentacion/.
+#
+# Todas las secciones del sitio (config/secciones/*.yml) tienen la misma estructura:
+#   1. Claves comunes: cómo se presenta la sección (tipo, pestaña, orden, portada, origen...).
+#   2. Claves de su tipo: de dónde sale el contenido.
+# Todas las claves son opcionales. Cada carpeta de estatico/ es una sección aunque no tenga archivo:
+# se publica de tipo automatico y con su nombre como pestaña.
+
+# ---------------------------------------------------------------- comunes
+tipo: automatico                         # automatico: todos los .md se publican y los .pdf se enlazan
+pestana: Documentación del equipo        # nombre de la pestaña del menú
+titulo: Documentación                    # título de su página principal
+orden: 10                                # orden en el menú y en la portada; menor = antes
+descripcion: >-                          # texto de su página principal
+  Documentación del equipo que no forma parte de la colección de Yaak. Se publica sola: basta con
+  dejar el archivo en la carpeta `docs-site/estatico/documentacion/` y regenerar.
+portada:
+  mostrar: true
+  resumen: Guías, normativa y PDF que no están en Yaak.
+origen:                                  # cabecera de origen de sus páginas
+  titulo: Documentación del equipo
+  color: "#00897b"
+  icono: bookshelf                       # icono de Material Design (https://pictogrammers.com/library/mdi/)
+etiqueta: Documentación                  # etiqueta que se añade a todas sus páginas
+
+# ---------------------------------------------------------------- tipo automatico
+# carpeta: documentacion                 # carpeta de estatico/; por defecto, el nombre de este archivo
+relaciones: true                         # sus .md pueden declarar carpetas: [rutas] para aparecer en la API
+                                         # (ruta de la página de la carpeta, p. ej. 4-autenticacion-y-cabeceras/index.md)
+
+# Títulos de los PDF (ruta relativa a la carpeta). Sin título, se usa el nombre del archivo.
+pdfs:
+  02-seguridad/politica-de-acceso-a-apis.pdf: Política de acceso a APIs
