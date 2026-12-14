@@ -60,7 +60,7 @@ Mostrar la petición más básica: un GET que usa variables de entorno y query p
     model: http_request
     id: rq_demolist001
     createdAt: 2026-12-14T10:00:00
-    updatedAt: 2026-12-14T12:55:06.437922900
+    updatedAt: 2026-12-14T13:00:44.373756800
     workspaceId: wk_demo000001
     folderId: fl_demousers01
     authentication: {}
@@ -85,7 +85,7 @@ Mostrar la petición más básica: un GET que usa variables de entorno y query p
     - enabled: true
       name: ''
       value: ''
-      id: Q7TqkGgy5r
+      id: wakn8nTqsa
     method: GET
     name: Listar posts (con query params)
     sortPriority: 1.0
