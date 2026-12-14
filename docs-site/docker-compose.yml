@@ -1,0 +1,22 @@
+# Servidor MkDocs de la documentación del workspace.
+#   docker compose up -d      -> http://localhost:8086
+#   docker compose down
+#
+# Se monta el repositorio completo (no solo docs-site/) para que el plugin
+# git-revision-date-localized lea el historial y muestre la fecha de cada página.
+services:
+  docs:
+    image: squidfunk/mkdocs-material:9.8.2
+    container_name: demo-yaak-docs
+    working_dir: /repo/docs-site
+    command: serve --dev-addr=0.0.0.0:8000 --livereload
+    ports:
+      - "127.0.0.1:8086:8000"   # solo accesible desde este equipo
+    volumes:
+      - ../:/repo:ro
+    environment:
+      # El contenedor corre como root y el repositorio es de otro usuario: permitir que git lo lea
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
+    restart: unless-stopped
