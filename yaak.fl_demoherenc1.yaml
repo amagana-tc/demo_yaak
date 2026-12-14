@@ -1,14 +1,16 @@
 type: folder
 model: folder
 id: fl_demoherenc1
-createdAt: 2026-12-14T08:51:02.886234
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T08:51:02.886234'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication:
   token: ${[ token ]}
 authenticationType: bearer
 description: |-
+  > **Documentación:** [3. Variables y herencia](http://localhost:8086/3-variables-y-herencia/)
+
   ## Objetivo
   Explicar cómo Yaak hereda variables, autenticación y cabeceras entre niveles.
 

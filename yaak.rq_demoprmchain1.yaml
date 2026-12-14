@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoprmchain1
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demofunc001
 authentication: {}
@@ -10,6 +10,8 @@ authenticationType: null
 body: {}
 bodyType: null
 description: |-
+  > **Documentación:** [Reutilizar respuesta anterior (prompt + uuid)](http://localhost:8086/5-funciones-y-prompt/reutilizar-respuesta-anterior-prompt-uuid/)
+
   ## Objetivo
   Combinar funciones de plantilla con encadenamiento de peticiones.
 

@@ -3,16 +3,18 @@ model: http_request
 id: rq_demobat0001
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T10:51:21.865506'
-updatedAt: '2026-12-14T10:51:21.865506'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_demobat0001
 authentication: {}
 authenticationType: null
 body: {}
 bodyType: null
-description: 'GET simple: comprueba que el servicio responde.
+description: |-
+  > **Documentación:** [1. Comprobar servicio](http://localhost:8086/12-coleccion-completa-cli/1-comprobar-servicio/)
 
+  GET simple: comprueba que el servicio responde.
 
-  Se lanza con el resto de la carpeta: `yaak send fl_demobat0001`'
+  Se lanza con el resto de la carpeta: `yaak send fl_demobat0001`
 headers: []
 method: GET
 name: 1. Comprobar servicio

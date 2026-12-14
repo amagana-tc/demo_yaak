@@ -3,32 +3,32 @@ model: http_request
 id: rq_demologin01
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T08:59:24.746688'
-updatedAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_demologin01
 authentication: {}
 authenticationType: none
 body:
-  text: "{\n  \"username\": \"${[ usuario ]}\",\n  \"password\": \"${[ password ]}\",\n  \"expiresInMins\": 30\n}"
+  text: |-
+    {
+      "username": "${[ usuario ]}",
+      "password": "${[ password ]}",
+      "expiresInMins": 30
+    }
 bodyType: application/json
-description: '## Objetivo
+description: |-
+  > **Documentación:** [1. Login](http://localhost:8086/7-login-y-token-automatico/1-login/)
 
+  ## Objetivo
   Obtener el token. Es la petición de la que dependen las demás de la carpeta.
 
-
   ## Qué enseñar
-
   - Body JSON con `${[ usuario ]}` y `${[ password ]}`, variables de la carpeta.
-
   - Auth en **No Auth**: anula el Bearer de la carpeta (si heredara, dependería de su propio token).
-
   - La respuesta devuelve `accessToken`, que la variable `access_token` lee con JSONPath.
-
   - No hace falta enviarla a mano: las demás peticiones la disparan cuando el token no existe o ha caducado.
 
-
   ## Por qué está en la demo
-
-  Es el patrón "login y guarda el token" que en Postman se hace con un script; en Yaak no hace falta código.'
+  Es el patrón "login y guarda el token" que en Postman se hace con un script; en Yaak no hace falta código.
 headers:
 - enabled: true
   name: Content-Type

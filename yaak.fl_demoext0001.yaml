@@ -1,13 +1,16 @@
 type: folder
 model: folder
 id: fl_demoext0001
-createdAt: 2026-12-14T11:13:04.113190
-updatedAt: 2026-12-14T11:14:58.298519800
+createdAt: '2026-12-14T11:13:04.113190'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
 authenticationType: null
-description: 'Punto abierto para comentar: cómo compartir colecciones con colaboradores externos y empresas que consumen nuestra API. Abre la petición de esta carpeta y mira su pestaña Info.'
+description: |-
+  > **Documentación:** [15. Para comentar: compartir con externos](http://localhost:8086/15-para-comentar-compartir-con-externos/)
+
+  Punto abierto para comentar: cómo compartir colecciones con colaboradores externos y empresas que consumen nuestra API. Abre la petición de esta carpeta y mira su pestaña Info.
 headers: []
 name: '15. Para comentar: compartir con externos'
 sortPriority: 15.0

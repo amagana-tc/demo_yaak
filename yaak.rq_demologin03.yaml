@@ -3,29 +3,25 @@ model: http_request
 id: rq_demologin03
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T08:59:24.746688'
-updatedAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_demologin01
 authentication: {}
 authenticationType: null
 body: {}
 bodyType: null
-description: '## Objetivo
+description: |-
+  > **Documentación:** [3. Productos (reutiliza el token)](http://localhost:8086/7-login-y-token-automatico/3-productos-reutiliza-el-token/)
 
+  ## Objetivo
   Mostrar que el token se reutiliza y no se pide uno nuevo en cada petición.
 
-
   ## Qué enseñar
-
   - Envíala después de "2. Mi perfil": usa el mismo token, sin nuevo login (mira que "1. Login" no tiene respuestas nuevas).
-
   - El login solo se repetirá cuando su última respuesta tenga más de 1800 s (TTL configurado en la variable).
-
   - Cambia el TTL a `10` en la variable `access_token`, espera 10 segundos y envía: ahora sí se hace login de nuevo.
 
-
   ## Por qué está en la demo
-
-  Enseña el control de caducidad (`behavior=''ttl''`), que evita tokens caducados sin repetir el login en cada envío.'
+  Enseña el control de caducidad (`behavior='ttl'`), que evita tokens caducados sin repetir el login en cada envío.
 headers: []
 method: GET
 name: 3. Productos (reutiliza el token)

@@ -1,11 +1,13 @@
 type: workspace
 model: workspace
 id: wk_demo000001
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:14
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 authentication: {}
 authenticationType: null
 description: |-
+  > **Documentación:** [Inicio](http://localhost:8086/)
+
   Colección para demostrar las capacidades de Yaak. Las carpetas siguen el orden de la demo, de lo básico a lo avanzado; cada bloque se apoya en los anteriores.
 
   ## Guion

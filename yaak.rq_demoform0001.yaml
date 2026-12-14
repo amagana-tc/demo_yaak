@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoform0001
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:01
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demoother01
 authentication: {}
@@ -17,6 +17,8 @@ body:
     value: Rust
 bodyType: application/x-www-form-urlencoded
 description: |-
+  > **Documentación:** [Formulario urlencoded](http://localhost:8086/2-formatos-y-respuestas/formulario-urlencoded/)
+
   ## Objetivo
   Mostrar otro tipo de body: formulario `application/x-www-form-urlencoded`.
 

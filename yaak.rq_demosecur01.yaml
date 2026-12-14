@@ -3,35 +3,28 @@ model: http_request
 id: rq_demosecur01
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T08:59:24.746688'
-updatedAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_demosecur01
 authentication: {}
 authenticationType: null
 body: {}
 bodyType: null
-description: '## Objetivo
+description: |-
+  > **Documentación:** [Usar un secreto cifrado](http://localhost:8086/8-secretos-cifrados/usar-un-secreto-cifrado/)
 
+  ## Objetivo
   Ver el antes y el después de cifrar un valor.
 
-
   ## Qué enseñar
-
   1. **Antes:** abre `yaak.ev_demodev0001.yaml` (entorno Desarrollo) en un editor o con `git diff`: `secreto` se ve en claro (`palabra_secreta_desa`).
-
   2. Envía esta petición: httpbin devuelve la cabecera `X-Secreto` con el valor.
-
   3. **Cifrar:** edita el entorno Desarrollo y convierte el valor de `secreto` en un valor cifrado (opción de cifrar del campo, o escribiendo `secure` con Ctrl+Espacio).
-
   4. **Después:** vuelve a abrir el YAML: el valor es ahora un texto cifrado ilegible.
-
   5. Envía de nuevo: la petición sigue funcionando igual, porque Yaak descifra el valor al enviar.
-
   6. Muestra dónde está la clave del workspace: Workspace Settings > Encryption.
 
-
   ## Por qué está en la demo
-
-  Responde a la pregunta típica: "si guardo la colección en git, ¿se suben las contraseñas?". Con el cifrado, no.'
+  Responde a la pregunta típica: "si guardo la colección en git, ¿se suben las contraseñas?". Con el cifrado, no.
 headers:
 - enabled: true
   name: X-Secreto

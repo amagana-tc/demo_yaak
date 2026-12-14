@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demofuncs001
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demofunc001
 authentication: {}
@@ -11,6 +11,8 @@ body:
   text: "{\n  \"uuid\": \"${[ uuid.v4() ]}\",\n  \"timestamp_unix\": \"${[ timestamp.unix() ]}\",\n  \"fecha_iso\": \"${[ timestamp.iso8601() ]}\",\n  \"aleatorio\": \"${[ random.range(min='1', max='100') ]}\",\n  \"sha256\": \"${[ hash.sha256(input='yaak') ]}\",\n  \"base64\": \"${[ base64.encode(encoding='base64', value='prueba') ]}\"  \n}"
 bodyType: application/json
 description: |-
+  > **Documentación:** [Funciones de plantilla (uuid, random, hash, base64...)](http://localhost:8086/5-funciones-y-prompt/funciones-de-plantilla-uuid-random-hash-base64/)
+
   ## Objetivo
   Mostrar el catálogo de funciones de plantilla.
 

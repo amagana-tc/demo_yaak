@@ -1,13 +1,15 @@
 type: folder
 model: folder
 id: fl_demousers01
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
 authenticationType: null
-description: ''
+description: |+
+  > **Documentación:** [1. CRUD básico](http://localhost:8086/1-crud-basico/)
+
 headers: []
 name: 1. CRUD básico
 sortPriority: 1.0

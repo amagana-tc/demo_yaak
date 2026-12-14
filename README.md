@@ -141,6 +141,18 @@ documentación y en el código fuente de Yaak.
 5. ¿Quién revisa y aprueba lo que sale, y cada cuánto se actualiza?
 6. Si algún externo usa Yaak con fines comerciales, necesita su propia licencia.
 
+## Documentación MkDocs
+
+Las descripciones (Info) de Yaak se publican como sitio MkDocs en `docs-site/`, y cada Info
+enlaza con su página. **Si cambias una Info, regenera la documentación**:
+
+```bash
+docs-site/update-docs.sh
+```
+
+Guía completa: [`docs-site/extra/mantenimiento.md`](docs-site/extra/mantenimiento.md)
+(también en el propio sitio, página *Cómo actualizar*).
+
 ## Ejecutar desde la terminal
 
 Con el CLI de Yaak (`npm install -g --allow-scripts=@yaakapp/cli @yaakapp/cli`), instalado en el

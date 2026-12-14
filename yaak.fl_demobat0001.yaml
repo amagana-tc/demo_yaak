@@ -3,67 +3,45 @@ model: folder
 id: fl_demobat0001
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T10:51:21.865506'
-updatedAt: '2026-12-14T10:56:18.002559'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: null
 authentication: {}
 authenticationType: null
-description: '## Objetivo
+description: |-
+  > **Documentación:** [12. Colección completa (CLI)](http://localhost:8086/12-coleccion-completa-cli/)
 
+  ## Objetivo
   Una colección pequeña que se lanza **entera, de una vez y sin intervención** desde el CLI: el caso de una batería de comprobaciones en un pipeline o una tarea programada.
 
-
   ## Cómo lanzarla
-
   ```
-
   yaak send fl_demobat0001
-
   ```
-
   - Las 6 peticiones se envían una detrás de otra, en el orden de la lista.
-
   - Resultado esperado: `Send summary: 6 succeeded, 0 failed`.
-
   - No hace falta `-e`: la URL está en una variable de esta carpeta (`api` = `https://httpbin.org`).
-
   - Variantes: `-v` para ver cada petición y su código de estado, `--parallel` para enviarlas todas a la vez, `--fail-fast` para parar en el primer fallo.
 
-
   ## Las peticiones
-
   1. **Comprobar servicio**: GET simple.
-
   2. **Crear elemento**: POST con body JSON.
-
   3. **Actualizar elemento**: PUT con body JSON.
-
   4. **Borrar elemento**: DELETE.
-
   5. **Enviar cabecera**: GET con una cabecera propia.
-
   6. **Comprobar estado 200**: GET que debe devolver 200.
-
 
   Todas son independientes: no dependen de otras peticiones, de entornos ni de plugins.
 
-
   ## Qué enseñar
-
   1. Ejecuta el comando en una terminal junto a Yaak.
-
   2. Abre cualquier petición de esta carpeta: la respuesta recién recibida aparece en su historial.
-
   3. Ejecuta `echo $?` (bash) o `$LASTEXITCODE` (PowerShell): `0` si todo ha ido bien. Si la API no responde, el código es distinto de 0 y un pipeline se marcaría como fallido.
 
-
   ## Comparativa con el runner
-
   Para comentar después de la demo: ver la petición **"Comparativa: Yaak CLI vs Collection Runner / Newman"** en la carpeta "13. Para comentar: Yaak vs runner".
 
-
   ## Requisito
-
-  CLI de Yaak instalado en el mismo sistema que la app (ver la Info de "11. Ejecutar desde el CLI").'
+  CLI de Yaak instalado en el mismo sistema que la app (ver la Info de "11. Ejecutar desde el CLI").
 headers: []
 name: 12. Colección completa (CLI)
 sortPriority: 12.0

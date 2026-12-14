@@ -1,13 +1,15 @@
 type: folder
 model: folder
 id: fl_demofunc001
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
 authenticationType: null
-description: ''
+description: |+
+  > **Documentación:** [5. Funciones y prompt](http://localhost:8086/5-funciones-y-prompt/)
+
 headers: []
 name: 5. Funciones y prompt
 sortPriority: 5.0

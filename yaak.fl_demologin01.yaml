@@ -1,14 +1,16 @@
 type: folder
 model: folder
 id: fl_demologin01
-createdAt: 2026-12-14T08:59:24.746688
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication:
   token: ${[ access_token ]}
 authenticationType: bearer
 description: |-
+  > **Documentación:** [7. Login y token automático](http://localhost:8086/7-login-y-token-automatico/)
+
   ## Objetivo
   Mostrar cómo Yaak sustituye a los scripts pre/post request (que no tiene) para el caso más típico: hacer login, guardar el token y usarlo en el resto de peticiones.
 

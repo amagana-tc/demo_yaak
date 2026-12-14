@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoupdate1
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:01
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demousers01
 authentication: {}
@@ -17,6 +17,8 @@ body:
     }
 bodyType: application/json
 description: |-
+  > **Documentación:** [Actualizar post (PUT)](http://localhost:8086/1-crud-basico/actualizar-post-put/)
+
   ## Objetivo
   Completar el CRUD con un PUT y repasar la información de la respuesta.
 

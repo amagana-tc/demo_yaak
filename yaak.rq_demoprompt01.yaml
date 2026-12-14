@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoprompt01
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demofunc001
 authentication: {}
@@ -15,6 +15,8 @@ body:
     }
 bodyType: application/json
 description: |-
+  > **Documentación:** [Prompt: pedir datos al enviar](http://localhost:8086/5-funciones-y-prompt/prompt-pedir-datos-al-enviar/)
+
   ## Objetivo
   Mostrar la función `prompt.text`: pedir datos al usuario en el momento de enviar.
 

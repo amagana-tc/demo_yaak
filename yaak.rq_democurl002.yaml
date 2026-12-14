@@ -3,31 +3,31 @@ model: http_request
 id: rq_democurl002
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T08:59:24.746688'
-updatedAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_democurl001
 authentication:
   token: ${[ token ]}
 authenticationType: bearer
 body:
-  text: "{\n  \"mensaje\": \"copiado desde Yaak\",\n  \"entorno\": \"${[ ctx.environment() ]}\"\n}"
+  text: |-
+    {
+      "mensaje": "copiado desde Yaak",
+      "entorno": "${[ ctx.environment() ]}"
+    }
 bodyType: application/json
-description: '## Objetivo
+description: |-
+  > **Documentación:** [Copiar como cURL](http://localhost:8086/9-importar-y-copiar-curl/copiar-como-curl/)
 
+  ## Objetivo
   Hacer el camino inverso: exportar una petición de Yaak como comando cURL.
 
-
   ## Qué enseñar
-
   1. Clic derecho sobre esta petición en la barra lateral > **Copy as Curl**.
-
   2. Pégalo en una terminal y ejecútalo: obtienes la misma respuesta que en Yaak.
-
   3. Fíjate en que las variables (`${[ echo_url ]}`, `${[ token ]}`) y la función `uuid.v4()` aparecen ya resueltas en el comando, con sus valores reales.
 
-
   ## Por qué está en la demo
-
-  Sirve para compartir una petición con alguien que no usa Yaak o para usarla en scripts y CI.'
+  Sirve para compartir una petición con alguien que no usa Yaak o para usarla en scripts y CI.
 headers:
 - enabled: true
   name: Content-Type

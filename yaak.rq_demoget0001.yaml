@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoget0001
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:01
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demousers01
 authentication: {}
@@ -10,6 +10,8 @@ authenticationType: null
 body: {}
 bodyType: null
 description: |-
+  > **Documentación:** [Obtener un post (path param)](http://localhost:8086/1-crud-basico/obtener-un-post-path-param/)
+
   ## Objetivo
   Mostrar los path params.
 

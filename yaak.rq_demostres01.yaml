@@ -3,27 +3,24 @@ model: http_request
 id: rq_demostres01
 workspaceId: wk_demo000001
 createdAt: '2026-12-14T10:31:39.820780'
-updatedAt: '2026-12-14T10:45:32.869589'
+updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_demostress1
 authentication: {}
 authenticationType: null
 body: {}
 bodyType: null
-description: '## Objetivo
+description: |-
+  > **Documentación:** [1. GET simple](http://localhost:8086/11-ejecutar-desde-el-cli/1-get-simple/)
 
+  ## Objetivo
   La petición más sencilla para la primera ejecución desde la terminal.
 
-
   ```
-
   yaak send rq_demostres01 -e ev_demodev0001
-
   ```
-
   El CLI imprime el body de la respuesta. Con `-v` se ven también la URL, las cabeceras y el código de estado.
 
-
-  > Requiere el **CLI de Yaak** (`npm install -g @yaakapp/cli`). Ver la Info de la carpeta "11. Ejecutar desde el CLI".'
+  > Requiere el **CLI de Yaak** (`npm install -g @yaakapp/cli`). Ver la Info de la carpeta "11. Ejecutar desde el CLI".
 headers: []
 method: GET
 name: 1. GET simple

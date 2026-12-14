@@ -1,13 +1,15 @@
 type: folder
 model: folder
 id: fl_demochain01
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
 authenticationType: null
-description: ''
+description: |+
+  > **Documentación:** [6. Encadenar peticiones](http://localhost:8086/6-encadenar-peticiones/)
+
 headers: []
 name: 6. Encadenar peticiones
 sortPriority: 6.0

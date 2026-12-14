@@ -1,13 +1,15 @@
 type: folder
 model: folder
 id: fl_demoauth001
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
 authenticationType: null
-description: ''
+description: |+
+  > **Documentación:** [4. Autenticación y cabeceras](http://localhost:8086/4-autenticacion-y-cabeceras/)
+
 headers: []
 name: 4. Autenticación y cabeceras
 sortPriority: 4.0

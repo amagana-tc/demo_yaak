@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demobearer01
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demoauth001
 authentication:
@@ -11,6 +11,8 @@ authenticationType: bearer
 body: {}
 bodyType: null
 description: |-
+  > **Documentación:** [Bearer token](http://localhost:8086/4-autenticacion-y-cabeceras/bearer-token/)
+
   ## Objetivo
   Mostrar la autenticación Bearer con un token guardado en una variable.
 

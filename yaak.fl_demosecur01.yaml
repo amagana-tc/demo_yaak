@@ -1,13 +1,15 @@
 type: folder
 model: folder
 id: fl_demosecur01
-createdAt: 2026-12-14T08:59:24.746688
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: null
 authentication: {}
 authenticationType: null
 description: |-
+  > **Documentación:** [8. Secretos cifrados](http://localhost:8086/8-secretos-cifrados/)
+
   ## Objetivo
   Mostrar cómo Yaak protege valores sensibles para poder compartir el workspace (por ejemplo en git) sin exponer secretos.
 

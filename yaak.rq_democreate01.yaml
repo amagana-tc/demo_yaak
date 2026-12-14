@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_democreate01
-createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:01
+createdAt: '2026-12-14T10:00:00'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demousers01
 authentication: {}
@@ -16,6 +16,8 @@ body:
     }
 bodyType: application/json
 description: |-
+  > **Documentación:** [Crear post (JSON)](http://localhost:8086/1-crud-basico/crear-post-json/)
+
   ## Objetivo
   Mostrar un POST con body JSON y funciones de plantilla dentro del body.
 

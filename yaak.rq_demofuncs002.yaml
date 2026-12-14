@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demofuncs002
-createdAt: 2026-12-14T08:59:24.746688
-updatedAt: 2026-12-14T09:16:50.767338
+createdAt: '2026-12-14T08:59:24.746688'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demofunc001
 authentication: {}
@@ -35,6 +35,8 @@ body:
     }
 bodyType: application/json
 description: |-
+  > **Documentación:** [Más funciones (fechas, HMAC, regex, contexto)](http://localhost:8086/5-funciones-y-prompt/mas-funciones-fechas-hmac-regex-contexto/)
+
   ## Objetivo
   Mostrar funciones de plantilla más avanzadas y que se pueden **anidar** (el resultado de una función como argumento de otra).
 

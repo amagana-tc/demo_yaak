@@ -1,13 +1,15 @@
 type: folder
 model: folder
 id: fl_demoherenc2
-createdAt: 2026-12-14T08:51:02.886234
-updatedAt: 2026-12-14T10:00:05
+createdAt: '2026-12-14T08:51:02.886234'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demoherenc1
 authentication: {}
 authenticationType: null
 description: |-
+  > **Documentación:** [3.1 Subcarpeta](http://localhost:8086/3-variables-y-herencia/3-1-subcarpeta/)
+
   ## Objetivo
   Mostrar que una subcarpeta puede redefinir variables de su carpeta padre.
 

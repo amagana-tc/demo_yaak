@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoplugpass
-createdAt: 2026-12-14T09:20:55.372786
-updatedAt: 2026-12-14T10:23:49.563556
+createdAt: '2026-12-14T09:20:55.372786'
+updatedAt: '2026-12-14T12:24:42.075368'
 workspaceId: wk_demo000001
 folderId: fl_demoplugin1
 authentication: {}
@@ -10,6 +10,8 @@ authenticationType: null
 body: {}
 bodyType: null
 description: |-
+  > **Documentación:** [lastpass.field: campos de LastPass](http://localhost:8086/10-plugins-propios/lastpass-field-campos-de-lastpass/)
+
   ## Objetivo
   Mostrar `lastpass.field`: leer usuario, contraseña, URL, notas o campos personalizados de una entrada de LastPass localizada por expresión regular.
 
