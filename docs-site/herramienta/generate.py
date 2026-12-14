@@ -173,7 +173,7 @@ TEXTOS = {
     "openapi_titulo": "Especificación OpenAPI",
     "openapi_boton": "Descargar {archivo}",
     "openapi_propio": "Especificación OpenAPI de la API. Se puede importar en Postman, Insomnia, Yaak o Swagger UI.",
-    "openapi_generado": ("Especificación **generada a partir de la colección de Yaak** (Yaak no exporta a OpenAPI). "
+    "openapi_generado": ("Especificación **generada a partir de la colección de Yaak**. "
                          "Incluye las rutas, los parámetros, los cuerpos de ejemplo y el tipo de autenticación de "
                          "cada petición, pero **no las respuestas**, que la colección no guarda. Se puede importar "
                          "en Postman, Insomnia, Yaak o Swagger UI."),

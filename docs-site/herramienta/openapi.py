@@ -1,7 +1,8 @@
 """Especificación OpenAPI 3.0 a partir de una colección de Yaak (parte de docs-site/herramienta/).
 
-Yaak no exporta a OpenAPI: esto construye una especificación APROXIMADA con lo que guarda la
-colección. Cada petición es una operación (método + ruta); si varias peticiones comparten método y
+Yaak no exporta a OpenAPI de serie (hay un plugin de la comunidad, openapi-exporter, que lo hace
+desde la app). Esto construye una especificación APROXIMADA con lo que guardan los archivos de la
+colección, sin necesidad de Yaak, en cada regeneración. Cada petición es una operación (método + ruta); si varias peticiones comparten método y
 ruta, la primera define la operación y las demás se citan en su descripción.
 
 Lo que se publica:

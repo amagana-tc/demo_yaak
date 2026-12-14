@@ -103,16 +103,19 @@ empresas que consumen nuestra API. **Puede que no usen Yaak**: lo habitual es qu
 | Dirección | Formatos |
 |-----------|----------|
 | **Importar** | OpenAPI 3.0/3.1, Swagger 2.0, Postman v2/v2.1 (y entornos de Postman), Insomnia, Bruno, cURL |
-| **Exportar** | Solo su propio formato JSON. Además, "Copy as cURL" y el plugin HTTP Snippet (código en 21 lenguajes), **petición a petición** |
+| **Exportar** | De serie, solo su propio formato JSON. Además, "Copy as cURL" y el plugin HTTP Snippet (código en 21 lenguajes), **petición a petición**. Con un plugin de la comunidad, también **OpenAPI** (ver abajo) |
 
-Yaak **no exporta a Postman ni a OpenAPI**, y la API de plugins no tiene un tipo "exportador"
-(solo importadores, funciones de plantilla, autenticación, filtros y acciones). Comprobado en la
-documentación y en el código fuente de Yaak.
+De serie, Yaak **no exporta a Postman ni a OpenAPI**. Sí lo hace un plugin de la comunidad,
+[openapi-exporter](https://yaak.app/plugins/@azumia-azu/openapi-exporter) (versión 0.0.1): desde el
+menú contextual de un workspace o una carpeta genera un **OpenAPI 3.1 en JSON**, con las respuestas
+sacadas del historial de cada petición. Es muy reciente y conviene revisar lo que exporta antes de
+enviarlo fuera: las respuestas del historial pueden contener datos reales. La documentación MkDocs
+de este repositorio también ofrece un OpenAPI descargable, generado desde la colección y sin respuestas.
 
 ### Opciones según el destinatario
 | Destinatario | Opción | Comentario |
 |--------------|--------|------------|
-| Cualquiera (recomendado) | **Especificación OpenAPI** como fuente de verdad | Estándar, sirve como documentación y la importan Postman, Insomnia, Yaak, Swagger UI... Nosotros también podemos importarla en Yaak. Hay que generarla y mantenerla fuera de Yaak (idealmente desde el código de la API) |
+| Cualquiera (recomendado) | **Especificación OpenAPI** como fuente de verdad | Estándar, sirve como documentación y la importan Postman, Insomnia, Yaak, Swagger UI... Nosotros también podemos importarla en Yaak. Lo ideal es generarla desde el código de la API; como punto de partida sirven el plugin openapi-exporter o la descarga de la documentación MkDocs |
 | Usa Postman | Colección generada **a partir del OpenAPI** | Postman importa OpenAPI directamente. Si se necesita una colección con ejemplos y entornos, habría que crearla aparte o con un conversor |
 | Usa Postman | Conversor propio Yaak JSON → Postman v2.1 | Posible con un script sobre la exportación de Yaak, o con un plugin de tipo "acción". Requiere desarrollo y no todo se traduce (ver abajo) |
 | Usa Yaak | Exportación JSON o **repositorio git aparte** | La forma más fiel. El repositorio debe empezar de cero (sin nuestro historial) y contener solo lo publicable |

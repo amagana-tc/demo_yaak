@@ -155,6 +155,23 @@ El script trabaja en tres fases, en este orden:
   resueltas con un entorno, parámetros, cuerpos de ejemplo y tipo de autenticación. Es
   **aproximada**: no incluye respuestas (la colección no las guarda), y omite los ejemplos con
   plantillas `${[ ... ]}` y cualquier credencial.
+
+    ??? info "Alternativa: exportar desde Yaak con el plugin openapi-exporter"
+
+        El plugin de la comunidad [openapi-exporter](https://yaak.app/plugins/@azumia-azu/openapi-exporter)
+        exporta un workspace o una carpeta a OpenAPI 3.1 (JSON) desde el menú contextual de Yaak, y
+        **sí incluye respuestas**, sacadas del historial de cada petición. Para publicar esa
+        exportación en vez de la generada, guárdala como `docs-site/estatico/api/openapi.json`.
+
+        | | Generada (`openapi.py`) | Exportada con el plugin |
+        |---|---|---|
+        | Respuestas | No | Sí, de la última respuesta de cada petición (si la hay) |
+        | Al día | Siempre: se regenera con el sitio, también en un pipeline | Hay que volver a exportarla a mano |
+        | Necesita | Solo los archivos de la colección | Yaak con el plugin y un historial de respuestas |
+        | Credenciales y datos | Omite credenciales y ejemplos con plantillas | Revisarla: las respuestas del historial pueden tener datos reales |
+
+        Lo ideal sigue siendo la especificación generada desde el código de la API (por ejemplo, la
+        de springdoc), en el mismo sitio.
 - **Enmascarado**: en la pestaña Petición, los campos `password` y `secret` de la autenticación
   se muestran como `••••••`.
 
