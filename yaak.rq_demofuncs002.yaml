@@ -1,38 +1,14 @@
 type: http_request
 model: http_request
 id: rq_demofuncs002
-createdAt: '2026-12-14T08:59:24.746688'
-updatedAt: '2026-12-14T12:24:42.075368'
+createdAt: 2026-12-14T08:59:24.746688
+updatedAt: 2026-12-15T14:44:45.311960300
 workspaceId: wk_demo000001
 folderId: fl_demofunc001
 authentication: {}
 authenticationType: null
 body:
-  text: |-
-    {
-      "fechas": {
-        "ahora": "${[ timestamp.format(format='dd/MM/yyyy HH:mm:ss') ]}",
-        "manana_iso": "${[ timestamp.offset(expression='+1d') ]}",
-        "hace_una_semana": "${[ timestamp.format(date=timestamp.offset(expression='-7d'), format='dd/MM/yyyy') ]}",
-        "caduca_en_2h_unix": "${[ timestamp.unix(date=timestamp.offset(expression='+2h')) ]}"
-      },
-      "seguridad": {
-        "firma_hmac_hex": "${[ hmac.sha256(input='POST /anything', encoding='hex', key='abra_calabra') ]}",
-        "sha256_hex": "${[ hash.sha256(input='yaak', encoding='hex') ]}"
-      },
-      "texto": {
-        "dominio_extraido_con_regex": "${[ regex.match(regex='https?://([^/]+)', input='https://inloyalty.es/v1/service1') ]}",
-        "url_codificada": "${[ url.encode(value='hola mundo & más') ]}"
-      },
-      "de_otras_peticiones": {
-        "content_type_de_listar_posts": "${[ response.header(request='rq_demolist001', header='content-type', behavior='smart') ]}"
-      },
-      "contexto": {
-        "nombre_de_esta_peticion": "${[ request.name(requestId='rq_demofuncs002') ]}",
-        "id_entorno_activo": "${[ ctx.environment() ]}",
-        "id_workspace": "${[ ctx.workspace() ]}"
-      }
-    }
+  text: "{\n  \"fechas\": {\n    \"ahora\": \"${[ timestamp.format(format='dd/MM/yyyy HH:mm:ss') ]}\",\n    \"manana_iso\": \"${[ timestamp.offset(expression='+1d') ]}\",\n    \"hace_una_semana\": \"${[ timestamp.format(date=timestamp.offset(expression='-7d'), format='dd/MM/yyyy') ]}\",\n    \"caduca_en_2h_unix\": \"${[ timestamp.unix(date=timestamp.offset(expression='+2h')) ]}\"\n  },\n  \"seguridad\": {\n    \"firma_hmac_hex\": \"${[ hmac.sha256(input='POST /anything', encoding='hex', key='abra_calabra') ]}\",\n    \"sha256_hex\": \"${[ hash.sha256(input='yaak', encoding='hex') ]}\"\n  },\n  \"texto\": {\n    \"dominio_extraido_con_regex\": \"${[ regex.match(regex='https?://([^/]+)', input='https://inloyalty.es/v1/service1') ]}\",\n    \"url_codificada\": \"${[ url.encode(value='hola mundo & más') ]}\"\n  },\n  \"de_otras_peticiones\": {\n    \"content_type_de_listar_posts\": \"${[ response.header(request='rq_demolist001', header='content-type', behavior='smart') ]}\"\n  },\n  \"contexto\": {\n    \"nombre_de_esta_peticion\": \"${[ request.name(requestId='rq_demofuncs002') ]}\",\n    \"id_entorno_activo\": \"${[ ctx.environment() ]}\",\n    \"id_workspace\": \"${[ ctx.workspace() ]}\"  \n  }\n}"
 bodyType: application/json
 description: |-
   > **Documentación:** [Más funciones (fechas, HMAC, regex, contexto)](http://localhost:8086/5-funciones-y-prompt/mas-funciones-fechas-hmac-regex-contexto/)

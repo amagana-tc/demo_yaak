@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoplugsel2
-createdAt: '2026-12-14T09:20:55.372786'
-updatedAt: '2026-12-14T12:24:42.075368'
+createdAt: 2026-12-14T09:20:55.372786
+updatedAt: 2026-12-15T15:07:06.215585300
 workspaceId: wk_demo000001
 folderId: fl_demoplugin1
 authentication: {}
@@ -35,7 +35,7 @@ urlParameters:
 - enabled: true
   name: ''
   value: ''
-  id: NavyrDHHxv
+  id: S3FNcWGa8g
 settingSendCookies:
   enabled: false
   value: true

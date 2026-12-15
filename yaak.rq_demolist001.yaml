@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_demolist001
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T13:00:44.373756800
+updatedAt: 2026-12-15T15:14:05.244840400
 workspaceId: wk_demo000001
 folderId: fl_demousers01
 authentication: {}
@@ -25,15 +25,19 @@ description: |-
   Es el punto de partida: enseña la interfaz básica y el concepto de entornos, en el que se apoya el resto de la colección.
 headers:
 - enabled: true
+  name: request
+  value: ${[ ctx.request() ]}
+  id: 9ZEkqMByWG
+- enabled: true
   name: ''
   value: ''
-  id: wakn8nTqsa
+  id: SmB5k6c3cI
 method: GET
 name: Listar posts (con query params)
 sortPriority: 1.0
 url: ${[ base_url ]}/posts
 urlParameters:
-- enabled: true
+- enabled: false
   name: userId
   value: '1'
   id: dJmGH7b2xQ
@@ -44,7 +48,7 @@ urlParameters:
 - enabled: true
   name: ''
   value: ''
-  id: uJAxf5AQBj
+  id: jDf8GEIHMG
 settingSendCookies:
   enabled: false
   value: true

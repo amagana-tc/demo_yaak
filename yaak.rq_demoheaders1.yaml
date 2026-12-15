@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoheaders1
-createdAt: '2026-12-14T10:00:00'
-updatedAt: '2026-12-14T12:24:42.075368'
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-15T14:38:59.187725
 workspaceId: wk_demo000001
 folderId: fl_demoauth001
 authentication: {}
@@ -27,11 +27,15 @@ headers:
 - enabled: true
   name: X-Demo
   value: yaak
-  id: null
+  id: CGnveAfmmg
 - enabled: true
   name: X-Request-Id
   value: ${[ uuid.v4() ]}
-  id: null
+  id: xc4xt0fPQV
+- enabled: true
+  name: ''
+  value: ''
+  id: MKrKCRI3du
 method: GET
 name: Cabeceras personalizadas
 sortPriority: 1.0

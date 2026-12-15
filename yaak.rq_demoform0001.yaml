@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demoform0001
-createdAt: '2026-12-14T10:00:00'
-updatedAt: '2026-12-14T12:24:42.075368'
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-15T14:29:40.086384400
 workspaceId: wk_demo000001
 folderId: fl_demoother01
 authentication: {}
@@ -10,11 +10,14 @@ authenticationType: null
 body:
   form:
   - enabled: true
-    name: nombre
-    value: Ada
+    name: campo
+    value: valor
   - enabled: true
-    name: lenguaje
-    value: Rust
+    name: campo2
+    value: valor2
+  - enabled: true
+    name: ''
+    value: ''
 bodyType: application/x-www-form-urlencoded
 description: |-
   > **Documentación:** [Formulario urlencoded](http://localhost:8086/2-formatos-y-respuestas/formulario-urlencoded/)
@@ -29,7 +32,11 @@ description: |-
 
   ## Por qué está en la demo
   Muestra que Yaak no se limita a JSON y que cada tipo de body tiene su propio editor.
-headers: []
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/x-www-form-urlencoded
+  id: VMCtgHet2G
 method: POST
 name: Formulario urlencoded
 sortPriority: 1.0

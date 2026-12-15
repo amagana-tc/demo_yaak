@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_demodelay001
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-15T09:50:47.364132300
+updatedAt: 2026-12-15T14:31:40.020974700
 workspaceId: wk_demo000001
 folderId: fl_demoother01
 authentication: {}
@@ -31,7 +31,7 @@ headers: []
 method: GET
 name: Respuesta lenta (2s)
 sortPriority: 3.0
-url: ${[ echo_url ]}/delay/2
+url: ${[ echo_url ]}/delay/10
 urlParameters: []
 settingSendCookies:
   enabled: false

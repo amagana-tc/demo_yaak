@@ -3,7 +3,7 @@ model: environment
 id: ev_demoprod001
 workspaceId: wk_demo000001
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-14T10:00:06
+updatedAt: 2026-12-15T14:51:35.251367200
 name: Producción
 public: true
 base: false

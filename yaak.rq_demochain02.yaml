@@ -1,8 +1,8 @@
 type: http_request
 model: http_request
 id: rq_demochain02
-createdAt: '2026-12-14T10:00:00'
-updatedAt: '2026-12-14T12:24:42.075368'
+createdAt: 2026-12-14T10:00:00
+updatedAt: 2026-12-15T14:48:12.233666200
 workspaceId: wk_demo000001
 folderId: fl_demochain01
 authentication: {}
@@ -31,8 +31,12 @@ url: ${[ base_url ]}/posts
 urlParameters:
 - enabled: true
   name: userId
-  value: ${[ response.body.path(request='rq_demochain01', path='$.id', behavior='smart') ]}
-  id: null
+  value: ${[ response.body.path(request='rq_demochain01', behavior='always', ttl='0', result='first', join=', ', path='$.id') ]}
+  id: 6qTjDSaV7D
+- enabled: true
+  name: ''
+  value: ''
+  id: hsruxT6QFg
 settingSendCookies:
   enabled: false
   value: true

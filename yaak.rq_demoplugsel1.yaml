@@ -1,9 +1,9 @@
 type: http_request
 model: http_request
 id: rq_demoplugsel1
+createdAt: 2026-12-14T09:20:55.372786
+updatedAt: 2026-12-15T15:07:48.778406800
 workspaceId: wk_demo000001
-createdAt: '2026-12-14T09:20:55.372786'
-updatedAt: '2026-12-14T12:24:42.075368'
 folderId: fl_demoplugin1
 authentication: {}
 authenticationType: null
@@ -32,7 +32,31 @@ url: ${[ echo_url ]}/anything
 urlParameters:
 - enabled: true
   name: entorno
-  value: ${[ select.choose(options='Desarrollo=dev; Preproducción=pre; Producción=pro', label='Entorno', title='Elige el entorno destino', sticky=true) ]}
+  value: ${[ select.choose(options='Desarrollo=dev; Preproducción=pre; Producción=pro', label='Entorno', title='Elige el entorno destino', sticky=false) ]}
+  id: 5ApK9b9Bzn
 - enabled: true
   name: formato
-  value: ${[ select.choose(options='json;xml;csv', label='Formato', title='Formato de salida', default='json') ]}
+  value: ${[ select.choose(options='json;xml;csv', label='Formato', title='Formato de salida', default='json', sticky=false) ]}
+  id: ypzZvU0c0k
+- enabled: true
+  name: ''
+  value: ''
+  id: kk6b8tcYT2
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto
