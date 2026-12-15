@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_demostatus01
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-15T14:31:11.598066
+updatedAt: 2026-12-15T16:12:28.582017100
 workspaceId: wk_demo000001
 folderId: fl_demoother01
 authentication: {}
@@ -25,7 +25,7 @@ headers: []
 method: GET
 name: Error 404
 sortPriority: 2.0
-url: ${[ echo_url ]}/status/500
+url: ${[ echo_url ]}/status/200
 urlParameters: []
 settingSendCookies:
   enabled: false

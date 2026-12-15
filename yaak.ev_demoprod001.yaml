@@ -3,7 +3,7 @@ model: environment
 id: ev_demoprod001
 workspaceId: wk_demo000001
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-15T14:51:35.251367200
+updatedAt: 2026-12-15T16:27:11.725725900
 name: Producción
 public: true
 base: false
@@ -12,27 +12,27 @@ parentId: null
 variables:
 - enabled: true
   name: base_url
-  value: https://jsonplaceholder.typicode.com
+  value: ${[ secure(value='YENC_eUE0azNuQwFV22NSoUFJS95QMEfF3AM0YO9PrS0a5jBKlk5QctqmVI0XbT8u9aX8a5pBhan0KnecYtd3ddhPOt50pu+NkDC9/2la2sJ+icJQPQzB') ]}
   id: YKpCYQqyX6
 - enabled: true
   name: echo_url
-  value: https://httpbin.org
+  value: ${[ secure(value='YENC_eUE0azNuQwFZ5pFqB4oXybpu2hO59cNEyt5GtR15u2ijlOhvBmRt2VL9N+wS/gEUi/dPcDBJHqacS+rfV4By3v88iw==') ]}
   id: dm2NVpFkMH
 - enabled: true
   name: secreto
-  value: palabra_secreta
+  value: ${[ secure(value='YENC_eUE0azNuQwFnQHsPE7KVVh4/j1UJ+jGvDxWJ5IlfZyopZbNfVIaGJh59AOuOd5CGJZ1RcMXHaMEMgVhQhg/x') ]}
   id: AASvqH0t6i
 - enabled: true
   name: nivel
-  value: Entorno Producción
-  id: null
+  value: ${[ secure(value='YENC_eUE0azNuQwF07xHDr3Vz2qKumx0F86ThTtIxScxHh3q/JTolsF6jW66zUVDSEd0l5iS9C3ossPBHOFpAFlT9piTW5Q==') ]}
+  id: z75qCqS7jm
 - enabled: true
   name: var_entorno
-  value: definida en el entorno Producción
-  id: null
+  value: ${[ secure(value='YENC_eUE0azNuQwE/1y22PMFRikFsPA9yU7v5Oxf2TzsWG1YKtRjiQWjsdTV5lF1cxZO8GbK3QYa5MgmdLVB8Q+YK5xWPy+g6+nMdv1IS9NcUHjtOtw==') ]}
+  id: z5e7Xpx4zS
 - enabled: true
   name: regiones_aws
-  value: Irlanda=eu-west-1; Fráncfort=eu-central-1
-  id: null
+  value: ${[ secure(value='YENC_eUE0azNuQwGbSFMMkOGdsS3p1HlJMNnlDjVFUmTl5jz9UmRMOlhUS8tuQPttW7XvC3NpH2iuEkPKlZAv3WYqabOAmm1krxbD2kh0P35fMhyWdX+gVlUETSgB') ]}
+  id: c6R50hwu0y
 color: var(--danger)
 sortPriority: 0.0

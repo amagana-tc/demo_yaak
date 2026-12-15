@@ -1,0 +1,38 @@
+type: environment
+model: environment
+id: ev_cQUZnJDJQB
+workspaceId: wk_demo000001
+createdAt: 2026-12-15T16:25:45.515366900
+updatedAt: 2026-12-15T16:28:26.739817300
+name: test
+public: true
+base: false
+parentModel: environment
+parentId: null
+variables:
+- enabled: true
+  name: base_url
+  value: ${[ secure(value='YENC_eUE0azNuQwH06uvmYYKEzcMMVD9UOriMr5dL4jbivXfRFGXsTaIHs8h0WgEHGlwlVDysu3WsDzNqkt11QT8LQXsXOF3uV5t0HjE2iEh3ZYIsUV8R') ]}
+  id: 0ACTdHn204
+- enabled: true
+  name: echo_url
+  value: ${[ secure(value='YENC_eUE0azNuQwEp/+cGDlFf7AquorAnViNzPlRXb+l+tdx1M5D78fXSOshayv3wq8JbFHINe5rmD0LnxuRi1mfXOOeYaA==') ]}
+  id: 7dzp3e4GMM
+- enabled: true
+  name: secreto
+  value: ${[ secure(value='YENC_eUE0azNuQwGDvsajZ9oAKQNj+Q/JbK3vWyd/GkAPOQlxvaVPQ1sRbe2xBNncmn6lrabqIr30Q4VocNTv2aUcJ8pr2/c=') ]}
+  id: 5WVesZG8nY
+- enabled: true
+  name: nivel
+  value: ${[ secure(value='YENC_eUE0azNuQwFX9kX+YVxdQKq9Th5NfiHIlyH1pytWRj/nSFRvSAo9AEAPWN7to2FB+yLyhx5f8Kpstxl4KtoFNTA3') ]}
+  id: 4py8uAcBsY
+- enabled: true
+  name: var_entorno
+  value: ${[ secure(value='YENC_eUE0azNuQwFVALoVXOFFhJ8uSsDhR9JnXs3xMOqf69RZ+Ym63lPnafbpez+NJc36jGNcb96Vm9cFFnKhoUIoV7G+ikydgah2XzDXQayhkIF2') ]}
+  id: TVy00udHvQ
+- enabled: true
+  name: regiones_aws
+  value: ${[ secure(value='YENC_eUE0azNuQwEJlaotHnBUpxx/A7QOlAlJ+8HBYlr8UARD+R3Uurfces/jsKvXruw8EkBRZZaAxsgbNbFysLIlenmIaqonN8wNJuMRW+lgRy0ldGU=') ]}
+  id: Ms5fqqsjjd
+color: var(--warning)
+sortPriority: 0.0

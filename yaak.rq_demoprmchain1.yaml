@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_demoprmchain1
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-15T14:46:42.215788500
+updatedAt: 2026-12-15T16:17:28.420405
 workspaceId: wk_demo000001
 folderId: fl_demofunc001
 authentication: {}
@@ -35,7 +35,7 @@ urlParameters:
 - enabled: true
   name: ''
   value: ''
-  id: asvPnSHu4M
+  id: 3nvyKqdSDV
 settingSendCookies:
   enabled: false
   value: true
