@@ -1,0 +1,33 @@
+# Sección "documentacion": la carpeta docs-site/content/documentacion/.
+#
+# Todas las secciones del sitio (config/sections/*.yml) tienen la misma estructura:
+#   1. Claves comunes: cómo se presenta la sección (type, tab, order, home, origin...).
+#   2. Claves de su tipo: de dónde sale el contenido.
+# Todas las claves son opcionales. Cada carpeta de content/ es una sección aunque no tenga archivo:
+# se publica con type auto y con su nombre como pestaña.
+
+# ---------------------------------------------------------------- comunes
+type: auto                               # auto: todos los .md se publican y los .pdf se enlazan
+tab: Documentación del equipo            # nombre de la pestaña del menú
+title: Documentación                     # título de su página principal
+order: 10                                # orden en el menú y en la portada; menor = antes
+description: >-                          # texto de su página principal
+  Documentación del equipo que no forma parte de la colección de Yaak. Se publica sola: basta con
+  dejar el archivo en la carpeta `docs-site/content/documentacion/` y regenerar.
+home:
+  show: true
+  summary: Guías, normativa y PDF que no están en Yaak.
+origin:                                  # cabecera de origen de sus páginas
+  title: Documentación del equipo
+  color: "#00897b"
+  icon: bookshelf                        # icono de Material Design (https://pictogrammers.com/library/mdi/)
+tag: Documentación                       # etiqueta que se añade a todas sus páginas
+
+# ---------------------------------------------------------------- type auto
+# folder: documentacion                  # carpeta de content/; por defecto, el nombre de este archivo
+relations: true                          # sus .md pueden declarar folders: [rutas] para aparecer en la API
+                                         # (ruta de la página de la carpeta, p. ej. 4-autenticacion-y-cabeceras/index.md)
+
+# Títulos de los PDF (ruta relativa a la carpeta). Sin título, se usa el nombre del archivo.
+pdfs:
+  02-seguridad/politica-de-acceso-a-apis.pdf: Política de acceso a APIs

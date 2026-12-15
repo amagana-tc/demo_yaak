@@ -1,0 +1,36 @@
+# Sección "extra": la carpeta docs-site/content/extra/, páginas sobre la documentación de este proyecto.
+# (El manual de la herramienta es otra sección, que aporta la propia herramienta: tool/sections/manual.yml.)
+#
+# Todas las secciones del sitio (config/sections/*.yml) tienen la misma estructura:
+#   1. Claves comunes: cómo se presenta la sección (type, tab, order, home, origin...).
+#   2. Claves de su tipo: de dónde sale el contenido.
+# Todas las claves son opcionales.
+
+# ---------------------------------------------------------------- comunes
+type: list                               # list: solo se publican las páginas de "pages"
+tab: Sobre este sitio                    # nombre de la pestaña del menú
+order: 90                                # orden en el menú y en la portada; menor = antes
+home:
+  show: true
+  summary: De dónde sale cada parte de este sitio y qué queda pendiente de decidir.
+origin:                                  # cabecera de origen de sus páginas
+  title: Sobre este sitio
+  color: "#607d8b"
+  icon: cog-outline
+
+# ---------------------------------------------------------------- type list
+# folder: extra                          # carpeta de content/; por defecto, el nombre de este archivo
+index: index.md                          # página principal de la sección
+
+# Páginas del menú, en orden (rutas relativas a la carpeta). Todo es opcional salvo la ruta:
+# el título sale por defecto del primer "# Título" y el resumen, de la primera frase.
+# Una página puede mostrar las tarjetas de las demás con el marcador <!-- paginas-de-la-seccion -->.
+pages:
+  - path: despliegue.md
+    title: Despliegue (pendiente)
+    icon: server-network
+    summary: Publicar en otra máquina al hacer push.
+  - path: spring-boot.md
+    title: Generación desde Spring Boot (pendiente)
+    icon: leaf
+    summary: Skill para documentar APIs Spring Boot automáticamente.

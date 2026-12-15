@@ -3,35 +3,35 @@
 # Todos los archivos de config/ son opcionales: sin ellos se genera un sitio correcto con valores
 # por defecto. Nada de esto se guarda en la colección de Yaak.
 #   sitio.yml          general: datos del sitio, aspecto, portada y textos
-#   secciones/*.yml    una por sección, todas con la misma estructura; "tipo" indica de dónde sale:
+#   sections/*.yml     una por sección, todas con la misma estructura; "type" indica de dónde sale:
 #                        yaak        la API, generada desde la colección de Yaak (api.yml)
-#                        automatico  una carpeta de estatico/ que se publica entera (documentacion.yml)
-#                        lista       una carpeta de estatico/ con sus páginas enumeradas (extra.yml)
-#   tema/              (opcional) extra.css y favicon.svg que sustituyen a los de herramienta/tema/
-# La herramienta (docs-site/herramienta/) aporta además su manual como sección: herramienta/secciones/.
+#                        auto        una carpeta de content/ que se publica entera (documentacion.yml)
+#                        list        una carpeta de content/ con sus páginas enumeradas (extra.yml)
+#   theme/             (opcional) extra.css y favicon.svg que sustituyen a los de tool/theme/
+# La herramienta (docs-site/tool/) aporta además su manual como sección: tool/sections/.
 
-# nombre: "Mi API · Documentación"            # por defecto: "<nombre del workspace> · Documentación"
-descripcion: Documentación del workspace de demostración de Yaak
-url_base: http://localhost:8086                # la variable de entorno DOCS_BASE_URL tiene prioridad
-idioma: es
-color_principal: indigo
-color_acento: deep orange
-enlaces:                                       # iconos de enlaces externos en el pie de página
-  - icono: material/api
+# name: "Mi API · Documentación"         # por defecto: "<nombre del workspace> · Documentación"
+description: Documentación del workspace de demostración de Yaak
+base_url: http://localhost:8086          # la variable de entorno DOCS_BASE_URL tiene prioridad
+language: es
+primary_color: indigo
+accent_color: deep orange
+links:                                   # iconos de enlaces externos en el pie de página
+  - icon: material/api
     url: https://yaak.app/docs
-    nombre: Documentación de Yaak
+    name: Documentación de Yaak
 
-portada:
+home:
   # La Info del workspace se usa como introducción; se corta en este título (el resto es el guion de la demo)
-  introduccion_hasta: "## Guion"
-  botones:
-    - texto: Empezar por el bloque 1
-      icono: rocket-launch
-      destino: 1-crud-basico/index.md          # ruta del .md dentro del sitio (la misma que su dirección)
-      principal: true
-    - texto: Posibilidades de MkDocs
-      icono: palette
-      destino: manual/mkdocs/index.md          # = docs-site/herramienta/manual/mkdocs/index.md
+  intro_until: "## Guion"
+  buttons:
+    - text: Empezar por el bloque 1
+      icon: rocket-launch
+      target: 1-crud-basico/index.md     # ruta del .md dentro del sitio (la misma que su dirección)
+      primary: true
+    - text: Posibilidades de MkDocs
+      icon: palette
+      target: manual/mkdocs/index.md     # = docs-site/tool/manual/mkdocs/index.md
 
-# textos:                                      # para cambiar los textos fijos del sitio (por ejemplo, a otro idioma);
-#   api_titulo: Documentación de la API        # la lista completa de claves está en TEXTOS, en generate.py
+# texts:                                 # para cambiar los textos fijos del sitio (por ejemplo, a otro idioma);
+#   api_title: Documentación de la API        # la lista completa está en TEXTOS, en tool/generate.py

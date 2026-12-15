@@ -11,30 +11,30 @@ docs-site/update-docs.sh --serve      # regenera, comprueba y sirve en http://lo
 
 ```text
 docs-site/
-├── update-docs.sh   ← punto de entrada (llama a herramienta/update-docs.sh)
-├── herramienta/     ← LA HERRAMIENTA: igual en todos los proyectos; se sustituye entera al actualizarla
+├── update-docs.sh   ← punto de entrada (llama a tool/update-docs.sh)
+├── tool/            ← LA HERRAMIENTA: igual en todos los proyectos; se sustituye entera al actualizarla
 ├── config/          ← configuración de ESTE proyecto
 │   ├── sitio.yml        general: datos, URL, portada y textos
-│   └── secciones/       api.yml (tipo yaak), documentacion.yml (automatico), extra.yml (lista)
-├── estatico/        ← contenido de ESTE proyecto escrito a mano
+│   └── sections/        api.yml (type: yaak), documentacion.yml (auto), extra.yml (list)
+├── content/         ← contenido de ESTE proyecto escrito a mano
 │   ├── glosario.md      términos con tooltip
 │   ├── api/diagramas/   diagramas Mermaid de las carpetas de la API
 │   ├── documentacion/   documentación del equipo (.md publicados, .pdf enlazados)
 │   └── extra/           "Sobre este sitio": fuentes del sitio y puntos pendientes
-└── generado/        ← resultado; se borra y se recrea; no se edita
+└── build/           ← resultado; se borra y se recrea; no se edita
 ```
 
 - **Cómo usar la herramienta**, instalarla en otro proyecto y actualizarla:
-  [`herramienta/README.md`](herramienta/README.md).
+  [`tool/README.md`](tool/README.md).
 - **Cómo funciona** y **cómo actualizar la documentación**: el manual de la herramienta, en el sitio
-  (pestaña *Manual*) y en [`herramienta/manual/`](herramienta/manual/).
+  (pestaña *Manual*) y en [`tool/manual/`](tool/manual/).
 
 ## Pendiente de decidir en este proyecto
 
 - **Despliegue en producción** (servidor en otra máquina, actualización al hacer push):
-  [`estatico/extra/despliegue.md`](estatico/extra/despliegue.md).
+  [`content/extra/despliegue.md`](content/extra/despliegue.md).
 - **Generación desde Spring Boot** (skill de IA para documentar APIs Spring Boot):
-  [`estatico/extra/spring-boot.md`](estatico/extra/spring-boot.md).
+  [`content/extra/spring-boot.md`](content/extra/spring-boot.md).
 
 ## Qué muestra el sitio
 
@@ -42,17 +42,17 @@ docs-site/
   del recorrido, botones y una caja por cada fuente.
 - **Avisos de colores**: las secciones de las descripciones con títulos conocidos ("Por qué está en
   la demo", "Seguridad", "A tener en cuenta"...) se convierten en avisos (los propios de la demo, en
-  `config/secciones/api.yml`, clave `avisos`).
+  `config/sections/api.yml`, clave `admonitions`).
 - **Pestañas en cada petición**: *Petición*, *cURL* y *YAML*.
 - **Especificación OpenAPI** descargable desde la página de la API y la portada, generada desde la
   colección con el entorno *Producción* (aproximada: sin respuestas).
 - **Diagramas Mermaid** en las carpetas de herencia, encadenamiento, login, CLI, git y externos.
-- **Documentación del equipo** relacionada con las carpetas de la API (`carpetas:` en su cabecera).
+- **Documentación del equipo** relacionada con las carpetas de la API (`folders:` en su cabecera).
 - Etiquetas, búsqueda en español, tooltips de glosario y fecha de actualización de cada página (de Yaak o del último commit de su fuente).
 
 ## Notas
 
-- `generado/` no se versiona: tras clonar el repositorio, `docs-site/update-docs.sh --serve` lo
+- `build/` no se versiona: tras clonar el repositorio, `docs-site/update-docs.sh --serve` lo
   reconstruye.
 - Yaak solo sincroniza los archivos de la raíz del repositorio, así que `docs-site/` no interfiere
   con el workspace.

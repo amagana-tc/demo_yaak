@@ -1,6 +1,6 @@
 # Resultado del generador: se borra y se recrea en cada ejecución (docs-site/update-docs.sh).
-# No se versiona: la fecha de cada página sale de su fuente (ver herramienta/generate.py).
-generado/
+# No se versiona: la fecha de cada página sale de su fuente (ver tool/generate.py).
+build/
 
-# Caché de Python (herramienta/openapi.py se importa desde generate.py)
+# Caché de Python (tool/openapi.py se importa desde generate.py)
 __pycache__/

@@ -1,0 +1,33 @@
+/* Etiquetas de método HTTP con los colores habituales de los clientes de API */
+.http-method {
+  display: inline-block;
+  min-width: 4.2em;
+  padding: 0.1em 0.5em;
+  border-radius: 0.3em;
+  font-family: var(--md-code-font-family);
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  color: #fff;
+  vertical-align: middle;
+}
+.http-get    { background: #2e7d32; }
+.http-post   { background: #ef6c00; }
+.http-put    { background: #1565c0; }
+.http-patch  { background: #6a1b9a; }
+.http-delete { background: #c62828; }
+.http-head, .http-options { background: #546e7a; }
+
+/* Tarjetas un poco más compactas */
+.md-typeset .grid.cards > ul > li {
+  padding: 0.8rem 1rem;
+}
+
+/* Cabecera de la portada */
+.md-typeset h1 .twemoji {
+  color: var(--md-primary-fg-color);
+}
+
+/* Los colores e iconos de las cabeceras de origen (API y cada sección de content/) no van aquí:
+ * generate.py los genera en stylesheets/origenes.css a partir de api.yml y config/sections/. */

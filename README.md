@@ -153,22 +153,22 @@ enlaza con su página. **Si cambias una Info, regenera la documentación**:
 docs-site/update-docs.sh
 ```
 
-La herramienta que lo genera está en `docs-site/herramienta/` y es reutilizable en otros proyectos
-([`docs-site/herramienta/README.md`](docs-site/herramienta/README.md)); la configuración y el
-contenido de esta demo, en `docs-site/config/` y `docs-site/estatico/` ([`docs-site/README.md`](docs-site/README.md)).
+La herramienta que lo genera está en `docs-site/tool/` y es reutilizable en otros proyectos
+([`docs-site/tool/README.md`](docs-site/tool/README.md)); la configuración y el
+contenido de esta demo, en `docs-site/config/` y `docs-site/content/` ([`docs-site/README.md`](docs-site/README.md)).
 
-Guía completa: [`docs-site/herramienta/manual/mantenimiento.md`](docs-site/herramienta/manual/mantenimiento.md)
+Guía completa: [`docs-site/tool/manual/mantenimiento.md`](docs-site/tool/manual/mantenimiento.md)
 (también en el propio sitio, pestaña *Manual* → *Cómo actualizar*).
-Cómo está montado por dentro: [`docs-site/herramienta/manual/arquitectura.md`](docs-site/herramienta/manual/arquitectura.md)
+Cómo está montado por dentro: [`docs-site/tool/manual/arquitectura.md`](docs-site/tool/manual/arquitectura.md)
 (*Cómo funciona*).
-Despliegue en producción, pendiente de decidir: [`docs-site/estatico/extra/despliegue.md`](docs-site/estatico/extra/despliegue.md).
-Generación automática para APIs Spring Boot (skill de IA), pendiente de decidir: [`docs-site/estatico/extra/spring-boot.md`](docs-site/estatico/extra/spring-boot.md).
+Despliegue en producción, pendiente de decidir: [`docs-site/content/extra/despliegue.md`](docs-site/content/extra/despliegue.md).
+Generación automática para APIs Spring Boot (skill de IA), pendiente de decidir: [`docs-site/content/extra/spring-boot.md`](docs-site/content/extra/spring-boot.md).
 
 ## Documentación que no está en Yaak
 
-Guías, normativa o manuales van en `docs-site/estatico/documentacion/`: los `.md` se publican y los `.pdf` se enlazan
+Guías, normativa o manuales van en `docs-site/content/documentacion/`: los `.md` se publican y los `.pdf` se enlazan
 en la pestaña **Documentación** del sitio. Basta con dejar el archivo y ejecutar `docs-site/update-docs.sh`.
-Detalle en la guía *Cómo actualizar* (`docs-site/herramienta/manual/mantenimiento.md`).
+Detalle en la guía *Cómo actualizar* (`docs-site/tool/manual/mantenimiento.md`).
 
 ## Ejecutar desde la terminal
 

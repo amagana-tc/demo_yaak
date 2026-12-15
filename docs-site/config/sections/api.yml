@@ -1,0 +1,108 @@
+# Sección "api": la DOCUMENTACIÓN DE LA API, generada desde la colección de Yaak (yaak.*.yaml).
+#
+# Todas las secciones del sitio (config/sections/*.yml) tienen la misma estructura:
+#   1. Claves comunes: cómo se presenta la sección (type, tab, order, home, origin...).
+#   2. Claves de su tipo: de dónde sale el contenido.
+# Todas las claves son opcionales. Sin este archivo, la API se publica con los valores por defecto.
+#
+# Las carpetas de la API se indican con la ruta del .md de su página dentro del sitio (la misma que
+# su dirección), p. ej. "1-crud-basico/index.md". Si una carpeta se renombra en Yaak, su ruta cambia:
+# el generador avisa. Los diagramas son contenido escrito a mano: están en docs-site/content/api/
+# y sus rutas son relativas a esa carpeta.
+
+# ---------------------------------------------------------------- comunes
+type: yaak                               # yaak: la colección de Yaak (de momento, una por sitio)
+tab: API                                 # nombre de la pestaña del menú
+title: Documentación de la API           # título de su página principal
+order: 0                                 # orden en el menú y en la portada; menor = antes
+home:
+  show: true
+  summary: Una página por carpeta y petición de la colección, generada desde la **Info de Yaak**.
+origin:                                  # cabecera de origen de sus páginas
+  title: Documentación de la API · generada desde Yaak
+  color: "#3949ab"
+  icon: api                              # icono de Material Design (https://pictogrammers.com/library/mdi/)
+tag: API                                 # etiqueta que se añade a su página principal
+
+# ---------------------------------------------------------------- type yaak
+# folder: api                            # su contenido en content/ (diagramas); por defecto, el nombre de este archivo
+
+# Especificación OpenAPI descargable desde la página de la API. Sin "file", se genera desde la
+# colección (aproximada: sin respuestas); con un OpenAPI propio en content/api/ (p. ej. el de
+# springdoc), se publica ese tal cual.
+openapi:
+  environment: Producción                # entorno de Yaak con el que se resuelven las URL
+  # file: openapi.yaml                   # = docs-site/content/api/openapi.yaml
+  # version: 1.0.0
+
+# Exportación JSON de Yaak que se mantiene con las mismas descripciones que los yaak.*.yaml
+json_export: yaak-demo-collection.json
+
+# Diagrama del recorrido por la colección: se muestra en la portada y en la entrada de la API
+tour: diagramas/recorrido.md
+
+# Grupos de la pestaña API. Sin grupos, cada carpeta raíz aparece directamente.
+# Las carpetas que no estén en ningún grupo se añaden al final, en un grupo "Otros".
+groups:
+  - name: Fundamentos
+    folders:
+      - 1-crud-basico/index.md
+      - 2-formatos-y-respuestas/index.md
+      - 3-variables-y-herencia/index.md
+      - 4-autenticacion-y-cabeceras/index.md
+      - 5-funciones-y-prompt/index.md
+  - name: Avanzado
+    folders:
+      - 6-encadenar-peticiones/index.md
+      - 7-login-y-token-automatico/index.md
+      - 8-secretos-cifrados/index.md
+      - 9-importar-y-copiar-curl/index.md
+      - 10-plugins-propios/index.md
+  - name: CLI y equipo
+    folders:
+      - 11-ejecutar-desde-el-cli/index.md
+      - 12-coleccion-completa-cli/index.md
+      - 13-para-comentar-yaak-vs-runner/index.md
+      - 14-compartir-con-git/index.md
+      - 15-para-comentar-compartir-con-externos/index.md
+
+# Icono (Material Design) de cada carpeta raíz; las subcarpetas heredan el de su raíz
+default_icon: folder-outline
+icons:
+  1-crud-basico/index.md: database-edit
+  2-formatos-y-respuestas/index.md: file-document-multiple
+  3-variables-y-herencia/index.md: family-tree
+  4-autenticacion-y-cabeceras/index.md: shield-key
+  5-funciones-y-prompt/index.md: function-variant
+  6-encadenar-peticiones/index.md: link-variant
+  7-login-y-token-automatico/index.md: login
+  8-secretos-cifrados/index.md: lock
+  9-importar-y-copiar-curl/index.md: console
+  10-plugins-propios/index.md: puzzle
+  11-ejecutar-desde-el-cli/index.md: console-line
+  12-coleccion-completa-cli/index.md: playlist-play
+  13-para-comentar-yaak-vs-runner/index.md: scale-balance
+  14-compartir-con-git/index.md: git
+  15-para-comentar-compartir-con-externos/index.md: share-variant
+
+# Diagramas que se añaden a la página de una carpeta (archivos de content/api/)
+diagrams:
+  3-variables-y-herencia/index.md: diagramas/herencia-de-variables.md
+  6-encadenar-peticiones/index.md: diagramas/encadenar-peticiones.md
+  7-login-y-token-automatico/index.md: diagramas/login-con-token.md
+  12-coleccion-completa-cli/index.md: diagramas/coleccion-desde-el-cli.md
+  14-compartir-con-git/index.md: diagramas/historial-git.md
+  15-para-comentar-compartir-con-externos/index.md: diagramas/compartir-con-externos.md
+
+# Títulos "## ..." de la Info de Yaak que se muestran como avisos de colores, además de los
+# predeterminados (Nota, Nota técnica, Truco, Consejo, A tener en cuenta, Atención, Limitaciones,
+# Seguridad, Requisito, Ejemplo, Casos de uso, Resultado). Se compara el principio del título.
+# Tipos: note, info, tip, success, question, warning, danger, example...
+admonitions:
+  - { title: Por qué está en la demo, type: tip }
+  - { title: Por qué existe, type: question }
+  - { title: Sobre esta petición, type: info }
+  - { title: Sobre esta Info, type: info }
+  - { title: Antes de la demo, type: example }
+  - { title: Extra, type: example }
+  - { title: Mensaje clave, type: success }

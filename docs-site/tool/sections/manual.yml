@@ -1,0 +1,44 @@
+# Sección "manual": el manual de la herramienta (docs-site/tool/manual/).
+#
+# Es una sección que aporta la propia herramienta, igual en todos los proyectos. Tiene la misma
+# estructura que las del proyecto (docs-site/config/sections/*.yml), pero su carpeta está en
+# tool/ y no en content/.
+#
+# El proyecto no edita este archivo: para cambiar algo, crea docs-site/config/sections/manual.yml
+# con solo las claves que quiera cambiar (se combinan con estas). Por ejemplo:
+#   publish: false          # no publicar el manual
+#   order: 20                # otra posición en el menú y en la portada
+
+# ---------------------------------------------------------------- comunes
+type: list
+tab: Manual
+title: Manual de la documentación
+order: 95
+home:
+  show: true
+  summary: Cómo funciona el generador, cómo se actualiza la documentación y qué permite MkDocs.
+origin:
+  title: Manual de la herramienta
+  color: "#546e7a"
+  icon: book-cog-outline
+
+# ---------------------------------------------------------------- type list
+index: index.md
+pages:
+  - path: arquitectura.md
+    title: Cómo funciona
+    icon: cog-transfer
+    summary: Piezas, generador, configuración y limitaciones.
+  - path: mantenimiento.md
+    title: Cómo actualizar
+    icon: file-document-edit
+    summary: Qué hacer cuando cambia una Info o un documento.
+  - path: mkdocs/index.md
+    title: Posibilidades de MkDocs
+    icon: palette
+    summary: Escaparate del tema Material.
+  - path: etiquetas.md
+    title: Etiquetas
+    icon: tag-multiple
+    summary: Todas las páginas agrupadas por etiqueta.
+    card: false                          # en el menú, pero sin tarjeta
