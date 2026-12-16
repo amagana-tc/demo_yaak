@@ -1,4 +1,5 @@
 # Yaak en Windows escribe CRLF: normalizar a LF para que los diffs muestren solo cambios reales
-*.yaml text eol=lf
-*.json text eol=lf
-*.md   text eol=lf
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
