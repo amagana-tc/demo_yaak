@@ -2,23 +2,18 @@ type: http_request
 model: http_request
 id: rq_demoform0001
 createdAt: 2026-12-14T10:00:00
-updatedAt: 2026-12-15T14:29:40.086384400
+updatedAt: 2026-12-16T07:22:37.751767200
 workspaceId: wk_demo000001
 folderId: fl_demoother01
 authentication: {}
 authenticationType: null
 body:
-  form:
-  - enabled: true
-    name: campo
-    value: valor
-  - enabled: true
-    name: campo2
-    value: valor2
-  - enabled: true
-    name: ''
-    value: ''
-bodyType: application/x-www-form-urlencoded
+  text: |-
+    {
+      "campo": "valor",
+      "campo2": "valor2"
+    }
+bodyType: multipart/form-data
 description: |-
   > **Documentación:** [Formulario urlencoded](http://localhost:8086/2-formatos-y-respuestas/formulario-urlencoded/)
 
@@ -35,8 +30,8 @@ description: |-
 headers:
 - enabled: true
   name: Content-Type
-  value: application/x-www-form-urlencoded
-  id: VMCtgHet2G
+  value: multipart/form-data
+  id: CJFsPXe84S
 method: POST
 name: Formulario urlencoded
 sortPriority: 1.0

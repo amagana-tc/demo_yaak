@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_demoplugaws1
 createdAt: 2026-12-14T09:20:55.372786
-updatedAt: 2026-12-15T11:10:38.308086800
+updatedAt: 2026-12-16T08:38:09.109064900
 workspaceId: wk_demo000001
 folderId: fl_demoplugin1
 authentication: {}
@@ -35,12 +35,12 @@ url: '${[ echo_url ]}/anything '
 urlParameters:
 - enabled: true
   name: from_secret_manager
-  value: '  ${[ aws.secret(secret=''keycloak/lsp2-repsol'', key=''clients.admincli.secret'', profile=''lsp2des'', environment=''configured'') ]}'
+  value: ${[ aws.secret(secret='keycloak/lsp2-repsol', key='clients.admincli.secret', profile='lsp2des', environment='configured') ]}
   id: tBhTFS6QDQ
 - enabled: true
   name: ''
   value: ''
-  id: 5hhuZgq9N7
+  id: vNzJmJMhQu
 settingSendCookies:
   enabled: false
   value: true
